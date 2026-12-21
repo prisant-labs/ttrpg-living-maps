@@ -1,0 +1,34 @@
+# Living Maps
+
+Living Maps is a tabletop mapmaking project. The goal is to turn a written brief or a drawing into an illustrated 2D map and a 3D scene you can explore. Move a bridge once and both views should follow.
+
+**Early development.** This repository contains the project layout, an original [crossing example](examples/ford.json) and a small test suite. The editor, renderers and plugins are planned. There is no plugin to install yet.
+
+## Get started
+
+Use Node.js 22 and npm. From the repository root, run
+
+```sh
+npm ci
+npm run check
+```
+
+The checks use Node's built-in test runner. They validate the example and check that private working directories stay out of Git.
+
+## What's here
+
+| Path | Purpose |
+| --- | --- |
+| [engine](engine/) | Shared geography, generation, 2D and 3D rendering, and animation |
+| [studio](studio/) | Visual editing and preview |
+| [plugins](plugins/) | Separate Claude Code and Codex integrations |
+| [assets](assets/) and [examples](examples/) | Reusable art and small public examples |
+| [experiments](experiments/) and [benchmarks](benchmarks/) | Visual studies and repeatable measurements |
+| [tests](tests/) | Automated checks |
+| [docs](docs/ARCHITECTURE.md) | Architecture and boundaries |
+
+## First milestone
+
+Use a compact settlement to test whether a reader can follow the same route across a labeled print and a movable 3D scene. Then try the same buildings, terrain and materials in a different place.
+
+The map is the foundation. Later, a changing world could add seasons, events and activity to the same places while preserving their geography.

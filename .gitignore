@@ -1,0 +1,20 @@
+# Private notes, discovery work, source art and generated editions
+_local/
+_output/
+
+# Worktrees and personal development settings
+.claude/worktrees/
+.claude/settings.local.json
+.env
+.env.*
+!.env.example
+
+# Tooling, builds and test output
+node_modules/
+dist/
+coverage/
+_site/
+e2e/out/
+*.log
+.DS_Store
+Thumbs.db

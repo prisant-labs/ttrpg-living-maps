@@ -1,0 +1,9 @@
+{
+  "name": "Willow Ford",
+  "units": "relative",
+  "features": [
+    { "id": "mill-brook", "kind": "river", "points": [[2, 10], [4, 6], [5, 3], [8, 0]] },
+    { "id": "orchard-walk", "kind": "path", "points": [[0, 5], [4, 6], [10, 6]] },
+    { "id": "willow-bridge", "kind": "bridge", "at": [4, 6], "route": "orchard-walk", "over": "mill-brook" }
+  ]
+}

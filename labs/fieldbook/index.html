@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fieldbook · Living Maps</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#fcf1da;--muted:#c0cbd0;--hue:#ffca81;--glow:#3e3344}
+body{margin:0;color:var(--ink);font:16px/1.55 'Segoe UI',sans-serif;background:radial-gradient(ellipse at 70% 45%,var(--glow),transparent 68%),#0c161e;min-height:100svh}
+button,a{cursor:pointer;color:inherit;font:inherit;text-decoration:none}
+button{padding:.72em 1.15em;border:0;background:none}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+header,.line,nav,.actions,footer,.mark{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.line,footer{justify-content:space-between}
+.wrapper{max-width:1560px;margin:auto;padding:0 clamp(18px,5vw,84px)}
+header{border-bottom:1px solid #ffffff30;padding:22px 0}
+small,.mark{font-size:.72rem;text-transform:uppercase;letter-spacing:.19em;font-weight:650;color:var(--hue)}
+.mark{font-size:.8rem}
+header small{color:var(--muted)}
+nav{gap:3px;font-size:.94rem}
+button{border-radius:4px}
+button[aria-pressed=true]{background:var(--hue);color:#142026;font-weight:600}
+button:hover:not([aria-pressed=true]){background:#fff1}
+h1{font:normal clamp(2.65rem,5vw,5.25rem)/1.09 Georgia,serif;letter-spacing:-.046em;margin:6px 0 0;text-wrap:balance}
+.line{margin:clamp(21px,4vh,52px) 0 23px;align-items:flex-end}
+.actions{padding:5px;gap:0;border:1px solid #ffffff40;border-radius:7px;font-size:.94rem}
+.pair{display:grid;grid-template-columns:1.39fr 1fr;gap:clamp(12px,1.5vw,23px)}
+.pair a{min-width:0;display:flex;flex-direction:column;gap:13px}
+.frame{display:block;overflow:hidden;position:relative;border-radius:5px;box-shadow:0 12px 33px #0004;background:#e9dcc3;height:min(34vw,52vh);min-height:285px}
+img{width:100%;height:100%;object-fit:cover;display:block}
+.contain{object-fit:contain;background:#efe1c2}
+.pair a:hover .frame{outline:2px solid var(--hue)}
+.label{display:flex;align-items:center;justify-content:space-between;font:1.38rem Georgia,serif;gap:.6em;padding:.25em 0}
+.label span{font:600 1.05rem 'Segoe UI',sans-serif;color:var(--hue)}
+article{display:grid;grid-template-columns:1.39fr 1fr;gap:clamp(12px,1.5vw,23px);margin:12px 0 32px}
+p{margin:0;max-width:57ch;color:var(--muted)}
+#story{font:clamp(1.15rem,1.6vw,1.5rem)/1.4 Georgia,serif;color:var(--ink);padding-right:6%}
+footer{border-top:1px solid #ffffff30;color:var(--muted);padding:15px 0 25px;font-size:.87rem}
+footer button{padding:8px 0;color:var(--hue);font-weight:600}
+@media(max-width:1000px){header small{display:none}.frame{min-height:246px}nav button{padding:.65em .75em}.line{margin-top:20px}.label{font-size:1.16rem}}
+@media(max-width:760px){
+header{justify-content:center;padding:14px 0 10px;gap:10px}
+nav{width:100%;display:grid;grid-template-columns:repeat(4,1fr);font-size:.9rem}nav button{padding:10px 1px}
+.frame{min-height:0;height:54vw}
+.pair,article{grid-template-columns:1fr}.pair a{gap:5px}.line{margin:18px 0 13px}
+.actions{font-size:.9rem}.actions button{padding:.55em .86em}
+h1{font-size:clamp(2.1rem,8.6vw,3rem)}article{margin-bottom:20px}
+}
+@media(forced-colors:active){button[aria-pressed=true]{outline:2px solid Highlight}}
+</style>
+</head>
+<body><div class="wrapper">
+<header><div class="mark"><svg aria-hidden="true" width="37" height="37" viewBox="0 0 40 40" stroke="currentColor" fill="none" stroke-width="1.3"><circle cx="20" cy="20" r="17"/><path d="M4 23L14 13L18 17L24 9L36 23M6 26Q13 23 20 26T34 26M10 30Q15 28 20 30T30 30M20 0V6M20 34V40"/></svg>Living Maps</div>
+<nav aria-label="Choose a chapter"><button>The watch</button><button>The ford</button><button>The vault</button><button>The inn</button></nav><small><a href="../" style="color:inherit">Living Maps Labs</a></small></header>
+<main>
+<div class="line"><div aria-live="polite"><small id="district"></small><h1 id="title"></h1></div><div class="actions" role="group" aria-label="Compare the scene"><button></button><button></button></div></div>
+<div class="pair">
+<a id="walk"><span class="frame"><img id="scene" alt=""></span><span class="label">Walk through in 3D <span>↗</span></span></a>
+<a id="sheet"><span class="frame"><img id="plan" alt=""></span><span class="label"><span id="caption" style="font:inherit;color:inherit"></span><span>↗</span></span></a>
+</div>
+<article><p id="story" aria-live="polite"></p><p id="tip"></p></article></main>
+<footer><span>DM copy · Select a picture to open the full application. Save edits before going back.</span><button id="next">Next chapter →</button></footer>
+</div>
+<script>
+const pages=[
+ ['Rime Pass','Who keeps the watch?','pass','#ffcf88','#45334b','Open the illustrated map','In 3D, drag to look around. Press H to hide the controls. The travellers appear only in this private rehearsal.',
+ ['On watch','scene&vigil','vigil','Two strangers have set down a case between them. Neither one has taken a hand off their weapon for long.'],
+ ['Before arrival','scene&vigil=empty','vigil=empty','The tracks lead to a gate lit against the snow. What do you leave here for the next travellers to find?']],
+ ['Sable Hook','The last dry step','bend','#a9e4d4','#194340','Open the illustrated map','Choose Low, hold W to cross, then change the water from the far bank. The original bridge stays open.',
+ ['Low water','scene&ford=low&look=day','ford=low&look=day','Seventeen stones lead to the far bank. You have time to cross with the message, or to go back for the horse.'],
+ ['High water','scene&ford=high&look=day','ford=high&look=day','The river has taken the crossing. The bridge is still standing, but the messenger is already on the other side.']],
+ ['Taper Hollow','Behind the ivy','hollow','#ace2ed','#193447','Open the district map','For the full cave drawing, open Layers and choose Cave cutaway. On foot, use W to walk and drag to turn.',
+ ['Entrance','scene&cave=rim&look=day','contours&guild&look=day','The ruined arch is cold in the afternoon sun. There is a second light on the stone, coming from below.'],
+ ['Below','scene&cave=under&look=day','contours&guild&look=day','Count the crystals on your way in. One of them was dark the last time somebody came this far.']],
+ ['Rime Pass','The Last Ember','pass','#ffd098','#502e1e','Explore the floor plan','Use the stair viewpoint to find the upper floor. The plan and walk share one private interior. E returns to the street.',
+ ['Common room','room=walk&station=supper','room=plan','Two cups wait beside the fire. Upstairs, a floorboard creaks. The innkeeper insists you have the house to yourself.'],
+ ['Upstairs','room=walk&station=loft','room=plan&level=1','A red runner leads across the loft. Which bed is warm, and whose boots are still by the door?']]
+]
+const $=id=>document.getElementById(id),chap=[...document.querySelectorAll('nav button')],states=[...document.querySelectorAll('.actions button')]
+let page=0
+function openPage(n,m){
+ page=n
+ const a=pages[n],s=a[7+m],id=2*n+m,path='../landfall/lantern/'+a[2]+'.html#'
+ document.documentElement.style.setProperty('--hue',a[3]);document.documentElement.style.setProperty('--glow',a[4])
+ document.title=a[1]+' · Living Maps'
+ $('district').textContent=a[0]+'   /   '+(n+1)+' of 4'
+ $('title').textContent=a[1];$('caption').textContent=a[5]
+ $('walk').href=path+s[1];$('sheet').href=path+s[2]
+ $('scene').src='art/'+id+'.png';$('plan').src='art/'+id+'.jpg';$('plan').className=n>=2?'contain':''
+ $('story').textContent=s[3];$('tip').textContent=a[6];$('next').textContent='Next · '+chap[(n+1)%4].textContent+' →'
+ chap.forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
+ states.forEach((b,i)=>{b.setAttribute('aria-pressed',i===m);b.textContent=a[7+i][0]})
+}
+function change(n,m){
+ location.replace('#'+(2*n+m));openPage(n,m)
+}
+chap.forEach((b,i)=>b.onclick=()=>change(i,0))
+states.forEach((b,i)=>b.onclick=()=>change(page,i))
+$('next').onclick=()=>{change((page+1)%4,0);chap[page].focus();window.scrollTo(0,0)}
+const id=/^#[0-7]$/.test(location.hash)?Number(location.hash[1]):0
+openPage(id>>1,id%2)
+</script></body></html>

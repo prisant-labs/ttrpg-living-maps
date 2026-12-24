@@ -1,0 +1,1170 @@
+[
+  {
+    "version": "Lantern Craft",
+    "date": "2026-12-22",
+    "layout": "",
+    "place": "Mill Reach",
+    "url": "craft/bridge.html",
+    "sha256": "0156807a1847dadf43fc98168c3b34c710b8b3a5cbfe5508afc0f54accff3883"
+  },
+  {
+    "version": "Lantern Craft",
+    "date": "2026-12-22",
+    "layout": "",
+    "place": "Banks",
+    "url": "craft/banks.html",
+    "sha256": "ca3ddd632a495fbaf5a9c0c9b716d83897b09d1c009a6e2f074d427cd6905215"
+  },
+  {
+    "version": "Lantern",
+    "date": "2026-12-22",
+    "layout": "",
+    "place": "Mill Reach",
+    "url": "lantern/bridge.html",
+    "sha256": "a4fa755e7d20966b1c71c2eb98a57cb494e17a5012629f1567ba24238e5098ca"
+  },
+  {
+    "version": "Lantern",
+    "date": "2026-12-22",
+    "layout": "",
+    "place": "Banks",
+    "url": "lantern/banks.html",
+    "sha256": "9d18a4794600e2da49484a89056c6888af42a4f56ba90998476230ed4adeecb6"
+  },
+  {
+    "version": "Lantern",
+    "date": "2026-12-22",
+    "layout": "",
+    "place": "Hayloft",
+    "url": "lantern/dry.html",
+    "sha256": "357a902aa8891d8d5e60c9bc058409b06126cb88ac8cffa890e2ed053fb2add8"
+  },
+  {
+    "version": "Lantern",
+    "date": "2026-12-22",
+    "layout": "",
+    "place": "Meadow",
+    "url": "lantern/clearing.html",
+    "sha256": "df47b4868e918b94c3b97f65a0ad50b01776c07aa3d9d8afd0be16b736a3e3db"
+  },
+  {
+    "version": "Cinder",
+    "date": "2026-12-22",
+    "layout": "",
+    "place": "Mill Reach",
+    "url": "cinder/bridge.html",
+    "sha256": "977b6a32d707fafdca72edfde22851db58b99c20f456214ca33504e5544b0e41"
+  },
+  {
+    "version": "Cinder",
+    "date": "2026-12-22",
+    "layout": "",
+    "place": "Banks",
+    "url": "cinder/banks.html",
+    "sha256": "885eaaedaab0e86efbf781af17de64b95a9c6ae4616682e104f3f24b09ed0988"
+  },
+  {
+    "version": "Cinder",
+    "date": "2026-12-22",
+    "layout": "",
+    "place": "Hayloft",
+    "url": "cinder/dry.html",
+    "sha256": "03842cd5ed73d40d91eeb63463d0cb15d8a8f59c3435d4e8fc1217fcc17ab04b"
+  },
+  {
+    "version": "Cinder",
+    "date": "2026-12-22",
+    "layout": "",
+    "place": "Meadow",
+    "url": "cinder/clearing.html",
+    "sha256": "9ec437d27baecfa88d2c679fa768ce5d68faeed8f8cb4450b8e43f6fb9a5c3c8"
+  },
+  {
+    "version": "Brook",
+    "date": "2026-12-22",
+    "layout": "",
+    "place": "Alderwick",
+    "url": "brook/alderwick.html",
+    "sha256": "96e808965c0d9d5bda69f154b0a763391c9bc94259c65f801089da56e1e81ac2"
+  },
+  {
+    "version": "Brook",
+    "date": "2026-12-22",
+    "layout": "",
+    "place": "Mill Reach",
+    "url": "brook/bridge.html",
+    "sha256": "30cf25197c3f6c2dea5c278154162b98768323ef6e60feb930c4608df1e2a48b"
+  },
+  {
+    "version": "Brook",
+    "date": "2026-12-22",
+    "layout": "",
+    "place": "Banks",
+    "url": "brook/banks.html",
+    "sha256": "f8f1861a4261d95940f0eb46fd7f5bd6f09d418562dda440c0b47c8323af7830"
+  },
+  {
+    "version": "Brook",
+    "date": "2026-12-22",
+    "layout": "",
+    "place": "Hayloft",
+    "url": "brook/dry.html",
+    "sha256": "afa6b38d006543ebe89960580929f1d9fb55c0fb132805bcf6a63fd4db9454d4"
+  },
+  {
+    "version": "Brook",
+    "date": "2026-12-22",
+    "layout": "",
+    "place": "Meadow",
+    "url": "brook/clearing.html",
+    "sha256": "725ad2466814ea5facc7c455d978d798f938f394c2494cde129710c3a17d209d"
+  },
+  {
+    "version": "Arrival",
+    "date": "2026-12-23",
+    "layout": "",
+    "place": "Alderwick",
+    "url": "arrival/alderwick.html",
+    "sha256": "96e808965c0d9d5bda69f154b0a763391c9bc94259c65f801089da56e1e81ac2"
+  },
+  {
+    "version": "Arrival",
+    "date": "2026-12-23",
+    "layout": "",
+    "place": "Mill Reach",
+    "url": "arrival/bridge.html",
+    "sha256": "30cf25197c3f6c2dea5c278154162b98768323ef6e60feb930c4608df1e2a48b"
+  },
+  {
+    "version": "Riverlight",
+    "date": "2026-12-23",
+    "layout": "",
+    "place": "Alderwick",
+    "url": "riverlight/alderwick.html",
+    "sha256": "c6acf23d4f53551746200725e5cef9a0a3719acb1d1d52220f2c7f1bb46225a3"
+  },
+  {
+    "version": "Riverlight",
+    "date": "2026-12-23",
+    "layout": "",
+    "place": "Mill Reach",
+    "url": "riverlight/bridge.html",
+    "sha256": "141b6a134e39f1968534bacd3cc6d62ac237361510d7ad35e3a5f83280e8780c"
+  },
+  {
+    "version": "Passage",
+    "date": "2026-12-23",
+    "layout": "",
+    "place": "Alderwick",
+    "url": "passage/alderwick.html",
+    "sha256": "376b90d23e205bcdc61031c212392cdb124df5cacc9f3c374e95ae120419f223"
+  },
+  {
+    "version": "Passage",
+    "date": "2026-12-23",
+    "layout": "",
+    "place": "Mill Reach",
+    "url": "passage/bridge.html",
+    "sha256": "1d84c4b024ca4d801b72934f64310e11f7b2bf5e656a7e905b983817239a15f4"
+  },
+  {
+    "version": "Workbench",
+    "date": "2026-12-23",
+    "layout": "",
+    "place": "Alderwick",
+    "url": "workbench/alderwick.html",
+    "sha256": "f4a6f1fe5213301bfc1ed50dc355f318f311445ac239f7129d743babffda47f4"
+  },
+  {
+    "version": "Workbench",
+    "date": "2026-12-23",
+    "layout": "",
+    "place": "Mill Reach",
+    "url": "workbench/bridge.html",
+    "sha256": "aa6546cbf78b25f6c0eaeb3c3db6a6dc4a74be36850b92ac4466ae3c71264bbc"
+  },
+  {
+    "version": "Mill Reach",
+    "date": "2026-12-23",
+    "layout": "",
+    "place": "Alderwick",
+    "url": "mill-reach/alderwick.html",
+    "sha256": "e9cac11f7351bfe7b00d066a12aee76411e4b318a77afd8f2f324d69fd5adf0c"
+  },
+  {
+    "version": "Mill Reach",
+    "date": "2026-12-23",
+    "layout": "",
+    "place": "Mill Reach",
+    "url": "mill-reach/bridge.html",
+    "sha256": "d9af8c5febd82ed467cf7df2d391acec54680a085a0cfa3e2a86c43090b05c17"
+  },
+  {
+    "version": "Quicklight",
+    "date": "2026-12-23",
+    "layout": "",
+    "place": "Alderwick",
+    "url": "quicklight/alderwick.html",
+    "sha256": "d9a35f15c8f230e72cf951069a2cdd1a54893980877938cdfbcf126b3781bf53"
+  },
+  {
+    "version": "Quicklight",
+    "date": "2026-12-23",
+    "layout": "",
+    "place": "Mill Reach",
+    "url": "quicklight/bridge.html",
+    "sha256": "8d376fbc53614fa5a2cfc38f10c94f528157dbedf54b1bcfe988cd002480bc80"
+  },
+  {
+    "version": "Waymark",
+    "date": "2026-12-23",
+    "layout": "",
+    "place": "Alderwick",
+    "url": "waymark/alderwick.html",
+    "sha256": "ef045a5e61ebb27cbdfe6758e4b8b104948bb9d6aaad2ad3601a87f3fd4d8256"
+  },
+  {
+    "version": "Waymark",
+    "date": "2026-12-23",
+    "layout": "",
+    "place": "Mill Reach",
+    "url": "waymark/bridge.html",
+    "sha256": "bfe8806ff8109217f9b4f416146b0e71a87cf2cc1ccf000ec3b6da0452d52ca6"
+  },
+  {
+    "version": "Snowline",
+    "date": "2026-12-23",
+    "layout": "",
+    "place": "Alderwick",
+    "url": "snowline/alderwick.html",
+    "sha256": "67bc28d9a915c006103a2cc7eecb0e67c153ef77fb5a4bea391bf5ff3588bf2b"
+  },
+  {
+    "version": "Snowline",
+    "date": "2026-12-23",
+    "layout": "",
+    "place": "Mill Reach",
+    "url": "snowline/bridge.html",
+    "sha256": "ba26a2190fed1db5f051f4ff3f92bd78de78ce74abdb39d5915dfafb889f2eb7"
+  },
+  {
+    "version": "Snowline",
+    "date": "2026-12-23",
+    "layout": "",
+    "place": "Rime Pass",
+    "url": "snowline/pass.html",
+    "sha256": "dc1508e7daec149214dcf1b803e4be80664f25301f4db74986664d057f51f903"
+  },
+  {
+    "version": "Snowline",
+    "date": "2026-12-23",
+    "layout": "",
+    "place": "Rookwood",
+    "url": "snowline/wood.html",
+    "sha256": "a647f979b5df20f64ba586adce564c286be2bcbe6958c54fda1918c99c73224f"
+  },
+  {
+    "version": "Threshold",
+    "date": "2026-12-23",
+    "layout": "",
+    "place": "Alderwick",
+    "url": "threshold/alderwick.html",
+    "sha256": "70d2982c8621d5d50744de7abdff3eb87c8c35d3dcc1a12a97b57c79ba26e81e"
+  },
+  {
+    "version": "Threshold",
+    "date": "2026-12-23",
+    "layout": "",
+    "place": "Mill Reach",
+    "url": "threshold/bridge.html",
+    "sha256": "8ee59fd47bf52f283ebbc2aebb9d36d8c7dbfe09f8c676e03f180a1ad887d3fa"
+  },
+  {
+    "version": "Threshold",
+    "date": "2026-12-23",
+    "layout": "",
+    "place": "Rime Pass",
+    "url": "threshold/pass.html",
+    "sha256": "e5ef1f25e2ece5af8f22268e03f3b36019abf37b9b159b109c0a1e341a70beee"
+  },
+  {
+    "version": "Threshold",
+    "date": "2026-12-23",
+    "layout": "",
+    "place": "Rookwood",
+    "url": "threshold/wood.html",
+    "sha256": "ada936e5ff54ff069e34dc115d7db3399de6e10183caea7af60e5db4f85b4d76"
+  },
+  {
+    "version": "Studio layouts",
+    "date": "2026-12-23",
+    "layout": "lantern",
+    "place": "Alderwick",
+    "url": "ux-studio/lantern/alderwick.html",
+    "sha256": "fd2392a4118a488c4ec641a0e53a7459ea3dcb1003dc5b2b77c39a7d6980aeef"
+  },
+  {
+    "version": "Studio layouts",
+    "date": "2026-12-23",
+    "layout": "lantern",
+    "place": "Mill Reach",
+    "url": "ux-studio/lantern/bridge.html",
+    "sha256": "852f1db6e062adcda9c58014a614587a37102aab0c5c248e1fc1dc5deeeea872"
+  },
+  {
+    "version": "Studio layouts",
+    "date": "2026-12-23",
+    "layout": "lantern",
+    "place": "Rime Pass",
+    "url": "ux-studio/lantern/pass.html",
+    "sha256": "a2afcf5b73ad1d0ce590d0f8ee859cc018caf06cc3945824cb1f182025b1e2dd"
+  },
+  {
+    "version": "Studio layouts",
+    "date": "2026-12-23",
+    "layout": "lantern",
+    "place": "Rookwood",
+    "url": "ux-studio/lantern/wood.html",
+    "sha256": "38c7906e1e004cad0b3e87cd336aa877ab7842e93181370cff47fc5edeb422f8"
+  },
+  {
+    "version": "Studio layouts",
+    "date": "2026-12-23",
+    "layout": "compass",
+    "place": "Alderwick",
+    "url": "ux-studio/compass/alderwick.html",
+    "sha256": "bdce6c22083225ff9273261347ff7f4757eef721785c26a1bd23447251141a3a"
+  },
+  {
+    "version": "Studio layouts",
+    "date": "2026-12-23",
+    "layout": "compass",
+    "place": "Mill Reach",
+    "url": "ux-studio/compass/bridge.html",
+    "sha256": "627d2692da3c296447062b252c4a14fae713225a484c8ec1e3c558a092e8791c"
+  },
+  {
+    "version": "Studio layouts",
+    "date": "2026-12-23",
+    "layout": "compass",
+    "place": "Rime Pass",
+    "url": "ux-studio/compass/pass.html",
+    "sha256": "b1f832f44e14fedd1378a7a60b1adef30b02d49f26d37990c1b4d71f16ab40eb"
+  },
+  {
+    "version": "Studio layouts",
+    "date": "2026-12-23",
+    "layout": "compass",
+    "place": "Rookwood",
+    "url": "ux-studio/compass/wood.html",
+    "sha256": "518ce36d82933fe5613c07975bd76197875371e9cd37da35765d50600b24e6ac"
+  },
+  {
+    "version": "Studio layouts",
+    "date": "2026-12-23",
+    "layout": "gazetteer",
+    "place": "Alderwick",
+    "url": "ux-studio/gazetteer/alderwick.html",
+    "sha256": "b4c3ca9615c9438b03abac894d20872fca3d690ca8465f41cdc2169b241c7d41"
+  },
+  {
+    "version": "Studio layouts",
+    "date": "2026-12-23",
+    "layout": "gazetteer",
+    "place": "Mill Reach",
+    "url": "ux-studio/gazetteer/bridge.html",
+    "sha256": "5bd32bce917845450445caa8a2ac7fda10c6025c81b9913d28b50ee66d8a2d50"
+  },
+  {
+    "version": "Studio layouts",
+    "date": "2026-12-23",
+    "layout": "gazetteer",
+    "place": "Rime Pass",
+    "url": "ux-studio/gazetteer/pass.html",
+    "sha256": "719cc0acfe562dc6ffd3364c03d2d1a30909f984a9966a41f2461fed180c2d73"
+  },
+  {
+    "version": "Studio layouts",
+    "date": "2026-12-23",
+    "layout": "gazetteer",
+    "place": "Rookwood",
+    "url": "ux-studio/gazetteer/wood.html",
+    "sha256": "c74a822cb8466ceb693d1bec37ec613eb15cf621d26410417e7e57d195c9c2e0"
+  },
+  {
+    "version": "Crossroads",
+    "date": "2026-12-23",
+    "layout": "lantern",
+    "place": "Alderwick",
+    "url": "crossroads/lantern/alderwick.html",
+    "sha256": "0f65dbae561436c884c42b2e8fc51eb2d0a967d13de2dc3fdae4931f2b905d2f"
+  },
+  {
+    "version": "Crossroads",
+    "date": "2026-12-23",
+    "layout": "lantern",
+    "place": "Mill Reach",
+    "url": "crossroads/lantern/bridge.html",
+    "sha256": "ed7b13a87a9af3e3a567593e63d4d74fd7c94cd1ec481760b984d9cacceaa00e"
+  },
+  {
+    "version": "Crossroads",
+    "date": "2026-12-23",
+    "layout": "lantern",
+    "place": "Rime Pass",
+    "url": "crossroads/lantern/pass.html",
+    "sha256": "8d5f7db4dd5d54d57d70d42e2cf5975cbf7df6b6bdcc84ebc22bbf2d0565f8a8"
+  },
+  {
+    "version": "Crossroads",
+    "date": "2026-12-23",
+    "layout": "lantern",
+    "place": "Rookwood",
+    "url": "crossroads/lantern/wood.html",
+    "sha256": "f80d0c6a11a73472939e3bda1825e3c586327cfeda89343421f51aaa7f01ba2f"
+  },
+  {
+    "version": "Crossroads",
+    "date": "2026-12-23",
+    "layout": "compass",
+    "place": "Alderwick",
+    "url": "crossroads/compass/alderwick.html",
+    "sha256": "b598d57cf2438171081b8ea76c74df3775fa19b564f07ba0b17a53c4ce085438"
+  },
+  {
+    "version": "Crossroads",
+    "date": "2026-12-23",
+    "layout": "compass",
+    "place": "Mill Reach",
+    "url": "crossroads/compass/bridge.html",
+    "sha256": "ae3a127c7433556d4c0417053b35e83a115776df1fd64e05a68c7d05219b5052"
+  },
+  {
+    "version": "Crossroads",
+    "date": "2026-12-23",
+    "layout": "compass",
+    "place": "Rime Pass",
+    "url": "crossroads/compass/pass.html",
+    "sha256": "c7c9c50bba07ad063183d002fc5ce306a30fd12119816cf5bb75613ebeec4945"
+  },
+  {
+    "version": "Crossroads",
+    "date": "2026-12-23",
+    "layout": "compass",
+    "place": "Rookwood",
+    "url": "crossroads/compass/wood.html",
+    "sha256": "17f4a877bcb87d88ca5351020ada4c73326b6a1ab26c4bfbc5414609e50601d2"
+  },
+  {
+    "version": "Crossroads",
+    "date": "2026-12-23",
+    "layout": "gazetteer",
+    "place": "Alderwick",
+    "url": "crossroads/gazetteer/alderwick.html",
+    "sha256": "7df6aac023013e22c2e3b7fa659a618fb68e8e8ba8ccaf6796cacc1e17d39425"
+  },
+  {
+    "version": "Crossroads",
+    "date": "2026-12-23",
+    "layout": "gazetteer",
+    "place": "Mill Reach",
+    "url": "crossroads/gazetteer/bridge.html",
+    "sha256": "c129f083511b0cc20ea869a513b271ea4015d0898466be9237785794b5331e59"
+  },
+  {
+    "version": "Crossroads",
+    "date": "2026-12-23",
+    "layout": "gazetteer",
+    "place": "Rime Pass",
+    "url": "crossroads/gazetteer/pass.html",
+    "sha256": "09a3610c2c47be511066a9c52ea3e40289ae8be2dd9a2cde171f892933e3a4dc"
+  },
+  {
+    "version": "Crossroads",
+    "date": "2026-12-23",
+    "layout": "gazetteer",
+    "place": "Rookwood",
+    "url": "crossroads/gazetteer/wood.html",
+    "sha256": "b301e3bfbfddca6f930e05c0716273cf7c5c4f6b130783b95eba50420b1b4e48"
+  },
+  {
+    "version": "Afterlight",
+    "date": "2026-12-23",
+    "layout": "lantern",
+    "place": "Alderwick",
+    "url": "afterlight/lantern/alderwick.html",
+    "sha256": "4603b893b2de2d3864c880fa8d7313f6a69802f88bd8dc9ad6c32c73815c5c1b"
+  },
+  {
+    "version": "Afterlight",
+    "date": "2026-12-23",
+    "layout": "lantern",
+    "place": "Mill Reach",
+    "url": "afterlight/lantern/bridge.html",
+    "sha256": "eff1b706a12f061559cb2ede33a4e52619e5deefaee38edc34182ce75731fbe9"
+  },
+  {
+    "version": "Afterlight",
+    "date": "2026-12-23",
+    "layout": "lantern",
+    "place": "Rime Pass",
+    "url": "afterlight/lantern/pass.html",
+    "sha256": "fbf78bc45f513cc84513e8682de6fae00acd0fde36395e2c0d39e9d192be0bb0"
+  },
+  {
+    "version": "Afterlight",
+    "date": "2026-12-23",
+    "layout": "lantern",
+    "place": "Rookwood",
+    "url": "afterlight/lantern/wood.html",
+    "sha256": "4035fe41c51e46d44536237235177b66118619caa5c62d2c2e8c15e73c90c8a7"
+  },
+  {
+    "version": "Afterlight",
+    "date": "2026-12-23",
+    "layout": "compass",
+    "place": "Alderwick",
+    "url": "afterlight/compass/alderwick.html",
+    "sha256": "a93f9675eeb23cc3e2073b6dcf3e3db6f43ce0d4a1bf833bf3e14a290ba752e8"
+  },
+  {
+    "version": "Afterlight",
+    "date": "2026-12-23",
+    "layout": "compass",
+    "place": "Mill Reach",
+    "url": "afterlight/compass/bridge.html",
+    "sha256": "0e1ff820290ec9b2ae565d1cbaaac9555ba1888fd88e0374fab50fbddf158547"
+  },
+  {
+    "version": "Afterlight",
+    "date": "2026-12-23",
+    "layout": "compass",
+    "place": "Rime Pass",
+    "url": "afterlight/compass/pass.html",
+    "sha256": "311bfce705eff2b6a583f0b2db089e94bf4c6138df9df613ae8737fa1fdd2e8f"
+  },
+  {
+    "version": "Afterlight",
+    "date": "2026-12-23",
+    "layout": "compass",
+    "place": "Rookwood",
+    "url": "afterlight/compass/wood.html",
+    "sha256": "613fdd83230d5e037c8cba2904a69096c2e2dd6cce37fa30cf752b36d0a7d316"
+  },
+  {
+    "version": "Afterlight",
+    "date": "2026-12-23",
+    "layout": "gazetteer",
+    "place": "Alderwick",
+    "url": "afterlight/gazetteer/alderwick.html",
+    "sha256": "06e7e2f288b6ffead346c5355513295ea86d6a25ca1ca1a0471843b217988321"
+  },
+  {
+    "version": "Afterlight",
+    "date": "2026-12-23",
+    "layout": "gazetteer",
+    "place": "Mill Reach",
+    "url": "afterlight/gazetteer/bridge.html",
+    "sha256": "bb6418a58944f29b9e0cd855e1b7ae037cfa8d033a821692ef79d9e085ce784d"
+  },
+  {
+    "version": "Afterlight",
+    "date": "2026-12-23",
+    "layout": "gazetteer",
+    "place": "Rime Pass",
+    "url": "afterlight/gazetteer/pass.html",
+    "sha256": "b03bbb4072bbec244c429981ba25bf224d7118b9eb34b6c6d3a79f1b73c3108f"
+  },
+  {
+    "version": "Afterlight",
+    "date": "2026-12-23",
+    "layout": "gazetteer",
+    "place": "Rookwood",
+    "url": "afterlight/gazetteer/wood.html",
+    "sha256": "2c0997e21e43a3eb5a783afbfe5696243a41b71cb94f561bc71d199e97527702"
+  },
+  {
+    "version": "First",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Mill Reach",
+    "url": "first/lantern/bridge.html",
+    "sha256": "885b20f88ff4b5b0ba212b99d7272d937c54ee7f0d08f10c128a3ad81b31a397"
+  },
+  {
+    "version": "Crossing",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Mill Reach",
+    "url": "crossing/lantern/bridge.html",
+    "sha256": "d7ab28d3622529dfa1ba512a7ca0643a8f190b17f4172f7c857aa97ff4cc074e"
+  },
+  {
+    "version": "Harbour",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Sable Hook",
+    "url": "harbour/lantern/bend.html",
+    "sha256": "49fd1a42a42a1d393d2c911d164f6ea786a08158f45e89f9cb7007cffb4738b6"
+  },
+  {
+    "version": "Rain",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Sable Hook",
+    "url": "rain/lantern/bend.html",
+    "sha256": "9bbe8b041db6f68008a6199447b49a5a2c2d01a2276f0ff41c2e1ca498085a01"
+  },
+  {
+    "version": "Guild",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Alderwick",
+    "url": "guild/lantern/alderwick.html",
+    "sha256": "65db528c1e15db7d21644364a0677c2d9c08027f7157db69c8e5118b0905f4e3"
+  },
+  {
+    "version": "Copper",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Alderwick",
+    "url": "copper/lantern/alderwick.html",
+    "sha256": "c131239cbb6b1837e2d5fa31f8dff2642c5f5918a123b4d15237d7fd47c047ad"
+  },
+  {
+    "version": "Atelier",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Alderwick",
+    "url": "atelier/lantern/alderwick.html",
+    "sha256": "46228b74f0a5ccdb576cc91598be26d7e9106d37f96d27a2083638c67514eaa7"
+  },
+  {
+    "version": "Prospect",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Alderwick",
+    "url": "prospect/lantern/alderwick.html",
+    "sha256": "4ab63b26237925e2188e47e66ed8f04c03f9a12ece1da1e13a6f29f691d2dc21"
+  },
+  {
+    "version": "Harvest",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Mallow Fold",
+    "url": "harvest/lantern/downs.html",
+    "sha256": "5238c1a50dd546523ab5d5ec60b0bbd6c34dc375238f3d81a7a1a7ab72f96338"
+  },
+  {
+    "version": "Printshop",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Alderwick",
+    "url": "printshop/lantern/alderwick.html",
+    "sha256": "e4d52a5ed65e2e8d22871a1a25d19fac9052b52b7004d8a434500be3bbf9aed5"
+  },
+  {
+    "version": "Printroom",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Alderwick",
+    "url": "printroom/lantern/alderwick.html",
+    "sha256": "e82c39a3c7c259a75537edcc4b7cf4675e9cca99ee90ea8e3d4b23678a8d4ede"
+  },
+  {
+    "version": "Meadow",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Mallow Fold",
+    "url": "meadow/lantern/downs.html",
+    "sha256": "04fe238bbf52624e971c58e09c48d0f28c59e3096291a01c4625ed5108abb175"
+  },
+  {
+    "version": "Sunshine",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Alderwick",
+    "url": "sunshine/lantern/alderwick.html",
+    "sha256": "91c632ae2d49f252e4d36dcde5683b1deb857b23abac35f944e6b6c0a460eb93"
+  },
+  {
+    "version": "Wyvern",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Rime Pass",
+    "url": "wyvern/lantern/pass.html",
+    "sha256": "9f28ed102cf5b1e1c3fd710620795ba26c52a24d6983dfe117c4b2071893c7b6"
+  },
+  {
+    "version": "Folklore",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Rookwood",
+    "url": "folklore/lantern/wood.html",
+    "sha256": "0c88590f9507b25eaddc38b80396d9e414482999e36b5c9f5f03b0b56630ddbf"
+  },
+  {
+    "version": "Book",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Alderwick",
+    "url": "book/lantern/alderwick.html",
+    "sha256": "dca73ffc1594343eb60f4574a8440414c916a70662e919a1edbd3c9002241508"
+  },
+  {
+    "version": "Tabletop",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Alderwick",
+    "url": "tabletop/lantern/alderwick.html",
+    "sha256": "9dc33ac5af010af596aa31051e9286ab639aa81c5a8bee04ef839e83f505f0fd"
+  },
+  {
+    "version": "Cutwater",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Mill Reach",
+    "url": "cutwater/lantern/bridge.html",
+    "sha256": "5f98dffcdaf31a7fe942e83f84d69b301aa735ed582945d62f229125f025761e"
+  },
+  {
+    "version": "Marks",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Alderwick",
+    "url": "marks/lantern/alderwick.html",
+    "sha256": "c1ed5b582df5a13116b1a34bd47ee262e2d36fb9d8d234bce8502f372e985648"
+  },
+  {
+    "version": "Fair",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Alderwick",
+    "url": "fair/lantern/alderwick.html",
+    "sha256": "5e95d7017df9832d3daae69d0113ff01a2122146370a96d4eb6aad3730059565"
+  },
+  {
+    "version": "Aurora",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Rime Pass",
+    "url": "aurora/lantern/pass.html",
+    "sha256": "a4d325c4f3bfec67e045bccca6cba83574ccc403a6aeef57fc63b1afb7ff27f4"
+  },
+  {
+    "version": "Winterlight",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Rime Pass",
+    "url": "winterlight/lantern/pass.html",
+    "sha256": "03b2395cb135094fae784f23dc13e5e13a87ae90ff96c3670cee5503c46cbbc9"
+  },
+  {
+    "version": "Polar",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Rime Pass",
+    "url": "polar/lantern/pass.html",
+    "sha256": "d86d8f86a3dbebedee93796b621a1779e6c613e3547798ba8df32e90e327dc88"
+  },
+  {
+    "version": "Solstice",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Rime Pass",
+    "url": "solstice/lantern/pass.html",
+    "sha256": "03168be983d31b2e66507aaab23597af557207c9eadf67be080d4d4a1f7810d2"
+  },
+  {
+    "version": "Flurry",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Rime Pass",
+    "url": "flurry/lantern/pass.html",
+    "sha256": "1da5957e9a198f066786c47a591f94cee1b9d3123056e77073d981e5ac417886"
+  },
+  {
+    "version": "Millpond",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Mill Reach",
+    "url": "millpond/lantern/bridge.html",
+    "sha256": "298ca50d95b697796052caadfcd30db1d27c8256b1802988aebc0cae13170415"
+  },
+  {
+    "version": "Watermill",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Alderwick",
+    "url": "watermill/lantern/alderwick.html",
+    "sha256": "9b1828c4924a1f9f3689b30e2d7b95450e1c255ba5ec68c8c6bbe6e09cee94bf"
+  },
+  {
+    "version": "Vault",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Taper Hollow",
+    "url": "vault/lantern/hollow.html",
+    "sha256": "9560dc7bb35d058f7e2d9f6f4b45d60905ec0ae7270d89b929fc5d6d831cc825"
+  },
+  {
+    "version": "Grotto",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Taper Hollow",
+    "url": "grotto/lantern/hollow.html",
+    "sha256": "b171cf40775ced27a5bdc9730beec9c4a0efeb1c4f71f7c1e8c077ff615d8aeb"
+  },
+  {
+    "version": "Candle",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Alderwick",
+    "url": "candle/lantern/alderwick.html",
+    "sha256": "8919d95d93b459599bacc6d277641704cef8300a3bfabdb2990fc49530c81130"
+  },
+  {
+    "version": "Feast",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Alderwick",
+    "url": "feast/lantern/alderwick.html",
+    "sha256": "08cb13f38665f65413abed7362fc4241193bd4d5342550a46312e2af228a952f"
+  },
+  {
+    "version": "Banquet",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Alderwick",
+    "url": "banquet/lantern/alderwick.html",
+    "sha256": "79cc8a09950d88b2f876be4a02c5372f05cc993f31d12897ac9b8f3fb9c5e604"
+  },
+  {
+    "version": "Ale",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Alderwick",
+    "url": "ale/lantern/alderwick.html",
+    "sha256": "ca8e877e5d6804282f2c0af26821951230dd08d9dbe9813809ecf91a07c43bca"
+  },
+  {
+    "version": "Mullion",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Alderwick",
+    "url": "mullion/lantern/alderwick.html",
+    "sha256": "2d8d0bf66013fd81bc4461a6b64d9262d03bb70e5651b98656d0cbd536d34516"
+  },
+  {
+    "version": "Sheaf",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Mallow Fold",
+    "url": "sheaf/lantern/downs.html",
+    "sha256": "95d4e55aace8b997b5745d2e8b08b272585113663ff97675c818e51b021380db"
+  },
+  {
+    "version": "Quarters",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Alderwick",
+    "url": "quarters/lantern/alderwick.html",
+    "sha256": "6295ada529318ce8e0c1194d7da2cda063523ba66b5301e503faeddd090800df"
+  },
+  {
+    "version": "Hostelry",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Alderwick",
+    "url": "hostelry/lantern/alderwick.html",
+    "sha256": "8e67620142fff69400dfa62f0cd4849ef0b201b0f850f8b2baa36cfb4a97ce92"
+  },
+  {
+    "version": "Roost",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Taper Hollow",
+    "url": "roost/lantern/hollow.html",
+    "sha256": "0eb4ea6e7af66fc44663ce631ae12fcd8d597a5412dbc1c3b10ad60b65f17b1d"
+  },
+  {
+    "version": "Petal",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Taper Hollow",
+    "url": "petal/lantern/hollow.html",
+    "sha256": "b28bd1962f5efbaa07c96d27e96bff2e1d0d1759369d383fa8f12ca9249895ff"
+  },
+  {
+    "version": "Orchard",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Taper Hollow",
+    "url": "orchard/lantern/hollow.html",
+    "sha256": "d98439f2b1688491b3927e1b78cd3b067c3c36ae5406c38110dbb3809203d726"
+  },
+  {
+    "version": "Catkin",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Taper Hollow",
+    "url": "catkin/lantern/hollow.html",
+    "sha256": "06248d7c4ae3c8ef1793f0a9e958e0e6e13a738fc149acfe1d709b404bc50606"
+  },
+  {
+    "version": "Canopy",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Taper Hollow",
+    "url": "canopy/lantern/hollow.html",
+    "sha256": "0ea1e5eef490db84d4aeb97b122e3e1f233cad7ee9371567d2b54a7739744f56"
+  },
+  {
+    "version": "Guildhall",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Alderwick",
+    "url": "guildhall/lantern/alderwick.html",
+    "sha256": "771efe87828ef784eedb8f3fec521cef7389ac257f7e22e5c3e7d44c6db18788"
+  },
+  {
+    "version": "Tailor",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Alderwick",
+    "url": "tailor/lantern/alderwick.html",
+    "sha256": "9c97ddf6100312ca0c6b6130495ebabf4cfbdda987984b55d56c5fcf490ff33b"
+  },
+  {
+    "version": "Weaver",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Alderwick",
+    "url": "weaver/lantern/alderwick.html",
+    "sha256": "c26ecd2b0158b2c46958a1b6444d232680c15e76ce6fae6ba06e8a8afd39e2be"
+  },
+  {
+    "version": "Dyers",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Alderwick",
+    "url": "dyers/lantern/alderwick.html",
+    "sha256": "35ae29d8c383cc2d3335bf1569ce053f8bfcd03c31018a0b7dfad421d29f7f42"
+  },
+  {
+    "version": "Dew",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Alderwick",
+    "url": "dew/lantern/alderwick.html",
+    "sha256": "58e7e268616d2d7ce952d570fff698f3544280da3a58033bf596dac63a086ce0"
+  },
+  {
+    "version": "Firstlight",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Alderwick",
+    "url": "firstlight/lantern/alderwick.html",
+    "sha256": "c59cebab793acbcfcdca89d62c68934259c98f3c4e2b5edb0fcc73f0a649d13f"
+  },
+  {
+    "version": "Watch",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Mallow Fold",
+    "url": "watch/lantern/downs.html",
+    "sha256": "6826cf69f987a0996af14d958cdf9c8a41be6c00c1e1915ab94802d88ec87d0a"
+  },
+  {
+    "version": "Embers",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Alderwick",
+    "url": "embers/lantern/alderwick.html",
+    "sha256": "8dd47e48eb0cfc9a26c5715ce3301e9201e34c2e1f8e3417a3f66f2d1238b082"
+  },
+  {
+    "version": "Pilgrim",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Alderwick",
+    "url": "pilgrim/lantern/alderwick.html",
+    "sha256": "2f92c6722445d1e94630d41605b0b3e82e291b8def78d9e526b7b4ef32e14fea"
+  },
+  {
+    "version": "Freshet",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Mill Reach",
+    "url": "freshet/lantern/bridge.html",
+    "sha256": "52422c36cd2c1829ec5a93f03465c56dae2666cee67b409b1c958aaed8206b00"
+  },
+  {
+    "version": "Riverstone",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Mill Reach",
+    "url": "riverstone/lantern/bridge.html",
+    "sha256": "af0a9a125920f8e52cbd817b7695112adf4faab236a34178c5b80812d29d53ec"
+  },
+  {
+    "version": "Landfall",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Alderwick",
+    "url": "landfall/lantern/alderwick.html",
+    "sha256": "e8cce95f83663a3e7e18da9daced1acd7ce46a97b8186727a6a785b5bd21cdca"
+  },
+  {
+    "version": "Landfall",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Mill Reach",
+    "url": "landfall/lantern/bridge.html",
+    "sha256": "0cb18b66bb801e606245947f626731b66fa5404c8ff95730fe3cd3f5b93d9ceb"
+  },
+  {
+    "version": "Landfall",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Rime Pass",
+    "url": "landfall/lantern/pass.html",
+    "sha256": "0a1cb7fe45be8c4399ea9dea2c74bad360493a54caf652741522bbe1c89d9a3d"
+  },
+  {
+    "version": "Landfall",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Rookwood",
+    "url": "landfall/lantern/wood.html",
+    "sha256": "e7292c102a1a4a9c6b2f5bd34361f1737b002e8c4e1230c72c22b2eafff5cad3"
+  },
+  {
+    "version": "Landfall",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Sable Hook",
+    "url": "landfall/lantern/bend.html",
+    "sha256": "cee66502f0a116be01580d936bc8a65f88e202e6cbdfaad412ee73c61a7ca412"
+  },
+  {
+    "version": "Landfall",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Reed Glass",
+    "url": "landfall/lantern/reed.html",
+    "sha256": "a8ddcc825a43f534e80b0ec5200e94f2d998f23607c7a9e2a18ef426253c7f6c"
+  },
+  {
+    "version": "Landfall",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Mallow Fold",
+    "url": "landfall/lantern/downs.html",
+    "sha256": "f534120a68a9ac14d87eec5e173ddcc5063085f6576c98d2475a7e504fe350ba"
+  },
+  {
+    "version": "Landfall",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Sledge Hook",
+    "url": "landfall/lantern/alpine.html",
+    "sha256": "27becf042ee60d861985caac8a7fb9a5fdebc8bf84edcff197a18fa7c8b7aa57"
+  },
+  {
+    "version": "Landfall",
+    "date": "2026-12-24",
+    "layout": "lantern",
+    "place": "Taper Hollow",
+    "url": "landfall/lantern/hollow.html",
+    "sha256": "2ce15496db3dc9eb47bf5d28ee7bc08cccbe4b0e57e71b5dc128e6b3d8a611c6"
+  },
+  {
+    "version": "Landfall",
+    "date": "2026-12-24",
+    "layout": "compass",
+    "place": "Alderwick",
+    "url": "landfall/compass/alderwick.html",
+    "sha256": "4c41a511436949f59212282c530765867d58ed9cf4011db84906ca14281e7cf9"
+  },
+  {
+    "version": "Landfall",
+    "date": "2026-12-24",
+    "layout": "compass",
+    "place": "Rime Pass",
+    "url": "landfall/compass/pass.html",
+    "sha256": "8c6ff403c0938fcfd7bae83fbb542d85e6949c2f4ad7204ca8280a7fbd40afdc"
+  },
+  {
+    "version": "Landfall",
+    "date": "2026-12-24",
+    "layout": "compass",
+    "place": "Rookwood",
+    "url": "landfall/compass/wood.html",
+    "sha256": "04a2508e49b297ad4c774743045c390abf36011ac91e1a3498f1fdbf1bf33de2"
+  },
+  {
+    "version": "Landfall",
+    "date": "2026-12-24",
+    "layout": "compass",
+    "place": "Mill Reach",
+    "url": "landfall/compass/bridge.html",
+    "sha256": "9b0b3d8736daae2941e67e0ea1bc5fb163aeae7375022ffbef387f09ef24df8e"
+  },
+  {
+    "version": "Landfall",
+    "date": "2026-12-24",
+    "layout": "gazetteer",
+    "place": "Alderwick",
+    "url": "landfall/gazetteer/alderwick.html",
+    "sha256": "0ec333a64a312f41feeed6a93eaf9ced62edc528e0bbdece5503ea3db401bac7"
+  },
+  {
+    "version": "Landfall",
+    "date": "2026-12-24",
+    "layout": "gazetteer",
+    "place": "Rime Pass",
+    "url": "landfall/gazetteer/pass.html",
+    "sha256": "dce5de0ddb052283f498a4cdf2f279d5f71c5bc6aa45a729e3d8df2ce0ad16cd"
+  },
+  {
+    "version": "Landfall",
+    "date": "2026-12-24",
+    "layout": "gazetteer",
+    "place": "Rookwood",
+    "url": "landfall/gazetteer/wood.html",
+    "sha256": "dfd68b807006df13af00afe5b219fa45ae25d8535b85a1ba474a5cc18e4c6e13"
+  },
+  {
+    "version": "Landfall",
+    "date": "2026-12-24",
+    "layout": "gazetteer",
+    "place": "Mill Reach",
+    "url": "landfall/gazetteer/bridge.html",
+    "sha256": "c327eca83a0b7ab60dbd4dc7a806f11848f0ef5709ec3a113c9a1b494db8040c"
+  },
+  {
+    "version": "Orchard camera",
+    "date": "2026-12-24",
+    "layout": "",
+    "place": "Alderwick",
+    "url": "orchard-camera/alderwick.html#scene&spring&look=day&tree=orchard-2",
+    "sha256": "38f4e3360d5d724c8c3ae42e92a705cb6c5c1973546600b76a12f6170399890b"
+  },
+  {
+    "version": "Orchard camera",
+    "date": "2026-12-24",
+    "layout": "",
+    "place": "Taper Hollow",
+    "url": "orchard-camera/hollow.html#scene&spring&look=day&tree=hive",
+    "sha256": "e6a860d518d1c20663907772091a7fc71a05fdbf3d8fed53292c646fe4b5a0c6"
+  },
+  {
+    "version": "Orchard camera",
+    "date": "2026-12-24",
+    "layout": "",
+    "place": "Mallow Fold",
+    "url": "orchard-camera/downs.html#scene&spring&look=day&tree=apple-a",
+    "sha256": "bb9e984c82775f7cda059b66c46410043f20ac368135bb6d7d848a4e766cdbec"
+  }
+]

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Living Maps Labs · Prototype archive</title>
+<meta name="description" content="Walk through the history of Living Maps. Explore experimental tabletop maps, illustrated plans and 3D scenes.">
+<link rel="icon" href="favicon.svg">
+<style>
+@font-face{font-family:DM;src:url(dm-sans.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:EB;src:url(eb-garamond.woff2);font-weight:400 800;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;color:#183632;background:#f8f5ec;font:16px/1.5 DM,sans-serif}
+header,footer{color:#faf3de;background:#102d29}
+nav,main,.foot,.banner{width:min(1160px,90%);margin:auto}
+nav,.brand,.foot,.tools,.heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+nav{height:74px;border-bottom:1px solid #ffffff26}
+a{color:inherit;text-underline-offset:4px}
+nav a{text-decoration:none;font-size:15px;font-weight:600}
+nav a:hover,footer a:hover{text-decoration:underline}
+.brand{gap:10px;font:500 28px EB,Georgia,serif}
+.brand span,small{font:700 12px/1.4 DM,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+.brand span{color:#e8c78a;border-left:1px solid #85968c;padding-left:13px;margin-left:3px}
+.banner{display:grid;grid-template-columns:45% 55%;align-items:center;padding:36px 0 44px}
+.banner small{color:#e7c689}
+h1,h2,h3{font:500 50px/1 EB,Georgia,serif;letter-spacing:-.025em;margin:0}
+h1{font-size:clamp(46px,5vw,70px);margin:14px 0}
+.banner p{color:#d2dfd6;font-size:17px;max-width:390px;margin:0 25px 23px 0}
+.primary{display:inline-flex;align-items:center;gap:24px;border-radius:4px;background:#f0cc8b;color:#152f29;text-decoration:none;font-weight:700;padding:12px 20px}
+.primary:hover{background:#ffe4ac}
+figure{margin:0;position:relative}
+figure img{width:100%;display:block;aspect-ratio:2.1;object-fit:cover;object-position:50% 54%;border-radius:5px}
+figure span{position:absolute;bottom:10px;right:12px;color:white;background:#10211fc9;padding:6px 12px;border-radius:3px;font-size:13px}
+figure a:hover span{background:#102d29}
+main{margin:44px auto 60px}
+h2{font-size:42px}
+.heading{align-items:baseline;flex-wrap:wrap;gap:6px}
+.heading a,.foot{font-size:14px}
+main>p{margin:9px 0 24px;color:#4a605a}
+.tools{flex-wrap:wrap;padding:12px 0;background:#f8f5ec;position:sticky;top:0;z-index:3;border-bottom:1px solid #8e9f96}
+input,select,button{min-height:44px;background:#fffdf6;color:#153831;border:1px solid #a2aca2;border-radius:5px;padding:10px 14px;font:500 15px DM,sans-serif}
+select,button{cursor:pointer}
+input{flex:1;min-width:185px}
+output{font-size:14px;font-weight:600;min-width:97px}
+article{display:grid;grid-template-columns:35% 1fr;gap:28px;padding:26px 0;border-bottom:1px solid #ced3c8;align-items:center;scroll-margin-top:75px}
+[hidden]{display:none!important}
+article:target{background:#f2e9d4;box-shadow:0 0 0 9px #f2e9d4}
+article small{font-size:11px;color:#875326}
+h3{font-size:31px;margin:5px 0}
+h3 a{text-decoration:none}
+h3 a:hover{text-decoration:underline}
+article p{font-size:15px;margin:0;color:#52635b;max-width:330px}
+.links{display:grid;gap:12px}
+.layout{display:flex;align-items:baseline;gap:10px}
+.layout b{min-width:84px;font-size:14px}
+.layout div{display:flex;gap:7px;flex-wrap:wrap}
+.layout a{padding:8px 12px;border:1px solid #b1c3b7;border-radius:4px;font-size:15px;background:#edf2e9;text-decoration:none;font-weight:600}
+.layout a:hover,.layout a:focus-visible{background:#184a40;color:white}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #bc762e;outline-offset:3px}
+.foot{padding:28px 0;flex-wrap:wrap}
+.foot p{max-width:660px}
+#archive{scroll-margin-top:20px}
+@media(max-width:800px){
+.banner{grid-template-columns:1fr;padding:26px 0;gap:25px}
+.banner p{max-width:540px}
+figure img{aspect-ratio:2.25}
+article{grid-template-columns:1fr;gap:16px;scroll-margin-top:145px}
+article p{max-width:none}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+input{grid-column:1/-1;width:100%}
+select{min-width:0;padding:9px 6px;font-size:14px}
+output{grid-column:1/-1}
+.layout{display:grid;gap:5px}
+.brand{font-size:23px;gap:6px}
+.brand img{width:32px}
+nav{gap:4px;height:60px}
+nav>a:last-child{font-size:13px}
+h2{font-size:34px}
+main{margin-top:28px}
+}
+@media(max-height:530px){.tools{position:static}}
+</style></head><body>
+<header><nav><a class="brand" href="./"><img src="favicon.svg" width="42" alt="">Living Maps <span>Labs</span></a><a href="#archive">Browse versions ↓</a></nav>
+<div class="banner"><div><small>Featured prototype · Landfall</small>
+<h1>The Fieldbook</h1><p>Stand watch at Rime Pass, cross a flooded ford or step inside the inn. Explore four encounters on illustrated maps and in 3D.</p>
+<a class="primary" href="fieldbook/">Open Fieldbook <span aria-hidden="true">→</span></a></div>
+<figure><a href="landfall/lantern/pass.html#scene&vigil"><img alt="Two travellers by a campfire outside the snow-covered gates" src="fieldbook/art/0.png"><span>Rime Pass · Open 3D scene ↗</span></a></figure></div></header>
+<main id="archive"><div class="heading"><h2>Prototype archive</h2><a href="orchard-camera/hollow.html#scene&spring&look=day&tree=hive">Try the orchard camera ↗</a></div>
+<p>December 22–24, 2026 · Experimental snapshots. Search for a place to follow it across versions. 3D requires WebGL 2.</p>
+<div class="tools" hidden><input type="search" aria-label="Search by version, place or feature" placeholder="Find a version, place or feature…">
+<select aria-label="Series" id="series"><option value="">All series</option><option>Latest</option><option>Soundings</option><option>Studio</option><option>Checkpoints</option><option>Early studies</option></select>
+<select aria-label="Order" id="order"><option value="new">Newest first</option><option value="old">Oldest first</option></select><output aria-live="polite"></output></div>
+<p id="empty" hidden>No versions match these filters. <button>Clear filters</button></p>
+<section aria-label="Map versions"><article id="orchard-camera" data-series="Latest"><div><small>Latest · Dec 24</small><h3><a href="#orchard-camera">Orchard camera</a></h3><p>Camera trial · Walk beneath the spring blossoms.</p></div><div class="links"><div class="layout"><div><a href="orchard-camera/alderwick.html#scene&spring&look=day&tree=orchard-2">Alderwick</a><a href="orchard-camera/hollow.html#scene&spring&look=day&tree=hive">Taper Hollow</a><a href="orchard-camera/downs.html#scene&spring&look=day&tree=apple-a">Mallow Fold</a></div></div></div></article>
+<article id="landfall" data-series="Latest"><div><small>Latest · Dec 24</small><h3><a href="#landfall">Landfall</a></h3><p>Nine districts · Try the same route in three layouts.</p></div><div class="links"><div class="layout"><b>Lantern</b><div><a href="landfall/lantern/alderwick.html">Alderwick</a><a href="landfall/lantern/bridge.html">Mill Reach</a><a href="landfall/lantern/pass.html">Rime Pass</a><a href="landfall/lantern/wood.html">Rookwood</a><a href="landfall/lantern/bend.html">Sable Hook</a><a href="landfall/lantern/reed.html">Reed Glass</a><a href="landfall/lantern/downs.html">Mallow Fold</a><a href="landfall/lantern/alpine.html">Sledge Hook</a><a href="landfall/lantern/hollow.html">Taper Hollow</a></div></div><div class="layout"><b>Compass</b><div><a href="landfall/compass/alderwick.html">Alderwick</a><a href="landfall/compass/pass.html">Rime Pass</a><a href="landfall/compass/wood.html">Rookwood</a><a href="landfall/compass/bridge.html">Mill Reach</a></div></div><div class="layout"><b>Gazetteer</b><div><a href="landfall/gazetteer/alderwick.html">Alderwick</a><a href="landfall/gazetteer/pass.html">Rime Pass</a><a href="landfall/gazetteer/wood.html">Rookwood</a><a href="landfall/gazetteer/bridge.html">Mill Reach</a></div></div></div></article>
+<article id="riverstone" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#riverstone">Riverstone</a></h3><p>Flood crossings</p></div><div class="links"><div class="layout"><div><a href="riverstone/lantern/bridge.html">Mill Reach</a></div></div></div></article>
+<article id="freshet" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#freshet">Freshet</a></h3><p>Flood crossings</p></div><div class="links"><div class="layout"><div><a href="freshet/lantern/bridge.html">Mill Reach</a></div></div></div></article>
+<article id="pilgrim" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#pilgrim">Pilgrim</a></h3><p>Dawn and travellers</p></div><div class="links"><div class="layout"><div><a href="pilgrim/lantern/alderwick.html">Alderwick</a></div></div></div></article>
+<article id="embers" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#embers">Embers</a></h3><p>Dawn and travellers</p></div><div class="links"><div class="layout"><div><a href="embers/lantern/alderwick.html">Alderwick</a></div></div></div></article>
+<article id="watch" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#watch">Watch</a></h3><p>Dawn and travellers</p></div><div class="links"><div class="layout"><div><a href="watch/lantern/downs.html">Mallow Fold</a></div></div></div></article>
+<article id="firstlight" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#firstlight">Firstlight</a></h3><p>Dawn and travellers</p></div><div class="links"><div class="layout"><div><a href="firstlight/lantern/alderwick.html">Alderwick</a></div></div></div></article>
+<article id="dew" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#dew">Dew</a></h3><p>Dawn and travellers</p></div><div class="links"><div class="layout"><div><a href="dew/lantern/alderwick.html">Alderwick</a></div></div></div></article>
+<article id="dyers" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#dyers">Dyers</a></h3><p>Materials and colour</p></div><div class="links"><div class="layout"><div><a href="dyers/lantern/alderwick.html">Alderwick</a></div></div></div></article>
+<article id="weaver" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#weaver">Weaver</a></h3><p>Materials and colour</p></div><div class="links"><div class="layout"><div><a href="weaver/lantern/alderwick.html">Alderwick</a></div></div></div></article>
+<article id="tailor" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#tailor">Tailor</a></h3><p>Materials and colour</p></div><div class="links"><div class="layout"><div><a href="tailor/lantern/alderwick.html">Alderwick</a></div></div></div></article>
+<article id="guildhall" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#guildhall">Guildhall</a></h3><p>Materials and colour</p></div><div class="links"><div class="layout"><div><a href="guildhall/lantern/alderwick.html">Alderwick</a></div></div></div></article>
+<article id="canopy" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#canopy">Canopy</a></h3><p>Seasonal trees</p></div><div class="links"><div class="layout"><div><a href="canopy/lantern/hollow.html">Taper Hollow</a></div></div></div></article>
+<article id="catkin" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#catkin">Catkin</a></h3><p>Seasonal trees</p></div><div class="links"><div class="layout"><div><a href="catkin/lantern/hollow.html">Taper Hollow</a></div></div></div></article>
+<article id="orchard" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#orchard">Orchard</a></h3><p>Seasonal trees</p></div><div class="links"><div class="layout"><div><a href="orchard/lantern/hollow.html">Taper Hollow</a></div></div></div></article>
+<article id="petal" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#petal">Petal</a></h3><p>Seasonal trees</p></div><div class="links"><div class="layout"><div><a href="petal/lantern/hollow.html">Taper Hollow</a></div></div></div></article>
+<article id="roost" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#roost">Roost</a></h3><p>Rooms and interiors</p></div><div class="links"><div class="layout"><div><a href="roost/lantern/hollow.html">Taper Hollow</a></div></div></div></article>
+<article id="hostelry" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#hostelry">Hostelry</a></h3><p>Rooms and interiors</p></div><div class="links"><div class="layout"><div><a href="hostelry/lantern/alderwick.html">Alderwick</a></div></div></div></article>
+<article id="quarters" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#quarters">Quarters</a></h3><p>Rooms and interiors</p></div><div class="links"><div class="layout"><div><a href="quarters/lantern/alderwick.html">Alderwick</a></div></div></div></article>
+<article id="sheaf" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#sheaf">Sheaf</a></h3><p>Rooms and interiors</p></div><div class="links"><div class="layout"><div><a href="sheaf/lantern/downs.html">Mallow Fold</a></div></div></div></article>
+<article id="mullion" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#mullion">Mullion</a></h3><p>Rooms and interiors</p></div><div class="links"><div class="layout"><div><a href="mullion/lantern/alderwick.html">Alderwick</a></div></div></div></article>
+<article id="ale" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#ale">Ale</a></h3><p>Rooms and interiors</p></div><div class="links"><div class="layout"><div><a href="ale/lantern/alderwick.html">Alderwick</a></div></div></div></article>
+<article id="banquet" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#banquet">Banquet</a></h3><p>Rooms and interiors</p></div><div class="links"><div class="layout"><div><a href="banquet/lantern/alderwick.html">Alderwick</a></div></div></div></article>
+<article id="feast" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#feast">Feast</a></h3><p>Rooms and interiors</p></div><div class="links"><div class="layout"><div><a href="feast/lantern/alderwick.html">Alderwick</a></div></div></div></article>
+<article id="candle" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#candle">Candle</a></h3><p>Rooms and interiors</p></div><div class="links"><div class="layout"><div><a href="candle/lantern/alderwick.html">Alderwick</a></div></div></div></article>
+<article id="grotto" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#grotto">Grotto</a></h3><p>Cave entrances</p></div><div class="links"><div class="layout"><div><a href="grotto/lantern/hollow.html">Taper Hollow</a></div></div></div></article>
+<article id="vault" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#vault">Vault</a></h3><p>Cave entrances</p></div><div class="links"><div class="layout"><div><a href="vault/lantern/hollow.html">Taper Hollow</a></div></div></div></article>
+<article id="watermill" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#watermill">Watermill</a></h3><p>Mill studies</p></div><div class="links"><div class="layout"><div><a href="watermill/lantern/alderwick.html">Alderwick</a></div></div></div></article>
+<article id="millpond" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#millpond">Millpond</a></h3><p>Mill studies</p></div><div class="links"><div class="layout"><div><a href="millpond/lantern/bridge.html">Mill Reach</a></div></div></div></article>
+<article id="flurry" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#flurry">Flurry</a></h3><p>Winter lighting</p></div><div class="links"><div class="layout"><div><a href="flurry/lantern/pass.html">Rime Pass</a></div></div></div></article>
+<article id="solstice" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#solstice">Solstice</a></h3><p>Winter lighting</p></div><div class="links"><div class="layout"><div><a href="solstice/lantern/pass.html">Rime Pass</a></div></div></div></article>
+<article id="polar" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#polar">Polar</a></h3><p>Winter lighting</p></div><div class="links"><div class="layout"><div><a href="polar/lantern/pass.html">Rime Pass</a></div></div></div></article>
+<article id="winterlight" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#winterlight">Winterlight</a></h3><p>Winter lighting</p></div><div class="links"><div class="layout"><div><a href="winterlight/lantern/pass.html">Rime Pass</a></div></div></div></article>
+<article id="aurora" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#aurora">Aurora</a></h3><p>Winter lighting</p></div><div class="links"><div class="layout"><div><a href="aurora/lantern/pass.html">Rime Pass</a></div></div></div></article>
+<article id="fair" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#fair">Fair</a></h3><p>Table play</p></div><div class="links"><div class="layout"><div><a href="fair/lantern/alderwick.html">Alderwick</a></div></div></div></article>
+<article id="marks" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#marks">Marks</a></h3><p>Table play</p></div><div class="links"><div class="layout"><div><a href="marks/lantern/alderwick.html">Alderwick</a></div></div></div></article>
+<article id="cutwater" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#cutwater">Cutwater</a></h3><p>Table play</p></div><div class="links"><div class="layout"><div><a href="cutwater/lantern/bridge.html">Mill Reach</a></div></div></div></article>
+<article id="tabletop" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#tabletop">Tabletop</a></h3><p>Table play</p></div><div class="links"><div class="layout"><div><a href="tabletop/lantern/alderwick.html">Alderwick</a></div></div></div></article>
+<article id="book" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#book">Book</a></h3><p>Fields, print and light</p></div><div class="links"><div class="layout"><div><a href="book/lantern/alderwick.html">Alderwick</a></div></div></div></article>
+<article id="folklore" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#folklore">Folklore</a></h3><p>Fields, print and light</p></div><div class="links"><div class="layout"><div><a href="folklore/lantern/wood.html">Rookwood</a></div></div></div></article>
+<article id="wyvern" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#wyvern">Wyvern</a></h3><p>Fields, print and light</p></div><div class="links"><div class="layout"><div><a href="wyvern/lantern/pass.html">Rime Pass</a></div></div></div></article>
+<article id="sunshine" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#sunshine">Sunshine</a></h3><p>Fields, print and light</p></div><div class="links"><div class="layout"><div><a href="sunshine/lantern/alderwick.html">Alderwick</a></div></div></div></article>
+<article id="meadow" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#meadow">Meadow</a></h3><p>Fields, print and light</p></div><div class="links"><div class="layout"><div><a href="meadow/lantern/downs.html">Mallow Fold</a></div></div></div></article>
+<article id="printroom" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#printroom">Printroom</a></h3><p>Fields, print and light</p></div><div class="links"><div class="layout"><div><a href="printroom/lantern/alderwick.html">Alderwick</a></div></div></div></article>
+<article id="printshop" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#printshop">Printshop</a></h3><p>Fields, print and light</p></div><div class="links"><div class="layout"><div><a href="printshop/lantern/alderwick.html">Alderwick</a></div></div></div></article>
+<article id="harvest" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#harvest">Harvest</a></h3><p>Fields, print and light</p></div><div class="links"><div class="layout"><div><a href="harvest/lantern/downs.html">Mallow Fold</a></div></div></div></article>
+<article id="prospect" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#prospect">Prospect</a></h3><p>Terrain and buildings</p></div><div class="links"><div class="layout"><div><a href="prospect/lantern/alderwick.html">Alderwick</a></div></div></div></article>
+<article id="atelier" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#atelier">Atelier</a></h3><p>Terrain and buildings</p></div><div class="links"><div class="layout"><div><a href="atelier/lantern/alderwick.html">Alderwick</a></div></div></div></article>
+<article id="copper" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#copper">Copper</a></h3><p>Terrain and buildings</p></div><div class="links"><div class="layout"><div><a href="copper/lantern/alderwick.html">Alderwick</a></div></div></div></article>
+<article id="guild" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#guild">Guild</a></h3><p>Terrain and buildings</p></div><div class="links"><div class="layout"><div><a href="guild/lantern/alderwick.html">Alderwick</a></div></div></div></article>
+<article id="rain" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#rain">Rain</a></h3><p>Terrain and buildings</p></div><div class="links"><div class="layout"><div><a href="rain/lantern/bend.html">Sable Hook</a></div></div></div></article>
+<article id="harbour" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#harbour">Harbour</a></h3><p>Water and reflections</p></div><div class="links"><div class="layout"><div><a href="harbour/lantern/bend.html">Sable Hook</a></div></div></div></article>
+<article id="crossing" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#crossing">Crossing</a></h3><p>Water and reflections</p></div><div class="links"><div class="layout"><div><a href="crossing/lantern/bridge.html">Mill Reach</a></div></div></div></article>
+<article id="first" data-series="Soundings"><div><small>Soundings · Dec 24</small><h3><a href="#first">First</a></h3><p>Water and reflections</p></div><div class="links"><div class="layout"><div><a href="first/lantern/bridge.html">Mill Reach</a></div></div></div></article>
+<article id="afterlight" data-series="Studio"><div><small>Studio · Dec 23</small><h3><a href="#afterlight">Afterlight</a></h3><p>Compare the light on paper and at street level.</p></div><div class="links"><div class="layout"><b>Lantern</b><div><a href="afterlight/lantern/alderwick.html">Alderwick</a><a href="afterlight/lantern/bridge.html">Mill Reach</a><a href="afterlight/lantern/pass.html">Rime Pass</a><a href="afterlight/lantern/wood.html">Rookwood</a></div></div><div class="layout"><b>Compass</b><div><a href="afterlight/compass/alderwick.html">Alderwick</a><a href="afterlight/compass/bridge.html">Mill Reach</a><a href="afterlight/compass/pass.html">Rime Pass</a><a href="afterlight/compass/wood.html">Rookwood</a></div></div><div class="layout"><b>Gazetteer</b><div><a href="afterlight/gazetteer/alderwick.html">Alderwick</a><a href="afterlight/gazetteer/bridge.html">Mill Reach</a><a href="afterlight/gazetteer/pass.html">Rime Pass</a><a href="afterlight/gazetteer/wood.html">Rookwood</a></div></div></div></article>
+<article id="crossroads" data-series="Studio"><div><small>Studio · Dec 23</small><h3><a href="#crossroads">Crossroads</a></h3><p>Switch between three ways of navigating the same district.</p></div><div class="links"><div class="layout"><b>Lantern</b><div><a href="crossroads/lantern/alderwick.html">Alderwick</a><a href="crossroads/lantern/bridge.html">Mill Reach</a><a href="crossroads/lantern/pass.html">Rime Pass</a><a href="crossroads/lantern/wood.html">Rookwood</a></div></div><div class="layout"><b>Compass</b><div><a href="crossroads/compass/alderwick.html">Alderwick</a><a href="crossroads/compass/bridge.html">Mill Reach</a><a href="crossroads/compass/pass.html">Rime Pass</a><a href="crossroads/compass/wood.html">Rookwood</a></div></div><div class="layout"><b>Gazetteer</b><div><a href="crossroads/gazetteer/alderwick.html">Alderwick</a><a href="crossroads/gazetteer/bridge.html">Mill Reach</a><a href="crossroads/gazetteer/pass.html">Rime Pass</a><a href="crossroads/gazetteer/wood.html">Rookwood</a></div></div></div></article>
+<article id="ux-studio" data-series="Studio"><div><small>Studio · Dec 23</small><h3><a href="#ux-studio">Studio layouts</a></h3><p>Early layouts for the map, the controls and the walking view.</p></div><div class="links"><div class="layout"><b>Lantern</b><div><a href="ux-studio/lantern/alderwick.html">Alderwick</a><a href="ux-studio/lantern/bridge.html">Mill Reach</a><a href="ux-studio/lantern/pass.html">Rime Pass</a><a href="ux-studio/lantern/wood.html">Rookwood</a></div></div><div class="layout"><b>Compass</b><div><a href="ux-studio/compass/alderwick.html">Alderwick</a><a href="ux-studio/compass/bridge.html">Mill Reach</a><a href="ux-studio/compass/pass.html">Rime Pass</a><a href="ux-studio/compass/wood.html">Rookwood</a></div></div><div class="layout"><b>Gazetteer</b><div><a href="ux-studio/gazetteer/alderwick.html">Alderwick</a><a href="ux-studio/gazetteer/bridge.html">Mill Reach</a><a href="ux-studio/gazetteer/pass.html">Rime Pass</a><a href="ux-studio/gazetteer/wood.html">Rookwood</a></div></div></div></article>
+<article id="threshold" data-series="Checkpoints"><div><small>Checkpoints · Dec 23</small><h3><a href="#threshold">Threshold</a></h3><p>Compare a winter pass with the wooded road.</p></div><div class="links"><div class="layout"><div><a href="threshold/alderwick.html">Alderwick</a><a href="threshold/bridge.html">Mill Reach</a><a href="threshold/pass.html">Rime Pass</a><a href="threshold/wood.html">Rookwood</a></div></div></div></article>
+<article id="snowline" data-series="Checkpoints"><div><small>Checkpoints · Dec 23</small><h3><a href="#snowline">Snowline</a></h3><p>Rime Pass and Rookwood join the collection.</p></div><div class="links"><div class="layout"><div><a href="snowline/alderwick.html">Alderwick</a><a href="snowline/bridge.html">Mill Reach</a><a href="snowline/pass.html">Rime Pass</a><a href="snowline/wood.html">Rookwood</a></div></div></div></article>
+<article id="waymark" data-series="Checkpoints"><div><small>Checkpoints · Dec 23</small><h3><a href="#waymark">Waymark</a></h3><p>A steadier start for the first walk.</p></div><div class="links"><div class="layout"><div><a href="waymark/alderwick.html">Alderwick</a><a href="waymark/bridge.html">Mill Reach</a></div></div></div></article>
+<article id="quicklight" data-series="Checkpoints"><div><small>Checkpoints · Dec 23</small><h3><a href="#quicklight">Quicklight</a></h3><p>A faster switch between the map and the river.</p></div><div class="links"><div class="layout"><div><a href="quicklight/alderwick.html">Alderwick</a><a href="quicklight/bridge.html">Mill Reach</a></div></div></div></article>
+<article id="mill-reach" data-series="Checkpoints"><div><small>Checkpoints · Dec 23</small><h3><a href="#mill-reach">Mill Reach</a></h3><p>Follow the Millrace through the second settlement.</p></div><div class="links"><div class="layout"><div><a href="mill-reach/alderwick.html">Alderwick</a><a href="mill-reach/bridge.html">Mill Reach</a></div></div></div></article>
+<article id="workbench" data-series="Checkpoints"><div><small>Checkpoints · Dec 23</small><h3><a href="#workbench">Workbench</a></h3><p>Preview a new roof on the Rising Sun.</p></div><div class="links"><div class="layout"><div><a href="workbench/alderwick.html">Alderwick</a><a href="workbench/bridge.html">Mill Reach</a></div></div></div></article>
+<article id="passage" data-series="Checkpoints"><div><small>Checkpoints · Dec 23</small><h3><a href="#passage">Passage</a></h3><p>Cross the bridge, find the porch and walk back.</p></div><div class="links"><div class="layout"><div><a href="passage/alderwick.html">Alderwick</a><a href="passage/bridge.html">Mill Reach</a></div></div></div></article>
+<article id="riverlight" data-series="Checkpoints"><div><small>Checkpoints · Dec 23</small><h3><a href="#riverlight">Riverlight</a></h3><p>Look for changes to the riverbank, timber and inn light.</p></div><div class="links"><div class="layout"><div><a href="riverlight/alderwick.html">Alderwick</a><a href="riverlight/bridge.html">Mill Reach</a></div></div></div></article>
+<article id="arrival" data-series="Checkpoints"><div><small>Checkpoints · Dec 23</small><h3><a href="#arrival">Arrival</a></h3><p>Baseline · Both maps match Brook exactly.</p></div><div class="links"><div class="layout"><div><a href="arrival/alderwick.html">Alderwick</a><a href="arrival/bridge.html">Mill Reach</a></div></div></div></article>
+<article id="brook" data-series="Early studies"><div><small>Early studies · Dec 22</small><h3><a href="#brook">Brook</a></h3><p>Alderwick joins four smaller test maps.</p></div><div class="links"><div class="layout"><div><a href="brook/alderwick.html">Alderwick</a><a href="brook/bridge.html">Mill Reach</a><a href="brook/banks.html">Banks</a><a href="brook/dry.html">Hayloft</a><a href="brook/clearing.html">Meadow</a></div></div></div></article>
+<article id="cinder" data-series="Early studies"><div><small>Early studies · Dec 22</small><h3><a href="#cinder">Cinder</a></h3><p>Try the same controls on riverbanks and dry ground.</p></div><div class="links"><div class="layout"><div><a href="cinder/bridge.html">Mill Reach</a><a href="cinder/banks.html">Banks</a><a href="cinder/dry.html">Hayloft</a><a href="cinder/clearing.html">Meadow</a></div></div></div></article>
+<article id="lantern" data-series="Early studies"><div><small>Early studies · Dec 22</small><h3><a href="#lantern">Lantern</a></h3><p>Early lighting studies across four landscapes.</p></div><div class="links"><div class="layout"><div><a href="lantern/bridge.html">Mill Reach</a><a href="lantern/banks.html">Banks</a><a href="lantern/dry.html">Hayloft</a><a href="lantern/clearing.html">Meadow</a></div></div></div></article>
+<article id="craft" data-series="Early studies"><div><small>Early studies · Dec 22</small><h3><a href="#craft">Lantern Craft</a></h3><p>The first mill and river studies in this collection.</p></div><div class="links"><div class="layout"><div><a href="craft/bridge.html">Mill Reach</a><a href="craft/banks.html">Banks</a></div></div></div></article></section></main>
+<footer><div class="foot"><p>Living Maps Labs · Selected examples from each build. Soundings includes one map per intermediate version. Older builds retain their original labels and controls.</p><a href="inventory.json">Map inventory</a><a href="licenses.txt">Third-party notices</a><a href="#">Back to top ↑</a></div></footer>
+<script>
+const find=s=>document.querySelector(s),list=find('section'),rows=[...list.children],q=find('input'),era=find('#series'),order=find('#order')
+const terms=rows.map(r=>[r.id,...[...r.querySelectorAll('small,h3,p,b,.layout a')].map(x=>x.textContent)].join(' ').toLowerCase())
+function filter(){
+ let n=0
+ const parts=q.value.toLowerCase().trim().split(/\s+/)
+ rows.forEach((r,i)=>{r.hidden=!!((era.value&&r.dataset.series!==era.value)||!parts.every(p=>terms[i].includes(p)));if(!r.hidden)n++})
+ find('output').textContent=n+(n===1?' version':' versions')
+ find('#empty').hidden=!!n
+ const u=new URL(location.href)
+ for(const [key,val] of [['q',q.value],['series',era.value],['order',order.value==='old'?'old':'']])val?u.searchParams.set(key,val):u.searchParams.delete(key)
+ if(rows.some(r=>r.hidden&&u.hash==='#'+r.id))u.hash=''
+ if(u.href!==location.href)history.replaceState(null,'',u)
+}
+function sort(){list.replaceChildren(...(order.value==='old'?[...rows].reverse():rows));filter()}
+const params=new URLSearchParams(location.search)
+q.value=params.get('q')||''
+era.value=params.get('series')||''
+if(era.selectedIndex<0)era.value=''
+order.value=params.get('order')==='old'?'old':'new'
+q.oninput=era.onchange=filter
+order.onchange=sort
+find('button').onclick=()=>{era.value=q.value='';filter();q.focus()}
+find('.tools').hidden=false
+sort()
+</script></body></html>

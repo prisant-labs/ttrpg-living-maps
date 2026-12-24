@@ -5,7 +5,8 @@
     "layout": "",
     "place": "Mill Reach",
     "url": "craft/bridge.html",
-    "sha256": "0156807a1847dadf43fc98168c3b34c710b8b3a5cbfe5508afc0f54accff3883"
+    "sha256": "b5ffa978cb935f327a91db4d23107f1731620bdadfd47b783588a96b603c0049",
+    "adaptation": "Corrected place label"
   },
   {
     "version": "Lantern Craft",
@@ -13,7 +14,8 @@
     "layout": "",
     "place": "Banks",
     "url": "craft/banks.html",
-    "sha256": "ca3ddd632a495fbaf5a9c0c9b716d83897b09d1c009a6e2f074d427cd6905215"
+    "sha256": "245696a07d8ec3193ef435107e8b7a9bcc08a5eb95efbb886024f6d2e5b19c43",
+    "adaptation": "Corrected place label"
   },
   {
     "version": "Lantern",
@@ -21,7 +23,7 @@
     "layout": "",
     "place": "Mill Reach",
     "url": "lantern/bridge.html",
-    "sha256": "a4fa755e7d20966b1c71c2eb98a57cb494e17a5012629f1567ba24238e5098ca"
+    "sha256": "d8db5a3f072584b4c69c78720367dfc71d4d8efbb02ea9ef12782b6ba647c13e"
   },
   {
     "version": "Lantern",
@@ -29,7 +31,7 @@
     "layout": "",
     "place": "Banks",
     "url": "lantern/banks.html",
-    "sha256": "9d18a4794600e2da49484a89056c6888af42a4f56ba90998476230ed4adeecb6"
+    "sha256": "cc5911e85c0827ece8795ec24902c4394ea6a9ee1ca9914df61567d3804af68e"
   },
   {
     "version": "Lantern",
@@ -37,7 +39,7 @@
     "layout": "",
     "place": "Hayloft",
     "url": "lantern/dry.html",
-    "sha256": "357a902aa8891d8d5e60c9bc058409b06126cb88ac8cffa890e2ed053fb2add8"
+    "sha256": "09b5c97b08b2f7b9ade48046d99305ac3e6d06b5225de1151903da42f0bb8823"
   },
   {
     "version": "Lantern",
@@ -45,7 +47,7 @@
     "layout": "",
     "place": "Meadow",
     "url": "lantern/clearing.html",
-    "sha256": "df47b4868e918b94c3b97f65a0ad50b01776c07aa3d9d8afd0be16b736a3e3db"
+    "sha256": "e4ad6d72489cbbb889395f11f444581c1fb01f1555de3a6e251a65dc6c58fb54"
   },
   {
     "version": "Cinder",
@@ -53,7 +55,7 @@
     "layout": "",
     "place": "Mill Reach",
     "url": "cinder/bridge.html",
-    "sha256": "977b6a32d707fafdca72edfde22851db58b99c20f456214ca33504e5544b0e41"
+    "sha256": "7aaae60e8c5aa5a5956fd662077c5942b7aecebf1c5d5f25ce25035455b0dd13"
   },
   {
     "version": "Cinder",
@@ -61,7 +63,7 @@
     "layout": "",
     "place": "Banks",
     "url": "cinder/banks.html",
-    "sha256": "885eaaedaab0e86efbf781af17de64b95a9c6ae4616682e104f3f24b09ed0988"
+    "sha256": "776ed14128901c35a1e65241c26a76b8800ca56a355a0332c3f51bae8d864760"
   },
   {
     "version": "Cinder",
@@ -69,7 +71,7 @@
     "layout": "",
     "place": "Hayloft",
     "url": "cinder/dry.html",
-    "sha256": "03842cd5ed73d40d91eeb63463d0cb15d8a8f59c3435d4e8fc1217fcc17ab04b"
+    "sha256": "fe7c85cdd0a4065f6847871512e9d7f18cc4338cc50cc4442e974f690e031c8c"
   },
   {
     "version": "Cinder",
@@ -77,7 +79,7 @@
     "layout": "",
     "place": "Meadow",
     "url": "cinder/clearing.html",
-    "sha256": "9ec437d27baecfa88d2c679fa768ce5d68faeed8f8cb4450b8e43f6fb9a5c3c8"
+    "sha256": "83c2572164f46f3314be75e3218c6bd780b800299b61e1e0aa4a71b28a55553f"
   },
   {
     "version": "Brook",
@@ -85,7 +87,7 @@
     "layout": "",
     "place": "Alderwick",
     "url": "brook/alderwick.html",
-    "sha256": "96e808965c0d9d5bda69f154b0a763391c9bc94259c65f801089da56e1e81ac2"
+    "sha256": "6a8ef4845cffbd9a9762462ed2f3b2cf51b73729a3013ae21bdd78cadad2ab75"
   },
   {
     "version": "Brook",
@@ -93,7 +95,7 @@
     "layout": "",
     "place": "Mill Reach",
     "url": "brook/bridge.html",
-    "sha256": "30cf25197c3f6c2dea5c278154162b98768323ef6e60feb930c4608df1e2a48b"
+    "sha256": "5977bcc2b9d4bd8609a3c0db64a9376c08be957851db3747249f3838496860e3"
   },
   {
     "version": "Brook",
@@ -101,7 +103,7 @@
     "layout": "",
     "place": "Banks",
     "url": "brook/banks.html",
-    "sha256": "f8f1861a4261d95940f0eb46fd7f5bd6f09d418562dda440c0b47c8323af7830"
+    "sha256": "dc73e383e9133eb52e4e55fed1f37e637e1dfa445e1a2f353d181b32ec44c772"
   },
   {
     "version": "Brook",
@@ -109,7 +111,7 @@
     "layout": "",
     "place": "Hayloft",
     "url": "brook/dry.html",
-    "sha256": "afa6b38d006543ebe89960580929f1d9fb55c0fb132805bcf6a63fd4db9454d4"
+    "sha256": "222646be59a5f85128565e2750b8b1a773dc76a4a76fc58ddbab382508001b99"
   },
   {
     "version": "Brook",
@@ -117,7 +119,8 @@
     "layout": "",
     "place": "Meadow",
     "url": "brook/clearing.html",
-    "sha256": "725ad2466814ea5facc7c455d978d798f938f394c2494cde129710c3a17d209d"
+    "sha256": "0ca9f8fffb12a738a5d828f98f946a0629ef0720486a6ecf292ed454e7bb97ed",
+    "adaptation": "Supplied empty building list for the meadow"
   },
   {
     "version": "Arrival",
@@ -125,7 +128,7 @@
     "layout": "",
     "place": "Alderwick",
     "url": "arrival/alderwick.html",
-    "sha256": "96e808965c0d9d5bda69f154b0a763391c9bc94259c65f801089da56e1e81ac2"
+    "sha256": "6a8ef4845cffbd9a9762462ed2f3b2cf51b73729a3013ae21bdd78cadad2ab75"
   },
   {
     "version": "Arrival",
@@ -133,7 +136,7 @@
     "layout": "",
     "place": "Mill Reach",
     "url": "arrival/bridge.html",
-    "sha256": "30cf25197c3f6c2dea5c278154162b98768323ef6e60feb930c4608df1e2a48b"
+    "sha256": "5977bcc2b9d4bd8609a3c0db64a9376c08be957851db3747249f3838496860e3"
   },
   {
     "version": "Riverlight",
@@ -141,7 +144,7 @@
     "layout": "",
     "place": "Alderwick",
     "url": "riverlight/alderwick.html",
-    "sha256": "c6acf23d4f53551746200725e5cef9a0a3719acb1d1d52220f2c7f1bb46225a3"
+    "sha256": "ddb186f8a56e6a7e86073c4ead8b216b4082c8b5ec63a0c81ee7094190e9bfc6"
   },
   {
     "version": "Riverlight",
@@ -149,7 +152,7 @@
     "layout": "",
     "place": "Mill Reach",
     "url": "riverlight/bridge.html",
-    "sha256": "141b6a134e39f1968534bacd3cc6d62ac237361510d7ad35e3a5f83280e8780c"
+    "sha256": "f3ea1658153825128cdca33726c941440029e57e36c7831ff8587e6762f495eb"
   },
   {
     "version": "Passage",
@@ -157,7 +160,7 @@
     "layout": "",
     "place": "Alderwick",
     "url": "passage/alderwick.html",
-    "sha256": "376b90d23e205bcdc61031c212392cdb124df5cacc9f3c374e95ae120419f223"
+    "sha256": "03b57fb21b1fc2c207c01583e65f3291b8c79c9639bbeb05610650b19a8068d0"
   },
   {
     "version": "Passage",
@@ -165,7 +168,7 @@
     "layout": "",
     "place": "Mill Reach",
     "url": "passage/bridge.html",
-    "sha256": "1d84c4b024ca4d801b72934f64310e11f7b2bf5e656a7e905b983817239a15f4"
+    "sha256": "3ed696a9529e88b9bd39c839e0524ba057670b42eb86ac9bc60aefb871dd67a6"
   },
   {
     "version": "Workbench",
@@ -173,7 +176,7 @@
     "layout": "",
     "place": "Alderwick",
     "url": "workbench/alderwick.html",
-    "sha256": "f4a6f1fe5213301bfc1ed50dc355f318f311445ac239f7129d743babffda47f4"
+    "sha256": "e1311ccd4cb460f8dc02e5d1fd081d278a9a5063a7606c0321a6544226477b04"
   },
   {
     "version": "Workbench",
@@ -181,7 +184,7 @@
     "layout": "",
     "place": "Mill Reach",
     "url": "workbench/bridge.html",
-    "sha256": "aa6546cbf78b25f6c0eaeb3c3db6a6dc4a74be36850b92ac4466ae3c71264bbc"
+    "sha256": "be467d4cbe102c69085a9c5c5164a27a9277f30445251c3b6b78d414b2916a80"
   },
   {
     "version": "Mill Reach",
@@ -189,7 +192,7 @@
     "layout": "",
     "place": "Alderwick",
     "url": "mill-reach/alderwick.html",
-    "sha256": "e9cac11f7351bfe7b00d066a12aee76411e4b318a77afd8f2f324d69fd5adf0c"
+    "sha256": "66e0c98d3e0322a7853cfe13d1e75905828eb223eb06813d195dcaaea859f0d8"
   },
   {
     "version": "Mill Reach",
@@ -197,7 +200,7 @@
     "layout": "",
     "place": "Mill Reach",
     "url": "mill-reach/bridge.html",
-    "sha256": "d9af8c5febd82ed467cf7df2d391acec54680a085a0cfa3e2a86c43090b05c17"
+    "sha256": "49cae31ef8f3659979d116a54b4a834bca693b6dd32f713f88616b1f15e9874a"
   },
   {
     "version": "Quicklight",
@@ -205,7 +208,7 @@
     "layout": "",
     "place": "Alderwick",
     "url": "quicklight/alderwick.html",
-    "sha256": "d9a35f15c8f230e72cf951069a2cdd1a54893980877938cdfbcf126b3781bf53"
+    "sha256": "440984379a8e7d60c83a001facabea3aad4d202ded8a7758a7c3a44a1634e22d"
   },
   {
     "version": "Quicklight",
@@ -213,7 +216,7 @@
     "layout": "",
     "place": "Mill Reach",
     "url": "quicklight/bridge.html",
-    "sha256": "8d376fbc53614fa5a2cfc38f10c94f528157dbedf54b1bcfe988cd002480bc80"
+    "sha256": "942184be0cafd9e069c8f06f0b3d80930aa1220d1d143f1a19f145e22749395b"
   },
   {
     "version": "Waymark",
@@ -221,7 +224,7 @@
     "layout": "",
     "place": "Alderwick",
     "url": "waymark/alderwick.html",
-    "sha256": "ef045a5e61ebb27cbdfe6758e4b8b104948bb9d6aaad2ad3601a87f3fd4d8256"
+    "sha256": "15fff5bbd1d3b761dd32552d9bdb4a7c7d884438bcda455b8dc0f539a343b96e"
   },
   {
     "version": "Waymark",
@@ -229,7 +232,7 @@
     "layout": "",
     "place": "Mill Reach",
     "url": "waymark/bridge.html",
-    "sha256": "bfe8806ff8109217f9b4f416146b0e71a87cf2cc1ccf000ec3b6da0452d52ca6"
+    "sha256": "dd2cff393ab7b4deade8750590d22711091b72c5d4f9f8c9c4b5a4ae6702f60d"
   },
   {
     "version": "Snowline",
@@ -237,7 +240,7 @@
     "layout": "",
     "place": "Alderwick",
     "url": "snowline/alderwick.html",
-    "sha256": "67bc28d9a915c006103a2cc7eecb0e67c153ef77fb5a4bea391bf5ff3588bf2b"
+    "sha256": "5c998e242702e2a65751fb6f02c7ea45ee2cd2050d41354c4e63f47937f6c4cf"
   },
   {
     "version": "Snowline",
@@ -245,7 +248,7 @@
     "layout": "",
     "place": "Mill Reach",
     "url": "snowline/bridge.html",
-    "sha256": "ba26a2190fed1db5f051f4ff3f92bd78de78ce74abdb39d5915dfafb889f2eb7"
+    "sha256": "c611165cb82d2399117600c5ca804f15b7847613696b1d3100968bc3b534f83d"
   },
   {
     "version": "Snowline",
@@ -253,7 +256,7 @@
     "layout": "",
     "place": "Rime Pass",
     "url": "snowline/pass.html",
-    "sha256": "dc1508e7daec149214dcf1b803e4be80664f25301f4db74986664d057f51f903"
+    "sha256": "3e73ee947754ae262de213f847052a91b7719a5c243bca159ce223afb5f0ff88"
   },
   {
     "version": "Snowline",
@@ -261,7 +264,7 @@
     "layout": "",
     "place": "Rookwood",
     "url": "snowline/wood.html",
-    "sha256": "a647f979b5df20f64ba586adce564c286be2bcbe6958c54fda1918c99c73224f"
+    "sha256": "ce13025fa7ffd24b25d92c45b0ec17406063812aec74baa76a34a391734071a1"
   },
   {
     "version": "Threshold",
@@ -269,7 +272,7 @@
     "layout": "",
     "place": "Alderwick",
     "url": "threshold/alderwick.html",
-    "sha256": "70d2982c8621d5d50744de7abdff3eb87c8c35d3dcc1a12a97b57c79ba26e81e"
+    "sha256": "630966ede1bed10cfe4dc4db0eb91b4c20a45989f844c4a304ff2901bf0dbc4a"
   },
   {
     "version": "Threshold",
@@ -277,7 +280,7 @@
     "layout": "",
     "place": "Mill Reach",
     "url": "threshold/bridge.html",
-    "sha256": "8ee59fd47bf52f283ebbc2aebb9d36d8c7dbfe09f8c676e03f180a1ad887d3fa"
+    "sha256": "60310cefb2bd22787099dcb0707db600788b6e90e557ac06d459cb5f67f3e678"
   },
   {
     "version": "Threshold",
@@ -285,7 +288,7 @@
     "layout": "",
     "place": "Rime Pass",
     "url": "threshold/pass.html",
-    "sha256": "e5ef1f25e2ece5af8f22268e03f3b36019abf37b9b159b109c0a1e341a70beee"
+    "sha256": "4eb1f8f6bcbdec4a9d0486f8bfd0538e904fb52f87cd50c40e20ce8dd5e06694"
   },
   {
     "version": "Threshold",
@@ -293,7 +296,7 @@
     "layout": "",
     "place": "Rookwood",
     "url": "threshold/wood.html",
-    "sha256": "ada936e5ff54ff069e34dc115d7db3399de6e10183caea7af60e5db4f85b4d76"
+    "sha256": "a9b717d2108718998a9e331fe5856a76b2295980f0ec71874c89b4b75ffd941b"
   },
   {
     "version": "Studio layouts",
@@ -301,7 +304,7 @@
     "layout": "lantern",
     "place": "Alderwick",
     "url": "ux-studio/lantern/alderwick.html",
-    "sha256": "fd2392a4118a488c4ec641a0e53a7459ea3dcb1003dc5b2b77c39a7d6980aeef"
+    "sha256": "cea44ad970ef31f8a33e73a7eb2b64508d73e835141a5f3af3ef98348cc75a1b"
   },
   {
     "version": "Studio layouts",
@@ -309,7 +312,7 @@
     "layout": "lantern",
     "place": "Mill Reach",
     "url": "ux-studio/lantern/bridge.html",
-    "sha256": "852f1db6e062adcda9c58014a614587a37102aab0c5c248e1fc1dc5deeeea872"
+    "sha256": "9c3829c04e3e7e8cd8f142a4df16b76b3c5035a78684faefe8eb9fdc53b3dbd5"
   },
   {
     "version": "Studio layouts",
@@ -317,7 +320,7 @@
     "layout": "lantern",
     "place": "Rime Pass",
     "url": "ux-studio/lantern/pass.html",
-    "sha256": "a2afcf5b73ad1d0ce590d0f8ee859cc018caf06cc3945824cb1f182025b1e2dd"
+    "sha256": "3bc2053aab8db039deb80cc3550223bcbf1894faeb6d99af0153cb4bde504f1c"
   },
   {
     "version": "Studio layouts",
@@ -325,7 +328,7 @@
     "layout": "lantern",
     "place": "Rookwood",
     "url": "ux-studio/lantern/wood.html",
-    "sha256": "38c7906e1e004cad0b3e87cd336aa877ab7842e93181370cff47fc5edeb422f8"
+    "sha256": "d6026cacec2d1c681e723cabf372faba9d986f3b9855dd3c7055f0556c128d0e"
   },
   {
     "version": "Studio layouts",
@@ -333,7 +336,7 @@
     "layout": "compass",
     "place": "Alderwick",
     "url": "ux-studio/compass/alderwick.html",
-    "sha256": "bdce6c22083225ff9273261347ff7f4757eef721785c26a1bd23447251141a3a"
+    "sha256": "718365fc3cf2053c7117d653f5645f5092c6ee675bdb14259d2ef7f5d92668ff"
   },
   {
     "version": "Studio layouts",
@@ -341,7 +344,7 @@
     "layout": "compass",
     "place": "Mill Reach",
     "url": "ux-studio/compass/bridge.html",
-    "sha256": "627d2692da3c296447062b252c4a14fae713225a484c8ec1e3c558a092e8791c"
+    "sha256": "0fa36f488fa2779064645f63f6d6039e61488b519a4d6a4c203471b6131626e6"
   },
   {
     "version": "Studio layouts",
@@ -349,7 +352,7 @@
     "layout": "compass",
     "place": "Rime Pass",
     "url": "ux-studio/compass/pass.html",
-    "sha256": "b1f832f44e14fedd1378a7a60b1adef30b02d49f26d37990c1b4d71f16ab40eb"
+    "sha256": "336c497fe83c48524cfa738cf3cbd51b9334c2d8b45006e229b850d2ceb2f37a"
   },
   {
     "version": "Studio layouts",
@@ -357,7 +360,7 @@
     "layout": "compass",
     "place": "Rookwood",
     "url": "ux-studio/compass/wood.html",
-    "sha256": "518ce36d82933fe5613c07975bd76197875371e9cd37da35765d50600b24e6ac"
+    "sha256": "63117ffa0796335e78331a42b1cdb9a3d5fe5fedeca2409f8a68b92c8f89d5ed"
   },
   {
     "version": "Studio layouts",
@@ -365,7 +368,7 @@
     "layout": "gazetteer",
     "place": "Alderwick",
     "url": "ux-studio/gazetteer/alderwick.html",
-    "sha256": "b4c3ca9615c9438b03abac894d20872fca3d690ca8465f41cdc2169b241c7d41"
+    "sha256": "7d63465c502d817b4cdd424e583cc2c5c64d4bf16ab1afeafe9fadd108bcd6fc"
   },
   {
     "version": "Studio layouts",
@@ -373,7 +376,7 @@
     "layout": "gazetteer",
     "place": "Mill Reach",
     "url": "ux-studio/gazetteer/bridge.html",
-    "sha256": "5bd32bce917845450445caa8a2ac7fda10c6025c81b9913d28b50ee66d8a2d50"
+    "sha256": "46d98234a90bd008ed0c10c47cdc5aa726113b03951b235406dd378049c4fb5a"
   },
   {
     "version": "Studio layouts",
@@ -381,7 +384,7 @@
     "layout": "gazetteer",
     "place": "Rime Pass",
     "url": "ux-studio/gazetteer/pass.html",
-    "sha256": "719cc0acfe562dc6ffd3364c03d2d1a30909f984a9966a41f2461fed180c2d73"
+    "sha256": "64f7039601f434d3e55a33cfb2198e7189698d2844440c5111f5546bc9f3baf0"
   },
   {
     "version": "Studio layouts",
@@ -389,7 +392,7 @@
     "layout": "gazetteer",
     "place": "Rookwood",
     "url": "ux-studio/gazetteer/wood.html",
-    "sha256": "c74a822cb8466ceb693d1bec37ec613eb15cf621d26410417e7e57d195c9c2e0"
+    "sha256": "a5c5a3542491cb08be05fed69a7c02690fd8fff3bd27c11632d7dcff0fb6cad2"
   },
   {
     "version": "Crossroads",
@@ -397,7 +400,7 @@
     "layout": "lantern",
     "place": "Alderwick",
     "url": "crossroads/lantern/alderwick.html",
-    "sha256": "0f65dbae561436c884c42b2e8fc51eb2d0a967d13de2dc3fdae4931f2b905d2f"
+    "sha256": "d791138fdb1d33be99d9217fb79fe8426f1f01509fc14f3cb38cff8d726eabfb"
   },
   {
     "version": "Crossroads",
@@ -405,7 +408,7 @@
     "layout": "lantern",
     "place": "Mill Reach",
     "url": "crossroads/lantern/bridge.html",
-    "sha256": "ed7b13a87a9af3e3a567593e63d4d74fd7c94cd1ec481760b984d9cacceaa00e"
+    "sha256": "c96ce9932199d57a032f707e0135815c76fb87b1e3e905d18122daba0c9f4ef1"
   },
   {
     "version": "Crossroads",
@@ -413,7 +416,7 @@
     "layout": "lantern",
     "place": "Rime Pass",
     "url": "crossroads/lantern/pass.html",
-    "sha256": "8d5f7db4dd5d54d57d70d42e2cf5975cbf7df6b6bdcc84ebc22bbf2d0565f8a8"
+    "sha256": "712b414a4f00eba3151fbb76cc65a2a984b8b57e93f05719f7c79ebbff00389e"
   },
   {
     "version": "Crossroads",
@@ -421,7 +424,7 @@
     "layout": "lantern",
     "place": "Rookwood",
     "url": "crossroads/lantern/wood.html",
-    "sha256": "f80d0c6a11a73472939e3bda1825e3c586327cfeda89343421f51aaa7f01ba2f"
+    "sha256": "af8b86bf07a506800df883047e4fd75a8ebc8b65eac35beadd4763b3fbd1d74b"
   },
   {
     "version": "Crossroads",
@@ -429,7 +432,7 @@
     "layout": "compass",
     "place": "Alderwick",
     "url": "crossroads/compass/alderwick.html",
-    "sha256": "b598d57cf2438171081b8ea76c74df3775fa19b564f07ba0b17a53c4ce085438"
+    "sha256": "ea810b18a278383db6a71450011ba5ce0382eaab3f31bccef68ed2789a278867"
   },
   {
     "version": "Crossroads",
@@ -437,7 +440,7 @@
     "layout": "compass",
     "place": "Mill Reach",
     "url": "crossroads/compass/bridge.html",
-    "sha256": "ae3a127c7433556d4c0417053b35e83a115776df1fd64e05a68c7d05219b5052"
+    "sha256": "057a9bb707f6898fd573e0bebe951b54f895bea3f5a45769a849a1a151d0b56e"
   },
   {
     "version": "Crossroads",
@@ -445,7 +448,7 @@
     "layout": "compass",
     "place": "Rime Pass",
     "url": "crossroads/compass/pass.html",
-    "sha256": "c7c9c50bba07ad063183d002fc5ce306a30fd12119816cf5bb75613ebeec4945"
+    "sha256": "66b6e2f6000b7348ef55ae2069a518079fa28714779050ccdc9b02b1e164af88"
   },
   {
     "version": "Crossroads",
@@ -453,7 +456,7 @@
     "layout": "compass",
     "place": "Rookwood",
     "url": "crossroads/compass/wood.html",
-    "sha256": "17f4a877bcb87d88ca5351020ada4c73326b6a1ab26c4bfbc5414609e50601d2"
+    "sha256": "52d26e4fe07afacea4735977f35d2033fb1d169f8543055456d4c094509d9691"
   },
   {
     "version": "Crossroads",
@@ -461,7 +464,7 @@
     "layout": "gazetteer",
     "place": "Alderwick",
     "url": "crossroads/gazetteer/alderwick.html",
-    "sha256": "7df6aac023013e22c2e3b7fa659a618fb68e8e8ba8ccaf6796cacc1e17d39425"
+    "sha256": "d35dafcad9613b0f5f8e77b8766004a08b3910ab8e03d0ec610df9fe3d7fc774"
   },
   {
     "version": "Crossroads",
@@ -469,7 +472,7 @@
     "layout": "gazetteer",
     "place": "Mill Reach",
     "url": "crossroads/gazetteer/bridge.html",
-    "sha256": "c129f083511b0cc20ea869a513b271ea4015d0898466be9237785794b5331e59"
+    "sha256": "151f976119515af47b7bb94e559dd85f76e7042857239a65ae019752f64e65b1"
   },
   {
     "version": "Crossroads",
@@ -477,7 +480,7 @@
     "layout": "gazetteer",
     "place": "Rime Pass",
     "url": "crossroads/gazetteer/pass.html",
-    "sha256": "09a3610c2c47be511066a9c52ea3e40289ae8be2dd9a2cde171f892933e3a4dc"
+    "sha256": "b9b0ea9dd6af9d3b20d0c465acf4f19b5bbdfdbd3ab2ac77eacbe55d40d8f9d1"
   },
   {
     "version": "Crossroads",
@@ -485,7 +488,7 @@
     "layout": "gazetteer",
     "place": "Rookwood",
     "url": "crossroads/gazetteer/wood.html",
-    "sha256": "b301e3bfbfddca6f930e05c0716273cf7c5c4f6b130783b95eba50420b1b4e48"
+    "sha256": "f26969ed063714beaac361d373d37dcfb1328ae284c9d661daad3efa70ac6105"
   },
   {
     "version": "Afterlight",
@@ -493,7 +496,7 @@
     "layout": "lantern",
     "place": "Alderwick",
     "url": "afterlight/lantern/alderwick.html",
-    "sha256": "4603b893b2de2d3864c880fa8d7313f6a69802f88bd8dc9ad6c32c73815c5c1b"
+    "sha256": "40126918f3b76754453ea790a7bea06b252e3775977b7440045f22e6cace9932"
   },
   {
     "version": "Afterlight",
@@ -501,7 +504,7 @@
     "layout": "lantern",
     "place": "Mill Reach",
     "url": "afterlight/lantern/bridge.html",
-    "sha256": "eff1b706a12f061559cb2ede33a4e52619e5deefaee38edc34182ce75731fbe9"
+    "sha256": "5316a5303e403327abb4fde5a6e6cb106ea949d16acb43527b93ab1171cf5cad"
   },
   {
     "version": "Afterlight",
@@ -509,7 +512,7 @@
     "layout": "lantern",
     "place": "Rime Pass",
     "url": "afterlight/lantern/pass.html",
-    "sha256": "fbf78bc45f513cc84513e8682de6fae00acd0fde36395e2c0d39e9d192be0bb0"
+    "sha256": "4804058e2c27890193715b53b00d7ade2667975ee0ba3638ed0ebf1ee3e3e32b"
   },
   {
     "version": "Afterlight",
@@ -517,7 +520,7 @@
     "layout": "lantern",
     "place": "Rookwood",
     "url": "afterlight/lantern/wood.html",
-    "sha256": "4035fe41c51e46d44536237235177b66118619caa5c62d2c2e8c15e73c90c8a7"
+    "sha256": "7b14601b88889643e9ac68bd71b324247d2b876cd762b84259dd2a970e091a6d"
   },
   {
     "version": "Afterlight",
@@ -525,7 +528,7 @@
     "layout": "compass",
     "place": "Alderwick",
     "url": "afterlight/compass/alderwick.html",
-    "sha256": "a93f9675eeb23cc3e2073b6dcf3e3db6f43ce0d4a1bf833bf3e14a290ba752e8"
+    "sha256": "f77f0db81aa751c7bfbff1580e62cb8f54355a46e00e26a84b8f18c091cfb8ea"
   },
   {
     "version": "Afterlight",
@@ -533,7 +536,7 @@
     "layout": "compass",
     "place": "Mill Reach",
     "url": "afterlight/compass/bridge.html",
-    "sha256": "0e1ff820290ec9b2ae565d1cbaaac9555ba1888fd88e0374fab50fbddf158547"
+    "sha256": "0bdee35124e12342c7cf16d203c2a2eaa2f2ad48b6f2c765f2e3fd821866b420"
   },
   {
     "version": "Afterlight",
@@ -541,7 +544,7 @@
     "layout": "compass",
     "place": "Rime Pass",
     "url": "afterlight/compass/pass.html",
-    "sha256": "311bfce705eff2b6a583f0b2db089e94bf4c6138df9df613ae8737fa1fdd2e8f"
+    "sha256": "22157fd5c00bf13036d383b5ea7142c338c1b1ae479fbdb53f4b33efec5b93ae"
   },
   {
     "version": "Afterlight",
@@ -549,7 +552,7 @@
     "layout": "compass",
     "place": "Rookwood",
     "url": "afterlight/compass/wood.html",
-    "sha256": "613fdd83230d5e037c8cba2904a69096c2e2dd6cce37fa30cf752b36d0a7d316"
+    "sha256": "31c1ec383c93ccd19ba935e2cc82cbade948512a8b5a9fbd3c8a705bc315e93a"
   },
   {
     "version": "Afterlight",
@@ -557,7 +560,7 @@
     "layout": "gazetteer",
     "place": "Alderwick",
     "url": "afterlight/gazetteer/alderwick.html",
-    "sha256": "06e7e2f288b6ffead346c5355513295ea86d6a25ca1ca1a0471843b217988321"
+    "sha256": "4d00113254e56a15886f259606a0c86a331c2a13692efff0eed4657bc7211089"
   },
   {
     "version": "Afterlight",
@@ -565,7 +568,7 @@
     "layout": "gazetteer",
     "place": "Mill Reach",
     "url": "afterlight/gazetteer/bridge.html",
-    "sha256": "bb6418a58944f29b9e0cd855e1b7ae037cfa8d033a821692ef79d9e085ce784d"
+    "sha256": "78b44626c48cc87d9f3f0fff3670e648780de3e3cb7dc49985fad29f69aca4cc"
   },
   {
     "version": "Afterlight",
@@ -573,7 +576,7 @@
     "layout": "gazetteer",
     "place": "Rime Pass",
     "url": "afterlight/gazetteer/pass.html",
-    "sha256": "b03bbb4072bbec244c429981ba25bf224d7118b9eb34b6c6d3a79f1b73c3108f"
+    "sha256": "ff80d83859ff065910f897c007f8b97a1774b71cc0e6c2899ede1ee9ef676fed"
   },
   {
     "version": "Afterlight",
@@ -581,7 +584,7 @@
     "layout": "gazetteer",
     "place": "Rookwood",
     "url": "afterlight/gazetteer/wood.html",
-    "sha256": "2c0997e21e43a3eb5a783afbfe5696243a41b71cb94f561bc71d199e97527702"
+    "sha256": "875f1d104d361069e89ba69725dfe557372d37ebb9c93acafdf10a19e6d5a1dc"
   },
   {
     "version": "First",
@@ -589,7 +592,7 @@
     "layout": "lantern",
     "place": "Mill Reach",
     "url": "first/lantern/bridge.html",
-    "sha256": "885b20f88ff4b5b0ba212b99d7272d937c54ee7f0d08f10c128a3ad81b31a397"
+    "sha256": "7936937d18358005ee6da70c239f5821ddb0f16cf5870c79174195f013026b74"
   },
   {
     "version": "Crossing",
@@ -597,7 +600,7 @@
     "layout": "lantern",
     "place": "Mill Reach",
     "url": "crossing/lantern/bridge.html",
-    "sha256": "d7ab28d3622529dfa1ba512a7ca0643a8f190b17f4172f7c857aa97ff4cc074e"
+    "sha256": "3d724f7c0c7cc42cb57c7bb15b6d73f5096382efe424c5ec7c137404717619c5"
   },
   {
     "version": "Harbour",
@@ -605,7 +608,7 @@
     "layout": "lantern",
     "place": "Sable Hook",
     "url": "harbour/lantern/bend.html",
-    "sha256": "49fd1a42a42a1d393d2c911d164f6ea786a08158f45e89f9cb7007cffb4738b6"
+    "sha256": "376039ca5c2af3d3e4d18612c5e60c14e40a51067e603a4dc6cec714f24bd1a7"
   },
   {
     "version": "Rain",
@@ -613,7 +616,7 @@
     "layout": "lantern",
     "place": "Sable Hook",
     "url": "rain/lantern/bend.html",
-    "sha256": "9bbe8b041db6f68008a6199447b49a5a2c2d01a2276f0ff41c2e1ca498085a01"
+    "sha256": "7ad0a2b196ddc5844e511d8a495b1082623b79e2f0ed16d25c5116fabf4aaabb"
   },
   {
     "version": "Guild",
@@ -621,7 +624,7 @@
     "layout": "lantern",
     "place": "Alderwick",
     "url": "guild/lantern/alderwick.html",
-    "sha256": "65db528c1e15db7d21644364a0677c2d9c08027f7157db69c8e5118b0905f4e3"
+    "sha256": "ae5980597a20beda243b60c073bdf796711d2f01f5ec87ff2480e9a79868424f"
   },
   {
     "version": "Copper",
@@ -629,7 +632,7 @@
     "layout": "lantern",
     "place": "Alderwick",
     "url": "copper/lantern/alderwick.html",
-    "sha256": "c131239cbb6b1837e2d5fa31f8dff2642c5f5918a123b4d15237d7fd47c047ad"
+    "sha256": "f4df91d9a0875cfb52d041a6584bd32e4ff8fe08c9186c01ddb73d61ad2d1194"
   },
   {
     "version": "Atelier",
@@ -637,7 +640,7 @@
     "layout": "lantern",
     "place": "Alderwick",
     "url": "atelier/lantern/alderwick.html",
-    "sha256": "46228b74f0a5ccdb576cc91598be26d7e9106d37f96d27a2083638c67514eaa7"
+    "sha256": "84047924ba1f50c3b0233aae539bb8818973b1bab4dfae1af9e988fd7e1765c2"
   },
   {
     "version": "Prospect",
@@ -645,7 +648,7 @@
     "layout": "lantern",
     "place": "Alderwick",
     "url": "prospect/lantern/alderwick.html",
-    "sha256": "4ab63b26237925e2188e47e66ed8f04c03f9a12ece1da1e13a6f29f691d2dc21"
+    "sha256": "802412734039c1e4ede77d03af1e29a11250b7d67588b08ff9f24d28a3f08d20"
   },
   {
     "version": "Harvest",
@@ -653,7 +656,7 @@
     "layout": "lantern",
     "place": "Mallow Fold",
     "url": "harvest/lantern/downs.html",
-    "sha256": "5238c1a50dd546523ab5d5ec60b0bbd6c34dc375238f3d81a7a1a7ab72f96338"
+    "sha256": "60dd51cea5a7ce5de23715d4d5a768634b59f501ce28aa1a2617ea7dea6f73b5"
   },
   {
     "version": "Printshop",
@@ -661,7 +664,8 @@
     "layout": "lantern",
     "place": "Alderwick",
     "url": "printshop/lantern/alderwick.html",
-    "sha256": "e4d52a5ed65e2e8d22871a1a25d19fac9052b52b7004d8a434500be3bbf9aed5"
+    "sha256": "e293f221f4b9f0bde1815d413912da29d29175346e7d886656cfb0d3b9c92a84",
+    "adaptation": "Skip missing layer button when updating pressed state"
   },
   {
     "version": "Printroom",
@@ -669,7 +673,7 @@
     "layout": "lantern",
     "place": "Alderwick",
     "url": "printroom/lantern/alderwick.html",
-    "sha256": "e82c39a3c7c259a75537edcc4b7cf4675e9cca99ee90ea8e3d4b23678a8d4ede"
+    "sha256": "b865f0fb00f1d8eff55c423fecd796baa48f3b126697f7c45f00918e9bc7c1ce"
   },
   {
     "version": "Meadow",
@@ -677,7 +681,7 @@
     "layout": "lantern",
     "place": "Mallow Fold",
     "url": "meadow/lantern/downs.html",
-    "sha256": "04fe238bbf52624e971c58e09c48d0f28c59e3096291a01c4625ed5108abb175"
+    "sha256": "d30e3fdfd9238e683b4b59f8455c94d09848c094e66d705dbee79607618531bb"
   },
   {
     "version": "Sunshine",
@@ -685,7 +689,7 @@
     "layout": "lantern",
     "place": "Alderwick",
     "url": "sunshine/lantern/alderwick.html",
-    "sha256": "91c632ae2d49f252e4d36dcde5683b1deb857b23abac35f944e6b6c0a460eb93"
+    "sha256": "a790020ff79fdcea2f96fbd005fd3d67ed15cdff0caa1223cbecd81184a0171f"
   },
   {
     "version": "Wyvern",
@@ -693,7 +697,7 @@
     "layout": "lantern",
     "place": "Rime Pass",
     "url": "wyvern/lantern/pass.html",
-    "sha256": "9f28ed102cf5b1e1c3fd710620795ba26c52a24d6983dfe117c4b2071893c7b6"
+    "sha256": "34c4c5425cf1b2ef30c87279bb7cf265774e5a754dd879c3979a37deff979c31"
   },
   {
     "version": "Folklore",
@@ -701,7 +705,7 @@
     "layout": "lantern",
     "place": "Rookwood",
     "url": "folklore/lantern/wood.html",
-    "sha256": "0c88590f9507b25eaddc38b80396d9e414482999e36b5c9f5f03b0b56630ddbf"
+    "sha256": "8392234a19715475ea595995518feee5e730a51cb5583525d3bd1dac55b7e320"
   },
   {
     "version": "Book",
@@ -709,7 +713,7 @@
     "layout": "lantern",
     "place": "Alderwick",
     "url": "book/lantern/alderwick.html",
-    "sha256": "dca73ffc1594343eb60f4574a8440414c916a70662e919a1edbd3c9002241508"
+    "sha256": "327b686308849e589e0d1999cda58d99e9ff245ebaa8114f42fe0f003c58a710"
   },
   {
     "version": "Tabletop",
@@ -717,7 +721,7 @@
     "layout": "lantern",
     "place": "Alderwick",
     "url": "tabletop/lantern/alderwick.html",
-    "sha256": "9dc33ac5af010af596aa31051e9286ab639aa81c5a8bee04ef839e83f505f0fd"
+    "sha256": "d1eb74a59e3a6f6c83970a8f03571cf712053d1adc2e6c2a1d70c099c0d0a92f"
   },
   {
     "version": "Cutwater",
@@ -725,7 +729,7 @@
     "layout": "lantern",
     "place": "Mill Reach",
     "url": "cutwater/lantern/bridge.html",
-    "sha256": "5f98dffcdaf31a7fe942e83f84d69b301aa735ed582945d62f229125f025761e"
+    "sha256": "ab2c79cdaa8435e6fb73d41eaa972c09733ccf13e6c96722c86d3a346e9a501a"
   },
   {
     "version": "Marks",
@@ -733,7 +737,7 @@
     "layout": "lantern",
     "place": "Alderwick",
     "url": "marks/lantern/alderwick.html",
-    "sha256": "c1ed5b582df5a13116b1a34bd47ee262e2d36fb9d8d234bce8502f372e985648"
+    "sha256": "2ce09fb8a759623462d8ca8c54352b15a770d4f44d87f206217c0f2766e651dc"
   },
   {
     "version": "Fair",
@@ -741,7 +745,7 @@
     "layout": "lantern",
     "place": "Alderwick",
     "url": "fair/lantern/alderwick.html",
-    "sha256": "5e95d7017df9832d3daae69d0113ff01a2122146370a96d4eb6aad3730059565"
+    "sha256": "5e4ad566c1b568b667830ab68299829b91d6984f3b90bfe41179fcf605a00023"
   },
   {
     "version": "Aurora",
@@ -749,7 +753,7 @@
     "layout": "lantern",
     "place": "Rime Pass",
     "url": "aurora/lantern/pass.html",
-    "sha256": "a4d325c4f3bfec67e045bccca6cba83574ccc403a6aeef57fc63b1afb7ff27f4"
+    "sha256": "886e578f43388d66557bfa06128ff8562cfb15a899c33e3f78a676e2a1173842"
   },
   {
     "version": "Winterlight",
@@ -757,7 +761,7 @@
     "layout": "lantern",
     "place": "Rime Pass",
     "url": "winterlight/lantern/pass.html",
-    "sha256": "03b2395cb135094fae784f23dc13e5e13a87ae90ff96c3670cee5503c46cbbc9"
+    "sha256": "3d4eb9c8209ca00ee24a188c63d95d603d8e97d09683873b52f7e2d614e5ae84"
   },
   {
     "version": "Polar",
@@ -765,7 +769,7 @@
     "layout": "lantern",
     "place": "Rime Pass",
     "url": "polar/lantern/pass.html",
-    "sha256": "d86d8f86a3dbebedee93796b621a1779e6c613e3547798ba8df32e90e327dc88"
+    "sha256": "9840effe1b43e6ec4ceec5e1c8f48f64654b6d5d6cc5da7ea3f32e3762b55b32"
   },
   {
     "version": "Solstice",
@@ -773,7 +777,7 @@
     "layout": "lantern",
     "place": "Rime Pass",
     "url": "solstice/lantern/pass.html",
-    "sha256": "03168be983d31b2e66507aaab23597af557207c9eadf67be080d4d4a1f7810d2"
+    "sha256": "7ad5088c0e9ac09c4f005e30abbdbe05f026de80331d26bcec6c8caab2d68e63"
   },
   {
     "version": "Flurry",
@@ -781,7 +785,7 @@
     "layout": "lantern",
     "place": "Rime Pass",
     "url": "flurry/lantern/pass.html",
-    "sha256": "1da5957e9a198f066786c47a591f94cee1b9d3123056e77073d981e5ac417886"
+    "sha256": "eabc930f4dfc4ace23e2c26f167f59467ca31faf00c9bce4861628f730e84a27"
   },
   {
     "version": "Millpond",
@@ -789,7 +793,7 @@
     "layout": "lantern",
     "place": "Mill Reach",
     "url": "millpond/lantern/bridge.html",
-    "sha256": "298ca50d95b697796052caadfcd30db1d27c8256b1802988aebc0cae13170415"
+    "sha256": "16ead3c135466a39692bc6e285eab61257e82b164d77cc82bdb3401839f1b7b9"
   },
   {
     "version": "Watermill",
@@ -797,7 +801,7 @@
     "layout": "lantern",
     "place": "Alderwick",
     "url": "watermill/lantern/alderwick.html",
-    "sha256": "9b1828c4924a1f9f3689b30e2d7b95450e1c255ba5ec68c8c6bbe6e09cee94bf"
+    "sha256": "5f6e796e1eab7965f72655f34ef12e4530a867c67861b67f4427e1c7c6cc75f5"
   },
   {
     "version": "Vault",
@@ -805,7 +809,7 @@
     "layout": "lantern",
     "place": "Taper Hollow",
     "url": "vault/lantern/hollow.html",
-    "sha256": "9560dc7bb35d058f7e2d9f6f4b45d60905ec0ae7270d89b929fc5d6d831cc825"
+    "sha256": "d662f7b20cd03cf4bf38ad21b347b51f60f81c02d41227edd9c0ca136614c1e9"
   },
   {
     "version": "Grotto",
@@ -813,7 +817,7 @@
     "layout": "lantern",
     "place": "Taper Hollow",
     "url": "grotto/lantern/hollow.html",
-    "sha256": "b171cf40775ced27a5bdc9730beec9c4a0efeb1c4f71f7c1e8c077ff615d8aeb"
+    "sha256": "1df0f7957efbeabb91e5c2a53479b0a86b3ec8e96da381cbe3c7512a8b2c580d"
   },
   {
     "version": "Candle",
@@ -821,7 +825,7 @@
     "layout": "lantern",
     "place": "Alderwick",
     "url": "candle/lantern/alderwick.html",
-    "sha256": "8919d95d93b459599bacc6d277641704cef8300a3bfabdb2990fc49530c81130"
+    "sha256": "a6e974d1fe4b5d93946835080fbaebecfba3569c12abdd6c4f5f78ef5c5a13fa"
   },
   {
     "version": "Feast",
@@ -829,7 +833,7 @@
     "layout": "lantern",
     "place": "Alderwick",
     "url": "feast/lantern/alderwick.html",
-    "sha256": "08cb13f38665f65413abed7362fc4241193bd4d5342550a46312e2af228a952f"
+    "sha256": "89a0c0f523f5ff6c10caaac69ee27f1586f18fdfef7ae021c65dc0986c2e0589"
   },
   {
     "version": "Banquet",
@@ -837,7 +841,7 @@
     "layout": "lantern",
     "place": "Alderwick",
     "url": "banquet/lantern/alderwick.html",
-    "sha256": "79cc8a09950d88b2f876be4a02c5372f05cc993f31d12897ac9b8f3fb9c5e604"
+    "sha256": "90f82a8c48b31ffd7427cfb621c243cc2fedbba4e0d034fd39686a380acdd22f"
   },
   {
     "version": "Ale",
@@ -845,7 +849,7 @@
     "layout": "lantern",
     "place": "Alderwick",
     "url": "ale/lantern/alderwick.html",
-    "sha256": "ca8e877e5d6804282f2c0af26821951230dd08d9dbe9813809ecf91a07c43bca"
+    "sha256": "658efdbd4c46f15b843a12227f7ebc8db7ac6283df35dfb2087821330be391b0"
   },
   {
     "version": "Mullion",
@@ -853,7 +857,7 @@
     "layout": "lantern",
     "place": "Alderwick",
     "url": "mullion/lantern/alderwick.html",
-    "sha256": "2d8d0bf66013fd81bc4461a6b64d9262d03bb70e5651b98656d0cbd536d34516"
+    "sha256": "821eb6500be761830c2dd69659b9eddab7d79489b0b97e852b0066660be8359b"
   },
   {
     "version": "Sheaf",
@@ -861,7 +865,7 @@
     "layout": "lantern",
     "place": "Mallow Fold",
     "url": "sheaf/lantern/downs.html",
-    "sha256": "95d4e55aace8b997b5745d2e8b08b272585113663ff97675c818e51b021380db"
+    "sha256": "80507edccff123e899c95c5613ccee3eb32fa528ab62eb254063c5354765041f"
   },
   {
     "version": "Quarters",
@@ -869,7 +873,7 @@
     "layout": "lantern",
     "place": "Alderwick",
     "url": "quarters/lantern/alderwick.html",
-    "sha256": "6295ada529318ce8e0c1194d7da2cda063523ba66b5301e503faeddd090800df"
+    "sha256": "c1490f146dfeca8d7ea47e8ff4879cbfc0d45f868c0738d4ef09811f8c2cb5fb"
   },
   {
     "version": "Hostelry",
@@ -877,7 +881,7 @@
     "layout": "lantern",
     "place": "Alderwick",
     "url": "hostelry/lantern/alderwick.html",
-    "sha256": "8e67620142fff69400dfa62f0cd4849ef0b201b0f850f8b2baa36cfb4a97ce92"
+    "sha256": "ccc257b952f9355550f24ca7883dc9e30eaa365745e0b63ce6e72e673595d579"
   },
   {
     "version": "Roost",
@@ -885,7 +889,7 @@
     "layout": "lantern",
     "place": "Taper Hollow",
     "url": "roost/lantern/hollow.html",
-    "sha256": "0eb4ea6e7af66fc44663ce631ae12fcd8d597a5412dbc1c3b10ad60b65f17b1d"
+    "sha256": "c673d4bcf4f680bbdd112d338ce65612ff2de0f2db9db89f396d46dc78845cf1"
   },
   {
     "version": "Petal",
@@ -893,7 +897,7 @@
     "layout": "lantern",
     "place": "Taper Hollow",
     "url": "petal/lantern/hollow.html",
-    "sha256": "b28bd1962f5efbaa07c96d27e96bff2e1d0d1759369d383fa8f12ca9249895ff"
+    "sha256": "eba07a8bb20e896699308b2ce201ccc65ac1004b6f0747c7e9cd79431e5d87de"
   },
   {
     "version": "Orchard",
@@ -901,7 +905,7 @@
     "layout": "lantern",
     "place": "Taper Hollow",
     "url": "orchard/lantern/hollow.html",
-    "sha256": "d98439f2b1688491b3927e1b78cd3b067c3c36ae5406c38110dbb3809203d726"
+    "sha256": "f539c5bad21029c886fd5faf84a25876b6e7b2661f8c3b645f76a36a34e6ce46"
   },
   {
     "version": "Catkin",
@@ -909,7 +913,7 @@
     "layout": "lantern",
     "place": "Taper Hollow",
     "url": "catkin/lantern/hollow.html",
-    "sha256": "06248d7c4ae3c8ef1793f0a9e958e0e6e13a738fc149acfe1d709b404bc50606"
+    "sha256": "34cbf51bd55ed1fad68818657c962ab90857b055f15ae26c670ed200bb3a7191"
   },
   {
     "version": "Canopy",
@@ -917,7 +921,7 @@
     "layout": "lantern",
     "place": "Taper Hollow",
     "url": "canopy/lantern/hollow.html",
-    "sha256": "0ea1e5eef490db84d4aeb97b122e3e1f233cad7ee9371567d2b54a7739744f56"
+    "sha256": "0bdc317afdde9e732b9ce82138226234319fafbd99684c9d75595845330627f4"
   },
   {
     "version": "Guildhall",
@@ -925,7 +929,7 @@
     "layout": "lantern",
     "place": "Alderwick",
     "url": "guildhall/lantern/alderwick.html",
-    "sha256": "771efe87828ef784eedb8f3fec521cef7389ac257f7e22e5c3e7d44c6db18788"
+    "sha256": "01a2324621518fe2ff6e84761d3c1084593db5779fed6b0e7d2227f8fb8fb8f4"
   },
   {
     "version": "Tailor",
@@ -933,7 +937,7 @@
     "layout": "lantern",
     "place": "Alderwick",
     "url": "tailor/lantern/alderwick.html",
-    "sha256": "9c97ddf6100312ca0c6b6130495ebabf4cfbdda987984b55d56c5fcf490ff33b"
+    "sha256": "3ee677d2ee93a74fffad8999bb782f87756bc9d9a245206f85458dd7138beb54"
   },
   {
     "version": "Weaver",
@@ -941,7 +945,7 @@
     "layout": "lantern",
     "place": "Alderwick",
     "url": "weaver/lantern/alderwick.html",
-    "sha256": "c26ecd2b0158b2c46958a1b6444d232680c15e76ce6fae6ba06e8a8afd39e2be"
+    "sha256": "19c44ed896929b93d377a8f83f98e2f887e71bf3fef6bcaad1d7cebaa9df24ee"
   },
   {
     "version": "Dyers",
@@ -949,7 +953,7 @@
     "layout": "lantern",
     "place": "Alderwick",
     "url": "dyers/lantern/alderwick.html",
-    "sha256": "35ae29d8c383cc2d3335bf1569ce053f8bfcd03c31018a0b7dfad421d29f7f42"
+    "sha256": "17dc940bccc13cd6cd5030b093a768f1239974601d0dd515af992ada053d01ed"
   },
   {
     "version": "Dew",
@@ -957,7 +961,7 @@
     "layout": "lantern",
     "place": "Alderwick",
     "url": "dew/lantern/alderwick.html",
-    "sha256": "58e7e268616d2d7ce952d570fff698f3544280da3a58033bf596dac63a086ce0"
+    "sha256": "ec2857bd94182baf4d3f74177873edb74fca4ea0a1379736775c031bd40d322b"
   },
   {
     "version": "Firstlight",
@@ -965,7 +969,7 @@
     "layout": "lantern",
     "place": "Alderwick",
     "url": "firstlight/lantern/alderwick.html",
-    "sha256": "c59cebab793acbcfcdca89d62c68934259c98f3c4e2b5edb0fcc73f0a649d13f"
+    "sha256": "311e980ad91844867d96a61b683903be8bc1cb6821388e631ef26b3b69274017"
   },
   {
     "version": "Watch",
@@ -973,7 +977,7 @@
     "layout": "lantern",
     "place": "Mallow Fold",
     "url": "watch/lantern/downs.html",
-    "sha256": "6826cf69f987a0996af14d958cdf9c8a41be6c00c1e1915ab94802d88ec87d0a"
+    "sha256": "5f66a4cc35de02193f126fe9f0ba204a2d88bebe2325d769693f1f540e0f9bd5"
   },
   {
     "version": "Embers",
@@ -981,7 +985,7 @@
     "layout": "lantern",
     "place": "Alderwick",
     "url": "embers/lantern/alderwick.html",
-    "sha256": "8dd47e48eb0cfc9a26c5715ce3301e9201e34c2e1f8e3417a3f66f2d1238b082"
+    "sha256": "b47267b0ae3fabf2a80a51784e3a258bd866d1eb9bc829e8f99baa0f10749dba"
   },
   {
     "version": "Pilgrim",
@@ -989,7 +993,7 @@
     "layout": "lantern",
     "place": "Alderwick",
     "url": "pilgrim/lantern/alderwick.html",
-    "sha256": "2f92c6722445d1e94630d41605b0b3e82e291b8def78d9e526b7b4ef32e14fea"
+    "sha256": "10b910458c113b4bed8a8f97015f20381ea2ee61c44fedb320b7b10d213cb7c5"
   },
   {
     "version": "Freshet",
@@ -997,7 +1001,7 @@
     "layout": "lantern",
     "place": "Mill Reach",
     "url": "freshet/lantern/bridge.html",
-    "sha256": "52422c36cd2c1829ec5a93f03465c56dae2666cee67b409b1c958aaed8206b00"
+    "sha256": "62d149865445d499521f46901845e01fdeecb1ad50f0a64735500ec7d057435b"
   },
   {
     "version": "Riverstone",
@@ -1005,7 +1009,7 @@
     "layout": "lantern",
     "place": "Mill Reach",
     "url": "riverstone/lantern/bridge.html",
-    "sha256": "af0a9a125920f8e52cbd817b7695112adf4faab236a34178c5b80812d29d53ec"
+    "sha256": "dfe98dda86d13103dfc521e038801994652651915cba51b0e578fcf00a3fa62b"
   },
   {
     "version": "Landfall",
@@ -1013,7 +1017,7 @@
     "layout": "lantern",
     "place": "Alderwick",
     "url": "landfall/lantern/alderwick.html",
-    "sha256": "e8cce95f83663a3e7e18da9daced1acd7ce46a97b8186727a6a785b5bd21cdca"
+    "sha256": "428c220dd577bd74a4d9843e2a5b7620d4f3350de887474d51fae2fe01588fa7"
   },
   {
     "version": "Landfall",
@@ -1021,7 +1025,7 @@
     "layout": "lantern",
     "place": "Mill Reach",
     "url": "landfall/lantern/bridge.html",
-    "sha256": "0cb18b66bb801e606245947f626731b66fa5404c8ff95730fe3cd3f5b93d9ceb"
+    "sha256": "c69fe9d2943cfa068ac1de5d5adcb12b18a29457a5ae993bae91d9592cd27078"
   },
   {
     "version": "Landfall",
@@ -1029,7 +1033,7 @@
     "layout": "lantern",
     "place": "Rime Pass",
     "url": "landfall/lantern/pass.html",
-    "sha256": "0a1cb7fe45be8c4399ea9dea2c74bad360493a54caf652741522bbe1c89d9a3d"
+    "sha256": "d09b862e828f9ffcf5e5033e6d515fe0b4333741f38b112cbd6aed1468fda6a5"
   },
   {
     "version": "Landfall",
@@ -1037,7 +1041,7 @@
     "layout": "lantern",
     "place": "Rookwood",
     "url": "landfall/lantern/wood.html",
-    "sha256": "e7292c102a1a4a9c6b2f5bd34361f1737b002e8c4e1230c72c22b2eafff5cad3"
+    "sha256": "d8a202d65d6edc2f018af946f96f074ae75387e1deea452bc74745441f97027f"
   },
   {
     "version": "Landfall",
@@ -1045,7 +1049,7 @@
     "layout": "lantern",
     "place": "Sable Hook",
     "url": "landfall/lantern/bend.html",
-    "sha256": "cee66502f0a116be01580d936bc8a65f88e202e6cbdfaad412ee73c61a7ca412"
+    "sha256": "c41bdc1470c3ec670240ef182061ffcd6a33abd1d486e124371a46a1d67f6df5"
   },
   {
     "version": "Landfall",
@@ -1053,7 +1057,7 @@
     "layout": "lantern",
     "place": "Reed Glass",
     "url": "landfall/lantern/reed.html",
-    "sha256": "a8ddcc825a43f534e80b0ec5200e94f2d998f23607c7a9e2a18ef426253c7f6c"
+    "sha256": "c3e6b03dfdf5ebb7b5b547f2a55fd62b5d19bd8a8ffe83aba8386b1d79d4456d"
   },
   {
     "version": "Landfall",
@@ -1061,7 +1065,7 @@
     "layout": "lantern",
     "place": "Mallow Fold",
     "url": "landfall/lantern/downs.html",
-    "sha256": "f534120a68a9ac14d87eec5e173ddcc5063085f6576c98d2475a7e504fe350ba"
+    "sha256": "8ce04bbb7147143a677510a7f55f0cf5119ada667eac1fb7a2f85d45582848b8"
   },
   {
     "version": "Landfall",
@@ -1069,7 +1073,7 @@
     "layout": "lantern",
     "place": "Sledge Hook",
     "url": "landfall/lantern/alpine.html",
-    "sha256": "27becf042ee60d861985caac8a7fb9a5fdebc8bf84edcff197a18fa7c8b7aa57"
+    "sha256": "4f43d317f24dd479c0d71916489a48f7f450c520627c81f8b5a40ffbd3746945"
   },
   {
     "version": "Landfall",
@@ -1077,7 +1081,7 @@
     "layout": "lantern",
     "place": "Taper Hollow",
     "url": "landfall/lantern/hollow.html",
-    "sha256": "2ce15496db3dc9eb47bf5d28ee7bc08cccbe4b0e57e71b5dc128e6b3d8a611c6"
+    "sha256": "b2ed2be90339de0182f738ad932ad0b6247b93b757d9ed37b4edbb6a944d8257"
   },
   {
     "version": "Landfall",
@@ -1085,7 +1089,7 @@
     "layout": "compass",
     "place": "Alderwick",
     "url": "landfall/compass/alderwick.html",
-    "sha256": "4c41a511436949f59212282c530765867d58ed9cf4011db84906ca14281e7cf9"
+    "sha256": "c6df5355c4ea961a5cb48fb20dcac222b4560b2454b51392676c4f2362252705"
   },
   {
     "version": "Landfall",
@@ -1093,7 +1097,7 @@
     "layout": "compass",
     "place": "Rime Pass",
     "url": "landfall/compass/pass.html",
-    "sha256": "8c6ff403c0938fcfd7bae83fbb542d85e6949c2f4ad7204ca8280a7fbd40afdc"
+    "sha256": "0dd36b4ca419269873027b608f477e273f796c097367ff12eb30531e7c049994"
   },
   {
     "version": "Landfall",
@@ -1101,7 +1105,7 @@
     "layout": "compass",
     "place": "Rookwood",
     "url": "landfall/compass/wood.html",
-    "sha256": "04a2508e49b297ad4c774743045c390abf36011ac91e1a3498f1fdbf1bf33de2"
+    "sha256": "5cc1ce2f8fe646e316fa3e194d4b55f0febd7645998ed53cad7008e55ee2f800"
   },
   {
     "version": "Landfall",
@@ -1109,7 +1113,7 @@
     "layout": "compass",
     "place": "Mill Reach",
     "url": "landfall/compass/bridge.html",
-    "sha256": "9b0b3d8736daae2941e67e0ea1bc5fb163aeae7375022ffbef387f09ef24df8e"
+    "sha256": "1378eb8572e456b6753f9b9bd51df2445d7fbfaf7fe331e99f6f29e0e7275d64"
   },
   {
     "version": "Landfall",
@@ -1117,7 +1121,7 @@
     "layout": "gazetteer",
     "place": "Alderwick",
     "url": "landfall/gazetteer/alderwick.html",
-    "sha256": "0ec333a64a312f41feeed6a93eaf9ced62edc528e0bbdece5503ea3db401bac7"
+    "sha256": "98c24a8f7c190cb68a6f787536e911fbac79b128b5b3fca71b36941624f99ac1"
   },
   {
     "version": "Landfall",
@@ -1125,7 +1129,7 @@
     "layout": "gazetteer",
     "place": "Rime Pass",
     "url": "landfall/gazetteer/pass.html",
-    "sha256": "dce5de0ddb052283f498a4cdf2f279d5f71c5bc6aa45a729e3d8df2ce0ad16cd"
+    "sha256": "26c7256eb5e599fb4424b0783434e8f5d30cdc1d3a088da2cc560d67bdb81848"
   },
   {
     "version": "Landfall",
@@ -1133,7 +1137,7 @@
     "layout": "gazetteer",
     "place": "Rookwood",
     "url": "landfall/gazetteer/wood.html",
-    "sha256": "dfd68b807006df13af00afe5b219fa45ae25d8535b85a1ba474a5cc18e4c6e13"
+    "sha256": "9840416032148b916d82311c7693fe47e7ae227be5e852e2d14ffbc5a24691f5"
   },
   {
     "version": "Landfall",
@@ -1141,7 +1145,7 @@
     "layout": "gazetteer",
     "place": "Mill Reach",
     "url": "landfall/gazetteer/bridge.html",
-    "sha256": "c327eca83a0b7ab60dbd4dc7a806f11848f0ef5709ec3a113c9a1b494db8040c"
+    "sha256": "6fabac8d843a80a26a010b4b57dc8784db0546298644f771a64ba97034e75fe6"
   },
   {
     "version": "Orchard camera",
@@ -1149,7 +1153,7 @@
     "layout": "",
     "place": "Alderwick",
     "url": "orchard-camera/alderwick.html#scene&spring&look=day&tree=orchard-2",
-    "sha256": "38f4e3360d5d724c8c3ae42e92a705cb6c5c1973546600b76a12f6170399890b"
+    "sha256": "f3fffdba14d213b140eea228629c99a02404aabba9cf0c9a0781646f77d831dd"
   },
   {
     "version": "Orchard camera",
@@ -1157,7 +1161,7 @@
     "layout": "",
     "place": "Taper Hollow",
     "url": "orchard-camera/hollow.html#scene&spring&look=day&tree=hive",
-    "sha256": "e6a860d518d1c20663907772091a7fc71a05fdbf3d8fed53292c646fe4b5a0c6"
+    "sha256": "623b868c4d1bc0732f0609fd1d99d3907699425535a50e4c6a25ec7941502a3e"
   },
   {
     "version": "Orchard camera",
@@ -1165,6 +1169,6 @@
     "layout": "",
     "place": "Mallow Fold",
     "url": "orchard-camera/downs.html#scene&spring&look=day&tree=apple-a",
-    "sha256": "bb9e984c82775f7cda059b66c46410043f20ac368135bb6d7d848a4e766cdbec"
+    "sha256": "de63642f49501e77290cf3554e412755962b74d478a524bd345ff666ef6786a8"
   }
 ]

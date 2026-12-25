@@ -1177,7 +1177,7 @@
     "layout": "lantern",
     "place": "Sallow Hythe",
     "url": "sallow-hythe/lantern/hythe.html",
-    "sha256": "9c610d5d006766d06c904b3a50c50be507e41a383711bb63926c1645b4feac0d",
+    "sha256": "4cc5a17cee8abe4b40084be637594ea6f9e489c27f3d6398f809a52700dbc8f3",
     "adaptation": "Compare returns to Labs"
   },
   {
@@ -1186,7 +1186,7 @@
     "layout": "lantern",
     "place": "Alderwick",
     "url": "sallow-hythe/lantern/alderwick.html",
-    "sha256": "7a6c3e8c3af59668b0039db35b73a4042264397896f14e83fddcdc5dbefb180c",
+    "sha256": "74063478857e3fa22182c4a3b3bb1516c9d022a97a79ee11437da6337227cb92",
     "adaptation": "Compare returns to Labs"
   },
   {
@@ -1195,7 +1195,7 @@
     "layout": "compass",
     "place": "Sallow Hythe",
     "url": "sallow-hythe/compass/hythe.html",
-    "sha256": "c4e1005a746e7efccec6f4840f44f32ad1c9f26c062de4b5830fb2657aad84fe",
+    "sha256": "7d82a1a55d860541ebe4e095e4dca284ccbe48a9e471910517a6c375deccef63",
     "adaptation": "Compare returns to Labs"
   },
   {
@@ -1204,7 +1204,7 @@
     "layout": "gazetteer",
     "place": "Sallow Hythe",
     "url": "sallow-hythe/gazetteer/hythe.html",
-    "sha256": "1ac43dbc3a41ce5b25e176e29d2469abd52dcdab7d591f94319d82d04b3dd1d0",
+    "sha256": "3adac61344c2da471153f6c866ae374675549418b7dc822c84b6999fbc35749a",
     "adaptation": "Compare returns to Labs"
   }
 ]

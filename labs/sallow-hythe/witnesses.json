@@ -1,0 +1,35 @@
+{
+  "format": "living-maps/private-witnesses",
+  "version": 1,
+  "project": "sallow-hythe",
+  "witnesses": [
+    {"id": "tamsin-reed", "name": "Tamsin Reed", "source": "Letter from the ferry keeper"},
+    {"id": "corrin-vale", "name": "Corrin Vale", "source": "Letter from the salt carter"}
+  ],
+  "claims": [
+    {"id": "boat-stayed", "witness": "tamsin-reed", "about": "app:ferry", "says": "The boat did not leave the home landing before noon.", "contradicts": ["boat-crossed"]},
+    {"id": "boat-crossed", "witness": "corrin-vale", "about": "app:ferry", "says": "The boat was already on the far side before sunrise."},
+    {"id": "cellar-far", "witness": "tamsin-reed", "about": "eel-cellar", "says": "The cellar is a good ninety feet from the landing, past the willow.", "estimate": {"from": "app:ferry", "feet": 90}, "contradicts": ["cellar-near"]},
+    {"id": "cellar-near", "witness": "corrin-vale", "about": "eel-cellar", "says": "The cellar sits close behind the shrine, sixty feet from the landing at most.", "estimate": {"from": "app:ferry", "feet": 60}},
+    {"id": "bell-wind", "witness": "tamsin-reed", "about": "orra-bell", "says": "The bell rang once, and it was the wind."},
+    {"id": "chandlery-light", "witness": "corrin-vale", "about": "chandlery", "says": "There was a light in the old chandlery."}
+  ],
+  "choices": [
+    {
+      "id": "where-is-the-cellar",
+      "question": "Whose account of the cellar is right in your game?",
+      "options": [
+        {"id": "keep-the-survey", "label": "Tamsin is right. The map stays as it is.", "holds": ["cellar-far"]},
+        {"id": "move-the-cellar", "label": "Corrin is right. Move the cellar behind the shrine.", "holds": ["cellar-near"], "change": {"type": "move", "id": "eel-cellar", "x": 150, "y": 350}}
+      ]
+    },
+    {
+      "id": "did-the-boat-cross",
+      "question": "Did the boat cross before sunrise?",
+      "options": [
+        {"id": "boat-never-left", "label": "No. Someone reached the far bank another way.", "holds": ["boat-stayed"]},
+        {"id": "boat-went-over", "label": "Yes. Tamsin slept through it, or is hiding it.", "holds": ["boat-crossed"]}
+      ]
+    }
+  ]
+}

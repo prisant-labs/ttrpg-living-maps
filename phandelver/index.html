@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phandelver · Living Maps Labs</title>
+<meta name="description" content="Walk through Thundertree, Cragmaw Castle, Old Owl Well and Conyberry, or see Phandalin from above. Five illustrated maps and eight experimental editions.">
+<meta name="robots" content="noindex"><link rel="icon" href="../labs/favicon.svg">
+<style>
+@font-face{font-family:DM;src:url(../labs/dm-sans.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:EB;src:url(../labs/eb-garamond.woff2);font-weight:400 800;font-display:swap}
+*{box-sizing:border-box}
+html{scroll-padding-top:24px}
+body{margin:0;font:16px/1.55 DM,sans-serif;background:#f8f5ec;color:#16332f}
+h1,h2,h3,.brand{font:500 42px/1.05 EB,Georgia,serif;letter-spacing:-.025em;margin:0}
+a{color:inherit;text-underline-offset:4px}
+a:hover{color:#a34821}
+:focus-visible{outline:3px solid #dd8223;outline-offset:3px}
+.wrap,nav{width:min(1150px,90%);margin:auto}
+nav,.brand,.buttons,.intro,nav div,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px}
+nav{min-height:72px;border-bottom:1px solid #ffffff30}
+nav div{gap:28px}
+.brand{font-size:28px;gap:10px}
+.brand span,small{font:700 12px/1.45 DM,sans-serif;text-transform:uppercase;letter-spacing:.13em;color:#914e2a}
+.brand span{border-left:1px solid #ffffff70;padding-left:11px}
+header,.feature,footer{color:#fff7e5;background:#102d29}
+header{background:linear-gradient(to bottom,#102d29 0%,#102d29 calc(100% - 52px),transparent calc(100% - 52px))}
+header small,.brand span,footer small{color:#efca8b}
+header a:hover,footer a:hover{color:#ffda91}
+nav a,.buttons a,h2 a{text-decoration:none}
+nav div,footer{font-size:14px}
+.intro{padding:38px 0 28px;align-items:flex-end}
+h1{margin-top:6px;font-size:clamp(56px,6vw,88px)}
+.intro p{max-width:435px;margin:0 0 4px;color:#e1ece3;font-size:17px}
+.feature{display:grid;grid-template-columns:58% 42%;background:#1a4038;box-shadow:0 9px 20px #172c231a;overflow:hidden;border-radius:7px}
+.picture{display:block;overflow:hidden;border-radius:6px;background:#24443c}
+.picture img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
+.feature .picture{border-radius:0}
+.feature img{height:100%;min-height:340px;aspect-ratio:1.85}
+.feature .copy{padding:clamp(22px,3vw,42px);align-self:center}
+.feature h2{font-size:clamp(40px,4vw,56px)}
+h2{margin:6px 0 12px}
+.copy p{margin:0;color:#445d55}
+.feature p{color:#e1ece5}
+.buttons{justify-content:flex-start;flex-wrap:wrap;gap:10px;margin-top:24px;font-size:14px;font-weight:700}
+.go,.plan{padding:11px 15px;background:#1a483d;color:white;border:1px solid transparent;border-radius:5px}
+.go span{padding-left:8px}
+.go:hover{background:#2e6655;color:white}
+.plan{background:transparent;color:inherit;border-color:#93a99c}
+.feature .go{background:#efca8b;color:#162c27}
+.feature .go:hover{background:#ffdd9f;color:#182f29}
+.buttons .still{font-weight:500;margin-left:5px;text-decoration:underline}
+#places{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:46px 40px;margin:48px 0 56px}
+.place{display:flex;flex-direction:column}
+.place .copy{padding-top:19px;flex:1;display:flex;flex-direction:column}
+.place p{margin-bottom:19px}
+.place .buttons{margin-top:auto}
+#editions{border-top:1px solid #b4bfb3;padding:40px 0 55px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+#editions p{color:#435c53;margin-bottom:0}
+h3{font-size:29px}
+.earlier{border-left:2px solid #d3ae72;padding-left:24px}
+.earlier p{margin:6px 0 12px!important}
+.earlier a{font-weight:650;font-size:15px;margin-right:17px;display:inline-block}
+.earlier h3:not(:first-child){margin-top:28px}
+footer .wrap{padding:32px 0;gap:28px;flex-wrap:wrap}
+footer p{max-width:660px;color:#d3e2d9;margin:6px 0}
+footer a{display:inline-block;margin-right:12px}
+@media(max-width:920px){.feature{grid-template-columns:50% 50%}.intro p{max-width:345px}#places{gap:30px 22px}.buttons{gap:8px}.go,.plan{padding:10px}.buttons .still{margin-left:0}.place h2{font-size:37px}}
+@media(max-width:740px){.intro{display:block;padding:24px 0}.intro p{font-size:16px;max-width:none;margin-top:10px}.feature,#places,#editions{grid-template-columns:1fr}.feature img{min-height:0;aspect-ratio:1.8}.feature .copy{padding:22px 18px 26px}#places{margin:32px 0;gap:38px}.brand{font-size:23px;gap:6px}.brand img{width:31px}nav div{gap:12px}.brand span{font-size:10px;padding-left:7px}nav{min-height:62px}nav div a:first-child{display:none}#editions{gap:26px;padding:28px 0}.buttons{font-size:13px}.earlier{padding-left:16px}footer .wrap{padding:24px 0}}
+@media(max-width:390px){.go span{display:none}.buttons{gap:6px}.go,.plan{padding:10px 8px}.feature h2{font-size:36px}.brand span{display:none}}
+</style></head>
+<body id="top"><header>
+<nav aria-label="Collections"><a class="brand" href="../labs/"><img src="../labs/favicon.svg" width="38" alt="">Living Maps <span>Labs</span></a><div><a href="#editions">Earlier editions</a><a href="../labs/">All Labs maps ↗</a></div></nav>
+<div class="wrap"><div class="intro"><div><small>Five places &nbsp; / &nbsp; December 2026</small><h1>Phandelver</h1></div>
+<p>Explore five fan-made interpretations of <em>Lost Mine of Phandelver</em>. Start with an illustrated plan, walk a trail or look down on Phandalin from above.</p></div><article id="thundertree" class="feature">
+<a class="picture" href="thundertree.html#walk" aria-label="Explore Thundertree in 3D"><img src="art/thundertree.jpg" width="1200" height="735" alt="A round tower above a stone path through red and gold trees" fetchpriority="high"></a>
+<div class="copy"><small>The broken tower</small><h2><a href="thundertree.html">Thundertree</a></h2>
+<p>Climb through the autumn woods to the broken tower. When the walk reaches the arch, choose <b>Enter tower</b> to see the fire inside.</p><div class="buttons"><a class="go" href="thundertree.html#walk">Walk in 3D <span aria-hidden="true">↗</span></a><a class="plan" href="thundertree.html">Open map</a><a class="still" href="art/thundertree-plan.jpg">Full-size JPG</a></div></div></article></div></header>
+<main class="wrap"><section id="places" aria-label="More places"><article id="phandalin" class="place">
+<a class="picture" href="phandalin.html#3d" aria-label="Explore Phandalin in 3D"><img src="art/phandalin.jpg" width="1200" height="735" alt="The roofs of Phandalin and the eastern road to the manor" loading="lazy"></a>
+<div class="copy"><small>The town green</small><h2><a href="phandalin.html">Phandalin</a></h2>
+<p>Find Stonehill Inn, then follow the road east to the ruined manor. Select a landmark to keep it in view as you switch between the plan and the 3D model.</p><div class="buttons"><a class="go" href="phandalin.html#3d">Orbit in 3D <span aria-hidden="true">↗</span></a><a class="plan" href="phandalin.html">Open map</a><a class="still" href="art/phandalin-plan.jpg">Full-size JPG</a></div></div></article><article id="cragmaw-castle" class="place">
+<a class="picture" href="cragmaw-castle.html#walk" aria-label="Explore Cragmaw Castle in 3D"><img src="art/cragmaw-castle.jpg" width="1200" height="735" alt="The approach to Crown Keep at Cragmaw Castle" loading="lazy"></a>
+<div class="copy"><small>The approach to Crown Keep</small><h2><a href="cragmaw-castle.html">Cragmaw Castle</a></h2>
+<p>Follow the lamps toward the gate. Look through the opening at the keep, then switch to the view from above to see the shape of the courtyard.</p><div class="buttons"><a class="go" href="cragmaw-castle.html#walk">Walk in 3D <span aria-hidden="true">↗</span></a><a class="plan" href="cragmaw-castle.html">Open map</a><a class="still" href="art/cragmaw-castle-plan.jpg">Full-size JPG</a></div></div></article><article id="old-owl-well" class="place">
+<a class="picture" href="old-owl-well.html#walk" aria-label="Explore Old Owl Well in 3D"><img src="art/old-owl-well.jpg" width="1200" height="735" alt="The path up to Old Owl Well" loading="lazy"></a>
+<div class="copy"><small>The ridge path</small><h2><a href="old-owl-well.html">Old Owl Well</a></h2>
+<p>Take the path up the ridge. As you crest the hill, look for the well and the green bell on separate sides of the trail.</p><div class="buttons"><a class="go" href="old-owl-well.html#walk">Walk in 3D <span aria-hidden="true">↗</span></a><a class="plan" href="old-owl-well.html">Open map</a><a class="still" href="art/old-owl-well-plan.jpg">Full-size JPG</a></div></div></article><article id="conyberry" class="place">
+<a class="picture" href="conyberry.html#walk" aria-label="Explore Conyberry in 3D"><img src="art/conyberry.jpg" width="1200" height="735" alt="A view along Bell Lane in Conyberry" loading="lazy"></a>
+<div class="copy"><small>Bell Lane</small><h2><a href="conyberry.html">Conyberry</a></h2>
+<p>Walk toward the last bell. Take over at the fork to see how the well, the mill and the cider press mark the way through the village.</p><div class="buttons"><a class="go" href="conyberry.html#walk">Walk in 3D <span aria-hidden="true">↗</span></a><a class="plan" href="conyberry.html">Open map</a><a class="still" href="art/conyberry-plan.jpg">Full-size JPG</a></div></div></article></section>
+<section id="editions"><div><small>Design notes &nbsp; / &nbsp; December 21–22</small><h2>Earlier editions</h2>
+<p>Phandalin began as a district model on December 21. The four trails use the next day’s Cinder viewer. Two locations went through several layouts before the approach felt right.</p>
+<p>Try the illustrated map first. Switch off the names and route for a cleaner handout. For live 3D, use a browser with WebGL 2. The full-size images work without it.</p></div>
+<div class="earlier"><h3>Cragmaw Castle</h3><p>Follow the sight line through the trees to the gate. Later versions clear the approach and move the wall away from the camp.</p>
+<a href="cragmaw-castle-first.html">First survey</a><a href="cragmaw-castle-second.html">Second survey</a><a href="cragmaw-castle.html">Revised keep</a>
+<h3>Old Owl Well</h3><p>Compare the height of the ridge and the view of the belfry from the road.</p><a href="old-owl-well-first.html">First survey</a><a href="old-owl-well.html">Revised ridge</a></div></section></main>
+<footer id="about"><div class="wrap"><div><small>About these maps</small><p>These experimental layouts are original interpretations. Details and distances differ from the published adventure.</p><p>This collection is unofficial Fan Content permitted under the <a href="https://company.wizards.com/en/legal/fancontentpolicy">Fan Content Policy</a>. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.</p></div><div><a href="inventory.json">Map inventory</a><a href="../labs/licenses.txt">Credits</a><a href="#top">Back to top ↑</a></div></div></footer>
+</body></html>

@@ -1,0 +1,74 @@
+{
+  "format": "heron-hook/1",
+  "placeId": "larkweir-study",
+  "buildingId": "heron-and-hook",
+  "placeRevision": 1,
+  "placeSha256": "b10dad32d19c5503165aa822241934a3066c254e0b2ef046fb22e343896c11c0",
+  "mapId": "labs_heron",
+  "mapSha256": "4daf8f094a1baaebabb0c3da072b5df2bbfa10c54275a1d98ef0d65b58212ed1",
+  "kind": "link",
+  "units": "feet",
+  "gridFeet": 5,
+  "building": {
+    "center": [
+      546,
+      344
+    ],
+    "length": 50,
+    "depth": 26,
+    "clockwiseDegrees": 12
+  },
+  "ground": {
+    "levelId": "labs_floor_0",
+    "bounds": [
+      2,
+      4,
+      12,
+      9
+    ]
+  },
+  "portals": [
+    {
+      "id": "inn-front",
+      "name": "Main door",
+      "wall": "n",
+      "edge": [
+        7,
+        4,
+        "n"
+      ],
+      "inside": [
+        7,
+        4
+      ],
+      "outside": [
+        7,
+        3
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "inn-kitchen",
+      "name": "Kitchen exit",
+      "wall": "s",
+      "edge": [
+        2,
+        9,
+        "n"
+      ],
+      "inside": [
+        2,
+        8
+      ],
+      "outside": [
+        2,
+        9
+      ],
+      "status": "proposed"
+    }
+  ],
+  "neighbor": {
+    "id": "heron-stable",
+    "wall": "n"
+  }
+}

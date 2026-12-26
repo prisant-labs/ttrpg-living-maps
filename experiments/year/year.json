@@ -1,0 +1,17 @@
+{
+ "format": "living-maps/year-1",
+ "place": "alderwick",
+ "events": [
+  {"id": "high-water", "date": "02-09", "kind": "bridge closed", "feature": "penny-bridge", "note": "The River Elm is running high. The toll keeper closes Penny Bridge."},
+  {"id": "low-water", "date": "02-17", "kind": "bridge open", "feature": "penny-bridge", "note": "The water has dropped, and Penny Bridge is open again."},
+  {"id": "great-gale", "date": "03-08", "kind": "roof lost", "feature": "wool-hall", "note": "A gale takes the roof off Wool Hall."},
+  {"id": "gale-tree", "date": "03-08", "kind": "tree felled", "feature": "market-3", "note": "The same gale brings down the old tree beside Lantern Lane."},
+  {"id": "new-slates", "date": "05-20", "kind": "roof mended", "feature": "wool-hall", "roof": "slate", "note": "Wool Hall has a new roof. It is slate now, and not red tile."},
+  {"id": "midsummer-market", "date": "06-24", "kind": "market", "feature": "well", "note": "The Midsummer market fills the square around the well."},
+  {"id": "fruit-seller-gone", "date": "07-10", "kind": "shut up", "feature": "fruit-shop", "note": "The fruit seller has gone away, and the shop on the square is boarded up."},
+  {"id": "new-planks", "date": "08-30", "kind": "bridge closed", "feature": "penny-bridge", "note": "Carpenters close Penny Bridge to lay new planks."},
+  {"id": "planks-laid", "date": "09-12", "kind": "bridge open", "feature": "penny-bridge", "note": "The planks are down, and Penny Bridge is open again."},
+  {"id": "cider-fair", "date": "10-04", "kind": "market", "feature": "well", "note": "The cider fair fills the square."},
+  {"id": "fruit-seller-back", "date": "11-15", "kind": "open again", "feature": "fruit-shop", "note": "The fruit seller is back, and the shop is open again."}
+ ]
+}

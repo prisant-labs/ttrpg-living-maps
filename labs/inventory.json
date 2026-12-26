@@ -1206,5 +1206,14 @@
     "url": "sallow-hythe/gazetteer/hythe.html",
     "sha256": "3adac61344c2da471153f6c866ae374675549418b7dc822c84b6999fbc35749a",
     "adaptation": "Compare returns to Labs"
+  },
+  {
+    "version": "Heron & Hook",
+    "date": "2026-12-26",
+    "layout": "lantern",
+    "place": "Larkweir",
+    "url": "heron-hook/index.html",
+    "sha256": "5fca041b1d487c09564426adf8e083a09c120e8f88621a1d2ed0b1741cbfc7cd",
+    "adaptation": "Two-night walkthrough with a local sample encounter. Compare returns to Labs."
   }
 ]

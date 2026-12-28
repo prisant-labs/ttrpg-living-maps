@@ -1215,5 +1215,14 @@
     "url": "heron-hook/index.html",
     "sha256": "5fca041b1d487c09564426adf8e083a09c120e8f88621a1d2ed0b1741cbfc7cd",
     "adaptation": "Two-night walkthrough with a local sample encounter. Compare returns to Labs."
+  },
+  {
+    "version": "The last star of Saltwake",
+    "date": "2026-12-28",
+    "layout": "nightfall",
+    "place": "Saltwake",
+    "url": "nightfall/walk.html",
+    "sha256": "e0033bc92cec5a8cae75d90459f7095f44baee75ba24fa480c90790cdc039a7c",
+    "adaptation": "Standalone walk, map, local bookmarks and approved player stills. The gallery links back to Labs."
   }
 ]

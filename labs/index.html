@@ -28,7 +28,7 @@ h1{font-size:clamp(46px,5vw,70px);margin:14px 0}
 .primary:hover{background:#ffe4ac}
 .also{display:block;margin-top:16px;color:#e7c689;font-size:15px;max-width:340px}
 figure{margin:0;position:relative}
-figure img{width:100%;display:block;aspect-ratio:2.1;object-fit:cover;object-position:50% 54%;border-radius:5px}
+figure img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;object-position:50% 54%;border-radius:5px}
 figure span{position:absolute;bottom:10px;right:12px;color:white;background:#10211fc9;padding:6px 12px;border-radius:3px;font-size:13px}
 figure a:hover span{background:#102d29}
 main{margin:44px auto 60px}
@@ -62,7 +62,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 @media(max-width:800px){
 .banner{grid-template-columns:1fr;padding:26px 0;gap:25px}
 .banner p{max-width:540px}
-figure img{aspect-ratio:2.25}
+figure img{aspect-ratio:16/9}
 article{grid-template-columns:1fr;gap:16px;scroll-margin-top:145px}
 article p{max-width:none}
 .tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -81,18 +81,19 @@ main{margin-top:28px}
 .lab-nav{display:flex;align-items:center;gap:32px}.lab-nav a:first-child{color:#efca8b}@media(max-width:560px){.lab-nav a:last-child{display:none}.lab-nav a:first-child{font-size:13px}}@media(max-width:360px){nav .brand span{display:none}}
 </style></head><body>
 <header><nav><a class="brand" href="./"><img src="favicon.svg" width="42" alt="">Living Maps <span>Labs</span></a><div class="lab-nav"><a href="../phandelver/">Phandelver ↗</a><a href="#archive">Browse versions ↓</a></div></nav>
-<a href="progress/" style="display:block;text-align:center;background:#ecd197;color:#153c36;font-weight:700;padding:11px 8px">Places &amp; atmosphere · Follow progress →</a>
-<div class="banner"><div><small>Newest prototype · December 26</small>
-<h1>Heron &amp; Hook</h1><p>Walk to the inn at dusk. Change a room upstairs and slip out through the kitchen. Come back tomorrow to see what stayed put and which door is locked.</p>
-<a class="primary" href="heron-hook/">Walk to the inn <span aria-hidden="true">→</span></a><a class="also" href="sallow-hythe/lantern/hythe.html">Or ride the ferry at Sallow Hythe</a></div>
-<figure><a href="heron-hook/"><img alt="Two lanterns light the front steps of the timber inn on Bridge Street at sunset" src="heron-hook/hero.jpg"><span>Larkweir · Open the map ↗</span></a></figure></div></header>
+<a href="progress/" style="display:block;text-align:center;background:#ecd197;color:#153c36;font-weight:700;padding:11px 8px">Field notes · See how Saltwake changed →</a>
+<div class="banner"><div><small>Nightfall · December 28</small>
+<h1>The last star<br>of Saltwake</h1><p>Glide under the Sun Key, raise the gate and carry a lantern back across the pier. Switch between the illustrated chart and the street as the harbour lights come on.</p>
+<a class="primary" href="nightfall/">Explore Nightfall <span aria-hidden="true">→</span></a><a class="also" href="nightfall/#film">Watch the 44-second film</a></div>
+<figure><a href="nightfall/walk.html"><img alt="A golden heron above a column of lanterns and a timber pier at twilight" src="nightfall/gallery/11-view.jpg"><span>Saltwake · Play the walk ↗</span></a></figure></div></header>
 <main id="archive"><div class="heading"><h2>Prototype archive</h2><a href="orchard-camera/hollow.html#scene&spring&look=day&tree=hive">Try the orchard camera ↗</a></div>
-<p>December 22–26, 2026 · Experimental snapshots. Search for a place to follow it across versions. 3D requires WebGL 2.</p>
+<p>December 22–28, 2026 · Experimental snapshots. Search for a place to follow it across versions. 3D requires WebGL 2.</p>
 <div class="tools" hidden><input type="search" aria-label="Search by version, place or feature" placeholder="Find a version, place or feature…">
 <select aria-label="Series" id="series"><option value="">All series</option><option>Campaign maps</option><option>Latest</option><option>Soundings</option><option>Studio</option><option>Checkpoints</option><option>Early studies</option></select>
 <select aria-label="Order" id="order"><option value="new">Newest first</option><option value="old">Oldest first</option></select><output aria-live="polite"></output></div>
 <p id="empty" hidden>No versions match these filters. <button>Clear filters</button></p>
-<section aria-label="Map versions"><article id="heron-hook" data-series="Latest"><div><small>Latest · Dec 26</small><h3><a href="#heron-hook">Heron &amp; Hook</a></h3><p>Two nights in Larkweir · Choose Walk in to try both exits. The sample room stands in for Five Foot Step. Reload to start over.</p></div><div class="links"><div class="layout"><b>Lantern</b><div><a href="heron-hook/">Walk in from Bridge Street</a><a href="heron-hook/hero.jpg">See the inn at dusk</a></div></div></div></article>
+<section aria-label="Map versions"><article id="nightfall" data-series="Latest"><div><small>Latest · Dec 28</small><h3><a href="#nightfall">The last star of Saltwake</a></h3><p>Nightfall · Follow the Sun Key to Lantern Pier and lift the gate. Compare twelve pairs of street views and charts.</p></div><div class="links"><div class="layout"><b>Saltwake</b><div><a href="nightfall/walk.html">Play in 3D</a><a href="nightfall/walk.html?map">Open in 2D</a><a href="nightfall/#gallery">Gallery</a><a href="nightfall/Gannet-Sound.pdf">Print the map</a></div></div></div></article>
+<article id="heron-hook" data-series="Latest"><div><small>Latest · Dec 26</small><h3><a href="#heron-hook">Heron &amp; Hook</a></h3><p>Two nights in Larkweir · Choose Walk in to try both exits. The sample room stands in for Five Foot Step. Reload to start over.</p></div><div class="links"><div class="layout"><b>Lantern</b><div><a href="heron-hook/">Walk in from Bridge Street</a><a href="heron-hook/hero.jpg">See the inn at dusk</a></div></div></div></article>
 <article id="sallow-hythe" data-series="Latest"><div><small>Latest · Dec 24</small><h3><a href="#sallow-hythe">Sallow Hythe</a></h3><p>A ferry town · Under Layers, compare Survey only, Winterfair lanterns and Market day. Inside the inn, try three new rooms.</p></div><div class="links"><div class="layout"><b>Lantern</b><div><a href="sallow-hythe/lantern/hythe.html">Sallow Hythe</a><a href="sallow-hythe/lantern/hythe.html#scene">Sallow Hythe in 3D</a><a href="sallow-hythe/lantern/alderwick.html">Alderwick</a></div></div><div class="layout"><b>Compass</b><div><a href="sallow-hythe/compass/hythe.html">Sallow Hythe</a></div></div><div class="layout"><b>Gazetteer</b><div><a href="sallow-hythe/gazetteer/hythe.html">Sallow Hythe</a></div></div><div class="layout"><b>Files</b><div><a href="sallow-hythe/sallow-hythe.json" download>Town project</a><a href="sallow-hythe/witnesses.json" download>Witness notes</a></div></div></div></article>
 <article id="orchard-camera" data-series="Latest"><div><small>Latest · Dec 24</small><h3><a href="#orchard-camera">Orchard camera</a></h3><p>Camera trial · Walk beneath the spring blossoms.</p></div><div class="links"><div class="layout"><div><a href="orchard-camera/alderwick.html#scene&spring&look=day&tree=orchard-2">Alderwick</a><a href="orchard-camera/hollow.html#scene&spring&look=day&tree=hive">Taper Hollow</a><a href="orchard-camera/downs.html#scene&spring&look=day&tree=apple-a">Mallow Fold</a></div></div></div></article>
 <article id="landfall" data-series="Latest"><div><small>Latest · Dec 24</small><h3><a href="#landfall">Landfall</a></h3><p>Nine districts · Try the same route in three layouts.</p></div><div class="links"><div class="layout"><b>Lantern</b><div><a href="landfall/lantern/alderwick.html">Alderwick</a><a href="landfall/lantern/bridge.html">Mill Reach</a><a href="landfall/lantern/pass.html">Rime Pass</a><a href="landfall/lantern/wood.html">Rookwood</a><a href="landfall/lantern/bend.html">Sable Hook</a><a href="landfall/lantern/reed.html">Reed Glass</a><a href="landfall/lantern/downs.html">Mallow Fold</a><a href="landfall/lantern/alpine.html">Sledge Hook</a><a href="landfall/lantern/hollow.html">Taper Hollow</a></div></div><div class="layout"><b>Compass</b><div><a href="landfall/compass/alderwick.html">Alderwick</a><a href="landfall/compass/pass.html">Rime Pass</a><a href="landfall/compass/wood.html">Rookwood</a><a href="landfall/compass/bridge.html">Mill Reach</a></div></div><div class="layout"><b>Gazetteer</b><div><a href="landfall/gazetteer/alderwick.html">Alderwick</a><a href="landfall/gazetteer/pass.html">Rime Pass</a><a href="landfall/gazetteer/wood.html">Rookwood</a><a href="landfall/gazetteer/bridge.html">Mill Reach</a></div></div></div></article>

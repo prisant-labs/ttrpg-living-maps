@@ -1,0 +1,230 @@
+[
+  {
+    "name": "Sun Key",
+    "seconds": 2.8,
+    "camera": {
+      "x": 424.968463,
+      "y": 104.548764,
+      "z": 562.951803,
+      "yaw": -0.609474,
+      "pitch": -0.245133,
+      "lens": 55
+    },
+    "hour": 18.75,
+    "gateOpen": false,
+    "star": "waiting",
+    "sha256": {
+      "view": "dc2ddcb476571085a22cbcf758127466d15461efee0ee02c195a6064501730ad",
+      "chart": "0c770105f0179d661f86b36b1dd5c6f10a0a093c09d048c74f6fd5257c2f57e2"
+    }
+  },
+  {
+    "name": "Below the dial",
+    "seconds": 7,
+    "camera": {
+      "x": 299.765821,
+      "y": 19.372807,
+      "z": 381.687022,
+      "yaw": -0.588612,
+      "pitch": 0.031786,
+      "lens": 55
+    },
+    "hour": 18.75,
+    "gateOpen": false,
+    "star": "waiting",
+    "sha256": {
+      "view": "2892c2b2e1b80f27575db19ef84c69c385aea0e1fc04e5ea2e472d3f37d2823c",
+      "chart": "9e6df8a664933be93f93b5998cc2d6f9573a84a97249cd189f66708dcbd43e22"
+    }
+  },
+  {
+    "name": "Landfall",
+    "seconds": 10,
+    "camera": {
+      "x": 238,
+      "y": 9.45,
+      "z": 271,
+      "yaw": -0.656501,
+      "pitch": 0.014,
+      "lens": 55
+    },
+    "hour": 18.75,
+    "gateOpen": false,
+    "star": "waiting",
+    "sha256": {
+      "view": "2e0d3800ac599034a0d281c1a9467b41e4f793df22a2c33bcb71cd83e8958589",
+      "chart": "cb2b060596f3a1cd1a1b9d6eaf78f6bbe15df48be86f7a7e81a071cfa3eb6b20"
+    }
+  },
+  {
+    "name": "West berth",
+    "seconds": 14,
+    "camera": {
+      "x": 133,
+      "y": 33,
+      "z": 189,
+      "yaw": -0.36,
+      "pitch": -0.46,
+      "lens": 55
+    },
+    "hour": 18.75,
+    "gateOpen": false,
+    "star": "waiting",
+    "sha256": {
+      "view": "56449754ca4c9d94315a77292ddde0f8ade7f61349643d4bbd6df4d336a671f1",
+      "chart": "502e4f0b8ec14fc882726dfc247220c39a6cbe86f58a987c1b61a8971f6689bb"
+    }
+  },
+  {
+    "name": "Lantern Pier",
+    "seconds": 18,
+    "camera": {
+      "x": 120,
+      "y": 6,
+      "z": 147.011742,
+      "yaw": 0.25914,
+      "pitch": 0.034648,
+      "lens": 55
+    },
+    "hour": 18.75,
+    "gateOpen": false,
+    "star": "waiting",
+    "sha256": {
+      "view": "3f56aa3bf1e002ebc9b8079084d27fad7133dc3f208ce84bd4afb83387cfbe4d",
+      "chart": "9d8913e6f7205a9dc547f0a9ad1d6319d2069c3839df3ab673fad8df58c93af3"
+    }
+  },
+  {
+    "name": "Salt Star",
+    "seconds": 22,
+    "camera": {
+      "x": 121.6,
+      "y": 6,
+      "z": 132,
+      "yaw": 1.570796,
+      "pitch": -0.241,
+      "lens": 55
+    },
+    "hour": 18.731939,
+    "gateOpen": false,
+    "star": "waiting",
+    "sha256": {
+      "view": "8cba4778f5b40198919cf3c887c53bebf546775b4950af870b404d95fa012e29",
+      "chart": "9558298d63d7e1189e276a896d4c3f40bc61804d169703e11a340e6ecbbad49d"
+    }
+  },
+  {
+    "name": "Closed gate",
+    "seconds": 37,
+    "camera": {
+      "x": 110.515576,
+      "y": 6,
+      "z": 127.58,
+      "yaw": -1.53,
+      "pitch": -0.59,
+      "lens": 79
+    },
+    "hour": 18.67,
+    "gateOpen": false,
+    "star": "waiting",
+    "sha256": {
+      "view": "5abfeb8b2e675d0287711490c9669e54321ee3bee6e090cdd862d5268f49b102",
+      "chart": "2627a0f59ab5ce69894a12894fd4713a26c66068acc216d1b25455c0690a2ca4"
+    }
+  },
+  {
+    "name": "Waterwheel",
+    "seconds": 49,
+    "camera": {
+      "x": 120.36,
+      "y": 6,
+      "z": 130.54,
+      "yaw": -1.293532,
+      "pitch": 0.053439,
+      "lens": 79
+    },
+    "hour": 18.67,
+    "gateOpen": false,
+    "star": "waiting",
+    "sha256": {
+      "view": "acc967d7b8f818d0faf97e931f31cf0fba15a12a35fdc7cb97ba2d90bcd99219",
+      "chart": "4c95e5ac21f54a52a7eee64f6c0b2559e4e9a491c7306e9203e684e46cd050bf"
+    }
+  },
+  {
+    "name": "Crossing",
+    "seconds": 60,
+    "camera": {
+      "x": 112.9212,
+      "y": 6,
+      "z": 127.532677,
+      "yaw": -1.558494,
+      "pitch": -0.405497,
+      "lens": 79
+    },
+    "hour": 18.67,
+    "gateOpen": true,
+    "star": "waiting",
+    "sha256": {
+      "view": "057c0d38b325bfea54818be40553063de7845e282a387a8d6665bf5f22d82cc8",
+      "chart": "9e6f637461f71c4902eab924432d76c6a250b548c0514d635f6051cc19b65ffd"
+    }
+  },
+  {
+    "name": "Return",
+    "seconds": 77,
+    "camera": {
+      "x": 117.825938,
+      "y": 6,
+      "z": 127.846451,
+      "yaw": -1.543354,
+      "pitch": -0.248973,
+      "lens": 79
+    },
+    "hour": 18.67,
+    "gateOpen": true,
+    "star": "carried",
+    "sha256": {
+      "view": "7301be72e77897d59bbf001a19fddd73872cdad7bee28f146a88b6bc66450f9d",
+      "chart": "55f3b7c3acba8d1fd7759154ab19a028a1999199d5c18e1f6f41f22d2447ec27"
+    }
+  },
+  {
+    "name": "Nineteen sparks",
+    "seconds": 94,
+    "camera": {
+      "x": 120.36,
+      "y": 6,
+      "z": 130.54,
+      "yaw": -1.19,
+      "pitch": 0.41,
+      "lens": 79
+    },
+    "hour": 18.94456,
+    "gateOpen": true,
+    "star": "lit",
+    "sha256": {
+      "view": "5cd76eca1f9755e76d1f12e684753da14c4672063147a484a91ad3c5d361b343",
+      "chart": "d988657086b85c318bae4f1679f5aa16b837a1fcf30bbb5f2ef0cd15a536d510"
+    }
+  },
+  {
+    "name": "Fire Heron",
+    "seconds": 117,
+    "camera": {
+      "x": 120,
+      "y": 6,
+      "z": 135.0,
+      "yaw": -2.57,
+      "pitch": 0.2,
+      "lens": 60
+    },
+    "hour": 19.45,
+    "gateOpen": true,
+    "star": "lit",
+    "sha256": {
+      "view": "b30b693e8ca91f5123feb9678b2e9be2f25e24938c2bb0a40e587c1c48208d95",
+      "chart": "f4ed6850b3ba421cf15763c70011d1d72eef1f307f25120406bcc10edb186e45"
+    }
+  }
+]

@@ -6,6 +6,8 @@ Living Maps is a tabletop mapmaking project. The goal is to turn a written brief
 
 ## Get started
 
+**[Explore The last star of Saltwake](https://projects.prisantlabs.com/ttrpg-living-maps/labs/nightfall/)**. Fly under a brass sun, lift the gate and bring a light back to the pier. Switch between an illustrated chart and a 3D view of the same place. The [Nightfall experiment](experiments/nightfall/) includes twelve camera positions and an optional comparison tool.
+
 **[Try Heron & Hook in Living Maps Labs](https://projects.prisantlabs.com/ttrpg-living-maps/labs/heron-hook/)**. Walk to an inn at dusk, change its upstairs room and try a different exit the next evening. The [experiment](experiments/heron-hook/) includes the rules for carrying the encounter between visits and a sample room. The hosted viewer is a separate prototype.
 
 Use Node.js 22 and npm. From the repository root, run

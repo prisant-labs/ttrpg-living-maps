@@ -6,6 +6,8 @@ Living Maps is a tabletop mapmaking project. The goal is to turn a written brief
 
 ## Get started
 
+**[Open the Labs experiment history](https://projects.prisantlabs.com/ttrpg-living-maps/labs/#archive)** to follow one place through successive studies. Try Sallow Hythe as a [2D map](https://projects.prisantlabs.com/ttrpg-living-maps/labs/sallow-hythe/lantern/hythe.html), a [3D bird’s-eye view](https://projects.prisantlabs.com/ttrpg-living-maps/labs/sallow-hythe/lantern/hythe.html#scene&roof) or a [walk at dusk](https://projects.prisantlabs.com/ttrpg-living-maps/labs/sallow-hythe/lantern/hythe.html#scene&look=dusk). The [experiment guide](experiments/) explains what to compare.
+
 **[Explore The last star of Saltwake](https://projects.prisantlabs.com/ttrpg-living-maps/labs/nightfall/)**. Fly under a brass sun, lift the gate and bring a light back to the pier. Switch between an illustrated chart and a 3D view of the same place. The [Nightfall experiment](experiments/nightfall/) includes twelve camera positions and an optional comparison tool.
 
 **[Try Heron & Hook in Living Maps Labs](https://projects.prisantlabs.com/ttrpg-living-maps/labs/heron-hook/)**. Walk to an inn at dusk, change its upstairs room and try a different exit the next evening. The [experiment](experiments/heron-hook/) includes the rules for carrying the encounter between visits and a sample room. The hosted viewer is a separate prototype.

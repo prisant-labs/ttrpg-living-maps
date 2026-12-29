@@ -1341,5 +1341,14 @@
     "url": "waves/crossings/index.html",
     "sha256": "bcc1e6d36359c529e07ffa43e8f150c0a3497d8d121b71fcd9fce26ff09f1b69",
     "adaptation": "Three settlements share an editor and a seeded map engine. Edit the landmarks, regenerate their neighborhoods and explore each place on the illustrated map, from above and on foot."
+  },
+  {
+    "version": "Riverlands",
+    "date": "2026-12-29",
+    "layout": "Waves 6–10",
+    "place": "Windbough, Basalt Rise, Reedmouth and Tidevault",
+    "url": "waves/riverlands/index.html",
+    "sha256": "a69a76028edad4f5b9ccdfb4a03e9331e21667e826d2c2549093e8f450b046ad",
+    "adaptation": "Five interactive studies of land, shelter, building traditions, lifts and a rising river. Reopen an edited town in the same viewer."
   }
 ]

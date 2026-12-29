@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alderbreak · Inspect the export</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102523;color:#e7ebd9;font:16px/1.6 'Segoe UI',sans-serif}main{width:min(1280px,96vw);margin:2vh auto}a{color:#edd196}nav,header,footer{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:1rem 0}header{justify-content:space-between}strong{font:26px Georgia}button{padding:10px 14px;border-radius:4px;border:1px solid #69948a;color:inherit;background:#163532;font:inherit;cursor:pointer}button[aria-pressed=true],button:hover{background:#f0cb87;color:#102523}canvas{width:100%;display:block;aspect-ratio:16/9;touch-action:none;cursor:grab;background:#26403d}span{color:#94cbbb}footer{color:#b6c9bf}#status{margin-left:auto}button:disabled{opacity:.45}a:focus-visible,button:focus-visible{outline:3px solid white}
+</style>
+<main><header><strong>Alderbreak &nbsp; / &nbsp; WebGL inspection</strong><a href="./">Back to the comparison</a></header>
+<nav id="shots" aria-label="Camera"><button>1 &nbsp; South road</button><button>2 &nbsp; Door</button><button>3 &nbsp; Above</button><button>4 &nbsp; Inside</button><span id="status" role="status">Reading the scene…</span></nav>
+<canvas tabindex="0" width="1280" height="720" aria-label="3D view. Drag to turn. Use arrow keys to move."></canvas>
+<nav aria-label="Transfer"><button id="example">Original</button><button id="east">Reimport · 4 ft east</button><button id="flat">Flat fallback</button><button id="reset">Reset camera</button></nav>
+<footer>Drag to turn · Arrows to move · Q / E to descend or rise · 1–4 for cameras. Free inspection has no collision. The two views share one 11.2 MB scene download.</footer></main>
+<script src="records.js"></script><script src="inspect.js"></script></html>

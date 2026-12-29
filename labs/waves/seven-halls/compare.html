@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seven halls at Alderbreak · Living Maps</title>
+<style>
+@font-face{font-family:Book;src:url(../../eb-garamond.woff2);font-weight:400 800}
+@font-face{font-family:Text;src:url(../../dm-sans.woff2);font-weight:100 900}
+:root{--ink:#173d37;--rust:#a33e24;--p:#f6f1e4;--light:#fffaf0;--line:#cdc5b0;--faded:#52665c}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:15px/1.5 Text,system-ui;background:var(--p);color:var(--ink)}
+main,.wrap{width:min(1540px,93%);margin:auto}
+header{background:var(--ink);color:var(--light);border-bottom:3px solid #c99856}
+.row,.links,nav,.mark,.spread,.deck,.variations{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.row,.spread{justify-content:space-between}
+header .row{min-height:53px;gap:6px;padding:7px 0}
+.mark{gap:11px;font:600 23px Book,Georgia}
+svg{width:42px;stroke:#edc27d;fill:none;stroke-width:1.65;stroke-linejoin:round}
+nav{gap:20px;font-size:14px}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--rust)}
+header a:hover{color:#ffde9c}.primary:hover{background:#76290f;color:#fff}
+button,.primary,select{background:transparent;color:inherit;font:650 14px Text,system-ui;border:1px solid var(--line);cursor:pointer;padding:9px 14px;border-radius:5px}
+button:hover,select:hover{background:#eee4cd}
+.primary{color:white;background:var(--rust);border-color:transparent;display:inline-block;text-decoration:none;padding:11px 18px}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #d48027;outline-offset:3px}
+.intro{padding:32px 0 23px;align-items:end}
+.eyebrow{font-weight:800;font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--rust)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:Book,Georgia,serif;line-height:1.04;font-weight:550;letter-spacing:-.024em}
+h1{font-size:clamp(42px,4.7vw,75px);margin:5px 0 9px}
+h2{font-size:clamp(29px,3vw,44px);margin:5px 0 10px}
+h3{font-size:24px}
+p{color:var(--faded);max-width:78ch}
+.actions{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.deck,.variations{gap:2px}
+.deck button,.variations button{border:0}
+button[aria-pressed=true]{background:var(--ink);color:white}
+.toolbar{border-block:1px solid var(--line);padding:8px 0;margin-bottom:16px}
+#caption,.hint{color:var(--faded);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 16px}
+article{min-width:0}
+article button{display:block;padding:0;border:none;overflow:hidden;border-radius:5px 5px 0 0;position:relative;width:100%;box-shadow:inset 0 0 0 1px #0001}
+article button::after{content:'⤢';position:absolute;right:9px;top:9px;color:white;border-radius:4px;background:#123831c9;font:20px/29px Text,system-ui;width:29px;opacity:0;transition:opacity .15s}
+article button:hover:after,article button:focus-visible:after{opacity:1}
+img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:var(--light)}
+.meta{display:flex;justify-content:space-between;align-items:center;padding:11px 13px 13px;background:var(--light);border:1px solid #e0d8c5;border-top:0;border-radius:0 0 5px 5px;gap:6px}
+.meta h3{font-size:clamp(21px,1.75vw,29px)}
+.small{font-size:12.5px;color:var(--faded);margin-top:4px}
+.enter{color:var(--rust);font-size:13px;white-space:nowrap;font-weight:750;text-decoration:none}
+#blindTools{margin-bottom:16px;padding:12px;background:#e9dfc4}
+section+section,footer{padding:28px 0 10px;margin-top:31px;border-top:1px solid var(--line)}
+.details{display:grid;grid-template-columns:1.1fr 1fr;gap:30px}
+.details div{display:flex;align-items:start;flex-direction:column;gap:10px}
+.links{font-size:14px;gap:10px 16px}
+footer{padding:19px 0 30px}
+dialog{color:var(--ink);background:var(--p);width:min(94vw,1320px);padding:21px;border:0;border-radius:8px;max-height:95dvh}
+dialog::backdrop{background:#0d241fea}
+dialog h2{font-size:36px;margin:0}
+dialog .toolbar{margin:14px 0}
+#pictures{display:grid;gap:12px;align-items:start}
+#pictures img{max-height:59dvh}
+#pictures.pair{grid-template-columns:1fr 1fr}
+#pictures a{display:block;color:var(--faded);font-size:13px;text-decoration:none}
+#pictures a:hover{text-decoration:underline}
+#pictures img{margin:4px 0}
+#note{padding:14px 0 3px;max-width:100ch}
+#files{margin-top:14px}
+@media(max-width:1120px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.meta h3{font-size:26px}.intro{padding:23px 0}.toolbar{gap:6px}}
+@media(max-width:720px){
+ nav{gap:12px;font-size:12px}.mark{font-size:20px}.mark svg{width:34px}.intro{padding:20px 0 14px}
+ .grid{gap:11px}button,.primary,select{font-size:13px;padding:9px 10px}
+ .meta{padding:9px 7px;align-items:start;flex-direction:column;gap:4px}
+ .meta h3{font-size:21px}.small{font-size:11px}.details,#pictures.pair{grid-template-columns:1fr}
+ #pictures img{max-height:52dvh}dialog{padding:12px}dialog h2{font-size:27px}
+ .details{gap:23px}.intro p{font-size:14px}.variations{margin-top:8px}
+}
+@media(max-width:540px){.grid:not(.profiles){grid-template-columns:1fr}.grid:not(.profiles) .meta{flex-direction:row;align-items:center;padding:12px}.grid:not(.profiles) .meta h3{font-size:25px}.grid:not(.profiles) .small{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap row">
+<div class="mark"><svg viewBox="0 0 48 35" aria-hidden="true"><path d="M1 29 16 6 23 16 32 2 47 29H1ZM9 29 23 16 35 29M18 29V24A4 4 0 0 1 26 24V29M28 9 32 12 36 9M2 33H46"/></svg>Living Maps</div>
+<nav><a href="../../#wave3-seven-halls">Labs history</a><a href="#variations" id="secondLink">Workshops &amp; street</a><a href="#notes">Field notes</a></nav>
+</div></header>
+<main>
+<section>
+<div class="spread intro">
+<div><div class="eyebrow">Architecture study &nbsp; / &nbsp; Wave 3</div>
+<h1>Seven halls at Alderbreak</h1>
+<p id="intro">Seven traditions and a timber control share a 50 ft brief. Select an image to compare plans.</p></div>
+<div class="actions"><button id="blind">Blind silhouettes</button><a href="./" class="primary" id="launch">Walk &amp; edit &nbsp; ↗</a></div>
+</div>
+<div class="spread toolbar"><div class="deck" role="group" aria-label="Compare all eight" id="deck"></div><span id="caption"></span></div>
+<div class="row" id="blindTools" hidden><span>Which shapes can you identify? All eight share one scale.</span><div class="actions"><button id="mix">Shuffle</button><button class="primary" id="reveal">Reveal names</button></div></div>
+<div id="grid" class="grid"></div>
+</section>
+<section id="variations">
+<div class="eyebrow">The four additions &nbsp; / &nbsp; Second brief</div>
+<h2>From meeting hall to workshop</h2>
+<p>At 42 ft, a lathe takes the place of the orrery. On Crooked Street, visit a hall and two smaller workshops. The middle lot stays locked during edits.</p>
+<div class="spread toolbar"><div class="variations" id="variants" role="group" aria-label="Workshop and street"></div><span class="hint" id="seedLabel"></span></div>
+<div id="group" class="grid"></div>
+</section>
+<section id="notes" class="details">
+<div><span class="eyebrow">On foot</span><h2>Follow the runner</h2><p>Open a walk at the doorway. Hold W to enter, drag to look around and press M to find yourself on the map. S takes you back. Switch to Floor to see the five-foot grid and red entrance arrow.</p><p>Change a width or seed, then save the recipe and reopen it. The 3D walk needs WebGL 2. These plates work offline without it.</p>
+</div>
+<div><span class="eyebrow">Evidence</span><h2>What stayed fixed</h2><p>Clear noon, one approach camera and the original pass terrain. The front elevations use a separate orthographic camera. Each pair of drawings comes from the same survey as its walk.</p>
+<p>These are original interpretations. Recognition and preference still need a human trial. The guildhall’s upper facade has no playable upper floor.</p>
+</div>
+</section>
+<footer class="row"><span class="eyebrow">Alderbreak Pass &nbsp; / &nbsp; Living Maps Labs</span><a href="compare.html?blind">Open a fresh blind comparison ↗</a></footer>
+</main>
+<dialog id="zoom" aria-labelledby="title">
+<div class="spread"><h2 id="title"></h2><div class="actions"><button id="prev" aria-label="Previous building">←</button><button id="next" aria-label="Next building">→</button><button id="close">Close</button></div></div>
+<div class="toolbar spread" id="chooser"><label>View &nbsp; <select id="left"></select></label><label>Alongside &nbsp; <select id="right"></select></label><span class="hint">Select a plate for full size</span></div>
+<div id="pictures"></div><p id="note"></p><div class="row" id="files"></div>
+</dialog>
+<script>
+const $=s=>document.getElementById(s)
+const halls=[
+['halfling','Halfling','Turf vault','A red ring frames a round porch. The planted roof folds to the ground beyond two supper tables. Shading on the floor marks low storage space.'],
+['orcish','Orcish','Wind-braced lodge','Bound posts lean against the lodge. Cross braces tie the outer bays together and two louvered vents flank the raised ridge.'],
+['human','Medieval human','Clock guildhall','Stone arches shelter the tradespeople. Short braces carry the timber front above them. Look for the clock over the center aisle.'],
+['draconic','Draconic','Ribbed scale hall','Follow the ribs from their splayed feet to the flared roof. The seats step back in pairs along the approach to the orrery.'],
+['elven','Elven','Garden gallery','The roof dips above planted bays. Transparent walls and leaf tracery follow the sweep toward the wings.'],
+['dwarven','Dwarven','Stone council hall','Short stepped roofs sit above heavy lintels. The colonnade leaves a straight path between the benches.'],
+['gnomish','Gnomish','Twin market vaults','Bent vents crown two sheds with round windows. Four tables flank the center of the market.'],
+['timber','Plain timber','Control','A rectangular frame, a straight ridge and a pair of benches give the other seven buildings a common reference.']
+]
+const all={road:'Daylight',angle:'High view',door:'Doorway',room:'Inside',roof:'Roof plan',floor:'Floor plan',shadow:'Silhouettes'}
+const extra={'shop-angle':'Workshop','shop-room':'Inside','shop-floor':'Floor plan','bend-bend':'Street A','group-bend':'Street B','group-map':'Street map'}
+const fmt={road:'50 ft · Clear noon · alderbreak-17',angle:'Same camera above all eight lots',door:'11 ft outside each cut wall',room:'1¼ ft inside each threshold',roof:'North up · Red arrow at entry',floor:'Five-foot grid · North up',shadow:'Matched front elevations'}
+let view=new URLSearchParams(location.search).has('blind')?'shadow':'road',other='shop-angle',order=[],masked=view==='shadow',list,slot,variant
+const url=(i,v)=>'views/'+(v.includes('-')?'groups':'plates')+'/'+halls[i][0]+'-'+v+'.jpg'
+const live=(i,v)=>'./?style='+halls[i][0]+(v.startsWith('shop')?'&use=workshop&view='+v.split('-')[1]:v.includes('-')?'&site=bend&view='+v.split('-')[1]+(v.startsWith('group')?'&variant=second':''):'&view=door')
+function buttons(target,titles,cb){
+ for(const [v,title] of Object.entries(titles)){
+  const b=document.createElement('button')
+  b.textContent=title;b.dataset.view=v;b.onclick=()=>cb(v);$(target).append(b)
+ }
+}
+function shuffle(){
+ order=halls.map((_,i)=>i)
+ for(let i=7;i;i--){const k=Math.floor(Math.random()*(i+1));[order[i],order[k]]=[order[k],order[i]]}
+}
+function code(j){return 'Profile '+String.fromCharCode(65+j)}
+function grid(id,keys,v,hidden){
+ const element=$(id)
+ element.replaceChildren()
+ keys.forEach((i,j)=>{
+  const [k,title,tag]=halls[i],a=document.createElement('article')
+  const label=hidden?code(j):title,desc=hidden?'':v==='shadow'?code(j)+' · '+tag:tag
+  a.innerHTML='<button aria-label="Inspect '+label+'"><img alt="'+label+'" src="'+url(i,v)+'"></button><div class="meta"><div><h3>'+label+'</h3>'+(desc?'<div class="small">'+desc+'</div>':'')+'</div>'+(hidden?'':'<a class="enter" href="'+live(i,v)+'">'+(id==='grid'?'Walk':'Edit')+' ↗</a>')+'</div>'
+  a.querySelector('button').onclick=()=>openPlate(keys,j,id==='group',v)
+  element.append(a)
+ })
+}
+function redraw(){
+ $('intro').textContent=masked?'Eight facades, shown in random order. Select a profile to enlarge it.':'Seven traditions and a timber control share a 50 ft brief. Select an image to compare plans.'
+ document.querySelectorAll('#deck button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view))
+ $('caption').textContent=fmt[view]
+ $('blindTools').hidden=view!=='shadow'
+ $('reveal').textContent=masked?'Reveal names':'Hide names'
+ $('blind').textContent=masked?'Back to daylight':'Blind silhouettes'
+ for(const id of ['variations','secondLink','launch'])$(id).hidden=masked
+ $('grid').classList.toggle('profiles',view==='shadow')
+ grid('grid',view==='shadow'?order:halls.map((_,i)=>i),view,masked)
+ if(!masked)showOther(other)
+ else $('group').replaceChildren()
+}
+function choose(v){
+ view=v;masked=v==='shadow'
+ if(masked)shuffle()
+ redraw()
+}
+function showOther(v){
+ other=v
+ document.querySelectorAll('#variants button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v))
+ $('seedLabel').textContent=v==='bend-bend'?'First seed · alderbreak-17':'Second seed · meridian-39'
+ grid('group',[0,1,2,3],v,false)
+}
+buttons('deck',all,choose)
+buttons('variants',extra,showOther)
+$('blind').onclick=()=>choose(masked?'road':'shadow')
+$('mix').onclick=()=>choose('shadow')
+$('reveal').onclick=()=>{masked=!masked;redraw()}
+function openPlate(keys,j,second,v){
+ list=keys;slot=j;variant=second
+ const options=second?extra:all
+ for(const id of ['left','right']){
+  $(id).replaceChildren()
+  if(id==='right')$(id).add(new Option('Single plate',''))
+  for(const [v,t] of Object.entries(options))$(id).add(new Option(t,v))
+ }
+ $('left').value=v
+ $('right').value=({road:'roof',angle:'roof',door:'floor',room:'floor',roof:'angle',floor:'room',shadow:'road','shop-angle':'shop-floor','shop-room':'shop-floor','shop-floor':'shop-room','bend-bend':'group-bend','group-bend':'bend-bend','group-map':'group-bend'})[v]
+ show()
+ $('zoom').showModal()
+}
+function show(){
+ const i=list[slot],[k,title,tag,note]=halls[i],v=$('left').value,r=$('right').value
+ const names=variant?extra:all
+ $('title').textContent=masked?code(slot):title+' · '+tag
+ $('chooser').hidden=$('note').hidden=$('files').hidden=masked
+ const cards=[v]
+ if(!masked&&r&&r!==v)cards.push(r)
+ $('pictures').classList.toggle('pair',cards.length>1)
+ $('pictures').innerHTML=cards.map(x=>masked?'<img alt="'+code(slot)+'" src="'+url(i,x)+'">':'<a href="'+url(i,x)+'"><img alt="'+title+' · '+names[x]+'" src="'+url(i,x)+'">'+names[x]+' ↗</a>').join('')
+ $('note').textContent=masked?'':variant?(v.startsWith('shop')?'The instrument maker now works at a lathe between benches and stock stands.':'The west lot is editable. The locked middle lot and east workshop keep their own seeds.') : note
+ const suffix=variant?(v.startsWith('shop')?'shop':v.startsWith('group')?'group':'bend'):'pass'
+ $('files').innerHTML=masked?'':'<a class="primary" href="'+live(i,v)+'">'+(variant?'Open this edition':'Walk through the door')+' ↗</a>'
+}
+function move(dir){slot=(slot+dir+list.length)%list.length;show()}
+$('left').onchange=$('right').onchange=show
+$('next').onclick=()=>move(1)
+$('prev').onclick=()=>move(-1)
+$('close').onclick=()=>$('zoom').close()
+$('zoom').onkeydown=e=>{if(e.target.tagName!=='SELECT'&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}}
+shuffle();redraw()
+</script>
+</body></html>

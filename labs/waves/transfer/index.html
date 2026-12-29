@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alderbreak Pass · WebGL and Blender</title>
+<style>
+:root{--paper:#f6f2e7;--ink:#173731;--muted:#4d645c;--brick:#a53e21;--line:#cdcbb8;--deep:#143932;--gold:#f3cb88}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif}a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:var(--brick)}main,header>div{width:min(1480px,93%);margin:auto}header{background:var(--deep);color:var(--paper)}header>div,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}header>div{min-height:60px;padding:12px 0}header a:hover{color:var(--gold)}header a{font-size:14px}.eyebrow,small,.tag{font:bold 12px/1.5 "Segoe UI",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}header .eyebrow{color:var(--gold)}.stamp{display:flex;align-items:center;gap:12px}.stamp svg{width:28px;height:28px}h1,h2,h3,figure,p{margin:0}h1,h2,h3{font-family:Georgia,serif;font-weight:normal;line-height:1.08}h1{font-size:clamp(43px,5.2vw,78px);letter-spacing:-.052em}h2{font-size:clamp(32px,3.3vw,51px);letter-spacing:-.035em}h3{font-size:27px}.intro{padding:clamp(19px,2.5vw,36px) 0 20px;align-items:flex-end}.intro p{font-size:17px;margin-top:9px;color:var(--muted)}.notice{border-left:3px solid var(--brick);padding:4px 0 4px 16px;max-width:355px}.notice b{display:block;color:var(--brick)}.notice a{font-size:14px}button,.action{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:6px;padding:9px 14px;font:600 15px/1.35 "Segoe UI",sans-serif;cursor:pointer;text-decoration:none}button:hover,.action:hover{border-color:var(--brick);color:var(--brick)}button[aria-pressed=true],.action{color:white;background:var(--deep);border-color:var(--deep)}.action:hover{background:#27564b;color:white}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d28036;outline-offset:3px}.cluster{display:flex;gap:6px;flex-wrap:wrap}.toolbar{margin:0 0 15px;gap:12px}#shots button i{font:16px Georgia,serif;margin-right:7px;color:var(--brick)}#shots button[aria-pressed=true] i{color:var(--gold)}
+.layout{display:grid;grid-template-columns:2.14fr 1fr;gap:clamp(14px,1.8vw,30px)}
+#pair{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/9;background:#21453c;border-radius:7px;--cut:50%}
+#pair img,#split,#guides{position:absolute;inset:0;width:100%;height:100%;display:block}#front{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}#split{opacity:0;cursor:ew-resize;margin:0;z-index:6}#pair:focus-within{outline:3px solid #bd692f;outline-offset:3px}
+#divider{position:absolute;top:0;bottom:0;left:var(--cut);width:2px;background:var(--paper);box-shadow:0 0 4px #10252180;transform:translateX(-50%)}#divider:after{content:'◂ ▸';font:21px/39px Georgia;color:var(--deep);letter-spacing:-1px;position:absolute;width:40px;text-align:center;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--paper);box-shadow:0 2px 8px #112d2880}
+.tag{position:absolute;top:13px;padding:5px 9px;background:#112b27e8;border-radius:4px;color:#fff8e9;letter-spacing:.08em}#left{left:13px}#right{right:13px}#pair.single #divider,#pair.single #front,#pair.single #split,#pair.single #left,#pair.single #guides{display:none}
+#guides{pointer-events:none}figcaption,.sub{font-size:14px;color:var(--muted);margin-top:9px}#plan{width:100%;border-radius:7px;display:block;aspect-ratio:4/3}.mapbox{position:relative}#pin{position:absolute;width:4.8%;aspect-ratio:1;border:2px solid white;box-shadow:0 0 0 2px #153b35;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}.mapbox a{display:block}.details{margin-top:16px}.details p{margin-top:6px;color:var(--muted)}.details .eyebrow{color:var(--brick);display:block;margin-bottom:6px}#pairlinks{font-size:14px;display:flex;gap:12px;flex-wrap:wrap}.figrow{margin-top:10px;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:26px 0 35px;background:var(--deep);color:var(--paper);border-radius:7px;padding:22px 8px}.stats div{padding:0 20px;border-right:1px solid #f6f2e740}.stats div:last-child{border:0}.stats strong{display:block;font:normal clamp(24px,2.5vw,42px)/1.15 Georgia;color:var(--gold);letter-spacing:-.03em}.stats span{font-size:14px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin:30px 0 36px}.columns p,.columns ul{max-width:66ch;margin:12px 0}.columns .eyebrow{color:var(--brick)}.columns article{border-top:1px solid var(--line);padding-top:18px}.columns li+li{margin-top:8px}.strip{padding:22px 0;border-top:1px solid var(--line)}.strip a{font-weight:600}.strip nav{justify-content:flex-start;gap:14px 24px}footer{margin:22px 0 44px;font-size:14px;color:var(--muted)}summary{cursor:pointer;font-weight:600}details{border-block-start:1px solid var(--line);padding:16px 0}input[type=file]{max-width:100%;margin:12px 0;font:inherit}.compare{font-size:14px;color:var(--muted)}[hidden]{display:none!important}#guides circle{stroke:#122c28;stroke-width:2;fill:#ffd874}#guides path{stroke:#ffde77;stroke-width:2;stroke-dasharray:5 4;filter:drop-shadow(1px 1px 1px black)}
+@media(max-width:1060px){.layout{grid-template-columns:1.6fr 1fr}.intro{align-items:flex-start}.notice{max-width:100%}.stats div{padding:0 12px}.stats span{font-size:13px}}
+@media(max-width:810px){.layout,.columns{grid-template-columns:1fr;gap:18px}.stats{grid-template-columns:1fr 1fr;gap:18px 0}.stats div:nth-child(2){border:0}.details{margin:0}.layout aside{display:flex;flex-direction:column-reverse;gap:14px}header nav{font-size:13px;gap:12px}.tag{font-size:10px;padding:4px 6px;top:8px}#left{left:8px}#right{right:8px}.intro p{font-size:15px}.intro{gap:12px}.mapbox{max-width:600px}.toolbar button{padding:8px 10px;font-size:14px}.columns{margin-top:20px}#pairlinks{font-size:13px}#divider:after{width:32px;line-height:32px}.cluster{gap:5px}.eyebrow{font-size:11px}.notice{font-size:15px}}
+@media(max-width:470px){#shots{display:grid;grid-template-columns:1fr 1fr;width:100%}#shots button:last-child{grid-column:1/-1}header>div{gap:5px}.stats div{padding:0 9px}.stats{padding:18px 4px}.stats span{display:block}.stats strong{font-size:22px}#modes button{font-size:13px;padding:8px}.columns p{font-size:15px}}
+#divider:after{white-space:nowrap;display:grid;place-items:center;height:40px;line-height:1}
+@media(max-width:810px){#divider:after{height:32px;font-size:17px}}
+</style></head>
+<body><header><div><div class="stamp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 26 12 7l4 8 4-8 10 19ZM8 26l8-11 8 11M16 1v6" fill="none" stroke="#f3cb88" stroke-width="1.6"/></svg><span class="eyebrow">Living Maps &nbsp; / &nbsp; Wave 3</span></div><nav><a href="#evidence">Evidence</a><a href="../../#wave3-transfer">Labs history</a><a href="inspect.html">Explore in 3D · 11.2 MB ↗</a></nav></div></header>
+<main>
+<div class="row intro"><div><h1>Alderbreak Pass</h1><p>One exported scene, four matched cameras. Drag the divider to compare.</p></div>
+<div class="notice"><b>WebGL and Blender</b>These views come from Chromium and Blender 5.1. Unreal Engine has not been tested.</div></div>
+<div class="row toolbar">
+<div class="cluster" id="shots" role="group" aria-label="Views"><button><i>1</i> South road</button><button><i>2</i> Doorway</button><button><i>3</i> Above</button><button><i>4</i> Inside</button><button>4 ft east</button></div>
+<div class="cluster" id="modes" role="group" aria-label="Comparison mode"><button>Split</button><button>WebGL</button><button>Blender</button><button>Difference</button></div></div>
+<section class="layout">
+<figure>
+<div id="pair"><img id="back" alt="Blender daylight render" src="cycles-example-site-day.png"><img id="front" alt="WebGL daylight render" src="web-example-site-day.png">
+<svg id="guides" viewBox="0 0 1280 720" aria-hidden="true"></svg>
+<div id="divider"></div><span class="tag" id="left">WebGL</span><span class="tag" id="right">Blender</span>
+<input type="range" min="0" max="100" value="50" id="split" aria-label="WebGL share of image"></div>
+<div class="row figrow"><div id="pairlinks"><a id="webfile">Browser PNG</a><a id="blfile">Blender PNG</a><a id="diffile">Difference PNG</a></div><button id="anchors" aria-pressed="false">Show reference points</button></div>
+<figcaption id="legend">Use the slider or keys 1–4 to change cameras.</figcaption>
+</figure>
+<aside>
+<div class="mapbox"><a id="planfile" href="plan-example.png"><img alt="Illustrated terrain, hall footprint, numbered viewpoints and trail" id="plan" src="plan-example.png"></a><div id="pin"></div></div>
+<div class="details" aria-live="polite"><span class="eyebrow" id="meta"></span><h3 id="title"></h3><p id="note"></p></div>
+</aside>
+</section>
+<div class="stats"><div><strong id="triangles"></strong><span>triangles across 13 meshes</span></div><div><strong id="project"></strong><span>largest projection gap here</span></div><div><strong id="rgb"></strong><span>mean RGB difference here</span></div><div><strong id="width"></strong><span>clear width at 4 ft high</span></div></div>
+<h2 id="evidence">What crossed over</h2>
+<div class="columns">
+<article><small class="eyebrow">Geometry &amp; scale</small><h3>The trim narrows the opening</h3>
+<p>The wall cuts are 7.2 ft apart. Rays through the actual portal found about 7.144 ft of clearance at chest height. The trim takes up roughly two thirds of an inch in total.</p>
+<p>In the edit, eight hall layers shift 4 ft east. Five landscape layers stay put. The camera stays fixed and the sill shifts <b id="shift"></b> pixels to the right.</p>
+<div class="cluster"><button id="move">Compare the move</button><a class="action" href="inspect.html">Inspect the GLB ↗</a></div></article>
+<article><small class="eyebrow">Light &amp; color</small><h3>Look through the arch</h3>
+<p>Blender’s indirect light leaves the orrery darker. The browser’s hemisphere fill reaches indoors. Both use the exported vertex colors and the same sun direction. Neither recreates a native Unreal material.</p>
+<p>Projection compares the same in-frame world points, including points hidden by geometry. Difference shows twice the absolute RGB change. The mean uses the original 8-bit channels at every pixel, including sky.</p>
+<a href="web-flat.png">See the flat material fallback</a></article></div>
+<details id="custom"><summary>Compare a future screenshot locally</summary>
+<p class="sub">Select a camera above, then choose a 1280 × 720 PNG from that camera. It stays on this device. The right side will show your file with no alignment correction. Changing views clears it.</p>
+<input type="file" accept="image/png" aria-label="Local render" id="local"><span role="status" id="message"></span></details>
+<div class="strip"><nav><a href="../../#wave3-transfer">Return to Labs</a><a href="../../licenses.txt">Credits</a></nav></div>
+<footer>Renderer comparison · Integrated pass v1 · alderbreak-17 · Feet in the survey, meters in the GLB. The numbered marks show camera positions and approximate headings. Select the map for full resolution.</footer>
+</main>
+<script src="records.js"></script><script src="results.js"></script><script src="review.js"></script></body></html>

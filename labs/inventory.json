@@ -1224,5 +1224,104 @@
     "url": "nightfall/walk.html",
     "sha256": "e0033bc92cec5a8cae75d90459f7095f44baee75ba24fa480c90790cdc039a7c",
     "adaptation": "Standalone walk, map, local bookmarks and approved player stills. The gallery links back to Labs."
+  },
+  {
+    "version": "Three Halls",
+    "date": "2026-12-28",
+    "layout": "Wave 2",
+    "place": "Alderbreak Pass",
+    "url": "waves/three-halls/index.html",
+    "sha256": "1311218855da6fb3793120faee606986957a6705d6af67bc5eeacf20d6c89fe8",
+    "adaptation": "Architecture and cultures. One building brief, three traditions. Compare the elven, dwarven and gnomish rooflines. Change a seed or width and see how the plan follows the model."
+  },
+  {
+    "version": "Stone and slope",
+    "date": "2026-12-28",
+    "layout": "Wave 2",
+    "place": "Alderbreak Pass",
+    "url": "waves/geology/index.html",
+    "sha256": "5e6e023d7586b927753fb0b3599fdbe364d770fa82ca64201396f3a77d991e3a",
+    "adaptation": "Geological terrain. Switch from sandstone to slate and vary the bed tilt. Orbit the terrain and check the contour lines against what you can see from the shelf trail."
+  },
+  {
+    "version": "The planted ravine",
+    "date": "2026-12-28",
+    "layout": "Wave 2",
+    "place": "Alderbreak Pass",
+    "url": "waves/ravine/index.html",
+    "sha256": "d39906f48aa2b34dfd1b74df1e7853e16e6ed4ad660fb6fbc4e750a6a931e5a4",
+    "adaptation": "Environmental composition. Switch between Composed and Scatter to see how a fixed planting budget frames the road. Compare the wooded ravine with a sparse upland. The route ends outside the hall."
+  },
+  {
+    "version": "Rain on the Bell Gate",
+    "date": "2026-12-28",
+    "layout": "Wave 2",
+    "place": "Alderbreak Pass",
+    "url": "waves/bell-gate/index.html",
+    "sha256": "1cd5f34bb4c8361fefb70cb4db96b0db1c0057327028caf37a4fd400c53722ad",
+    "adaptation": "Material intelligence. Compare dry and rain-soaked stone, timber and bronze at the same angle. Select Door and drag the divider to see how shelter and wear change the finish."
+  },
+  {
+    "version": "The Crooked Street",
+    "date": "2026-12-28",
+    "layout": "Wave 2",
+    "place": "Crooked Street",
+    "url": "waves/crooked-street/index.html",
+    "sha256": "797598ce41eac409c10f5937614889455dbc10028ec3818de5582bc06951dcb3",
+    "adaptation": "Engine consolidation. Move the glasshouse bay, preview its roof and keep the change. Check the same opening in the walk and floor plan. Save and reopen the survey or export a 3D model."
+  },
+  {
+    "version": "Alderbreak in Blender",
+    "date": "2026-12-28",
+    "layout": "Wave 3",
+    "place": "Alderbreak Pass",
+    "url": "waves/transfer/index.html",
+    "sha256": "7070f6b58d92caa37dbd097b5c9729e1b5487907cd581016f025fb0ad55425c1",
+    "adaptation": "Renderer comparison. Slide between WebGL and Blender views of the same scene. Inspect the geometry in 3D and shift the hall four feet east. Unreal Engine remains untested."
+  },
+  {
+    "version": "Seven Halls",
+    "date": "2026-12-28",
+    "layout": "Wave 3",
+    "place": "Alderbreak Pass",
+    "url": "waves/seven-halls/index.html",
+    "sha256": "1fe84a9cbf2c55ca4fba88f159cba07f51809799a6ca4bbe9b34667c6780ae1f",
+    "adaptation": "Architecture and cultures. Halfling, orcish, medieval human and draconic halls join the original three traditions. Compare all seven with a plain timber control, then walk through a doorway."
+  },
+  {
+    "version": "The Lantern Stair",
+    "date": "2026-12-28",
+    "layout": "Wave 3",
+    "place": "Alderbreak",
+    "url": "waves/lantern-stair/index.html",
+    "sha256": "27d9b805b9d6de7e27e8a3e271ac9b4adf42fef39e6139f484459c908f5098e5",
+    "adaptation": "Interiors and upper floors. Climb from the common room to the loft. The floor plan follows you up the stairs. Try the same shell as a workshop and look for the chart table."
+  },
+  {
+    "version": "The Brass Finch",
+    "date": "2026-12-28",
+    "layout": "Wave 3",
+    "place": "Alderbreak",
+    "url": "waves/building-editor/index.html",
+    "sha256": "c9ef080ff71ba5921c1324d8fce0ff51c447ca09ea2134024f6925a9b150a168",
+    "adaptation": "Building editor. Place a tollhouse on an empty lot. Move the arch, change the roof and walk through the new entrance. The neighboring workshop stays locked."
+  },
+  {
+    "version": "Alderbreak Pass",
+    "date": "2026-12-28",
+    "layout": "Wave 3",
+    "place": "Alderbreak Pass",
+    "url": "waves/crossing/index.html",
+    "sha256": "f78ea902bafd5b7bffbb7c71089830890f289b5ffb56ab34617a3c60e3668a0b",
+    "adaptation": "Integrated landscape. Rock, planting and weathered stone meet on a guided trail. Follow the ridge to the orrery, then press M to compare your position on the map. Movement stays on the trail."
+  },
+  {
+    "version": "The Alder Exchange",
+    "date": "2026-12-28",
+    "layout": "Wave 3",
+    "place": "Alderbreak",
+    "url": "waves/alder-exchange/index.html",
+    "sha256": "00893e1b9b14c99245097db58c9ba66e982d666784958416aaf9f608268ba260",
+    "adaptation": "Seeded settlements. Grow a village from 16 shops to 42 on a fixed street network. Find the same shop on the illustrated plan, from above and on foot. Edit and protect it before rerolling."
   }
 ]

@@ -60,18 +60,19 @@ function bastion(k,F) {
   vase(0,51,0,2.6,0,7.5,gold,6)
 }
 
-function pier(k,F,s) {
+function pier(k,F,s,clear=false) {
   const {box,vase,line}=pen(k,F)
   for(let i=-9;i<=9;i++)box(4*s,-.65,i*1.4,15,.63,1.31,i%2?'#936141':'#aa754e')
   for(const z of [-13,-5,5,13])for(const x of [-3*s,10*s]){
     vase(x,-7,z,.54,.44,9,oak,8)
     vase(x,1.43,z,.52,.52,.27,gold,8)
   }
-  box(0,0,0,1.24,15,1.24,oak)
-  line([0,13,0],[-8*s,16,0],.9,oak)
-  line([0,7,0],[-7*s,15.6,0],.72,oak)
-  line([-8*s,16,0],[-8*s,7,0],.1,iron)
-  box(-8*s,4.5,0,2.35,2.5,2.4,'#b47632')
+  const v=clear?-6:0
+  box(0,0,v,1.24,15,1.24,oak)
+  line([0,13,v],[-8*s,16,v],.9,oak)
+  line([0,7,v],[-7*s,15.6,v],.72,oak)
+  line([-8*s,16,v],[-8*s,7,v],.1,iron)
+  box(-8*s,4.5,v,2.35,2.5,2.4,'#b47632')
   for(let i=0;i<6;i++)box((4+i%2*2.5)*s,0,-10+Math.floor(i/2)*2.4,2.25,2.4,2.24,'#b9804f')
 }
 
@@ -131,8 +132,11 @@ export function settlement(k,w) {
     const frame=new Frame(x,terrain(w,x,z),z)
     if(f.kind==='nest')aerie(k,frame)
     if(f.kind==='tower')bastion(k,frame)
-    if(f.kind==='wharf')pier(k,new Frame(x,2.4,z),f.side)
-    if(f.kind==='sloop')boat(k,new Frame(x,0,z,.2*f.side),f.side)
+    if(f.kind==='wharf'){
+      const dock=w.transit?.docks?.find(d=>d.side===f.side)
+      pier(k,new Frame(x,dock?.y??2.4,z),f.side,!!dock)
+    }
+    if(f.kind==='sloop')boat(k,new Frame(x,w.river.water,z,.2*f.side),f.side)
   }
-  if(w.kind!=='port')gallery(k,w)
+  if(w.kind!=='port'&&!w.transit)gallery(k,w)
 }

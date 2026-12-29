@@ -1,4 +1,5 @@
 import { rng } from '../generation/random.mjs'
+import { skylineWalls } from './skyline.mjs'
 
 // Coordinates in the landmark's own frame. Placing fixtures in side bays
 // preserves the center passage, entrance cross-aisle and both stair landings.
@@ -42,5 +43,5 @@ export function floorWalls(b, level) {
   } else {
     walls.push([-a, -c, a, -c])
   }
-  return walls
+  return skylineWalls(b, level, walls)
 }

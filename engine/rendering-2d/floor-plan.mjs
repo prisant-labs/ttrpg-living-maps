@@ -2,9 +2,11 @@ import { clamp, rng } from '../generation/random.mjs'
 import { toLocal } from '../geography/coordinates.mjs'
 import { floorWalls } from '../geography/interiors.mjs'
 import { floorLevel } from '../geography/travel.mjs'
+import { drawCourts } from './skyline.mjs'
 
 const ink = '#382b23', dark = '#183d38', paper = '#fff1ce', gold = '#edba56', muted = '#846039'
 const palette = {
+  gnomish: { trim: '#236265', cloth: '#af3e21', light: '#f6ba58' },
   elven:   { trim: '#155a55', cloth: '#a62446', light: '#95c6a7' },
   dwarven: { trim: '#8e3528', cloth: '#224e68', light: '#f0b574' },
   human:   { trim: '#245675', cloth: '#ad3826', light: '#f7c982' }
@@ -31,14 +33,16 @@ export function floorPlan(canvas, b, level = 0, p = null) {
   const top = back + (wide ? 3.5 : compact ? 13 : 9) + (wing ? 3 : 0)
   const bottom = c + 6.6
   const mid = (bottom - top) / 2
-  const scale = Math.min(W / (b.w + (wide ? 26 : 6)), H / (top + bottom))
+  const span = level ? a : b.skyline?.extent ?? a
+  const scale = Math.min(W / (span * 2 + (wide ? 26 : 6)), H / (top + bottom))
   const tx = W / 2 + (wide ? 9 * scale : 0)
   const tz = H / 2 - mid * scale
   const [px, pz] = p ? toLocal(b, p.x, p.z) : [Infinity, Infinity]
   const onStair = px >= left && px <= right && pz >= stair.head && pz <= stair.foot
   const inView = Math.abs(px) <= a && pz >= -c && pz <= c + 3.85
   const inWing = b.wing && Math.abs(px) <= 8 && pz < -c && pz >= -c - 12.5
-  const near = (inView || inWing) && p.eye < b.base + 20
+  const inCourt = b.skyline?.courts?.some(q => Math.abs(px-q.x) <= q.w/2 && Math.abs(pz-q.z) <= q.d/2)
+  const near = (inView || inWing || inCourt) && p.eye < b.base + 20
   const here = near && (onStair || floorLevel(b, p) === level)
   const type = Math.max(1.16, Math.min(1.52, 10 / scale))
 
@@ -268,7 +272,8 @@ export function floorPlan(canvas, b, level = 0, p = null) {
     }
     for (const s of [-1,1]) {
       sash(s*(a-5), -c, 3.5)
-      for (const v of [-c+5,c-5]) sash(a*s, v, 3.5, true)
+      sash(a*s, -c+5, 3.5, true)
+      if (level || b.skyline?.gate?.side !== s) sash(a*s, c-5, 3.5, true)
       if (wing) sash(8*s, -c-6, 3.5, true)
       for (const z of [-c,c]) {
         rect(a*s-.66, z-.66, 1.32, 1.32, trim, ink, .14)
@@ -281,6 +286,16 @@ export function floorPlan(canvas, b, level = 0, p = null) {
       for (const x of [-9,9]) sash(x, c, 3.3)
       badge(0, c+2.5, 'WINDOW', 7.4)
       return
+    }
+    const gate = b.skyline?.gate
+    if (gate) {
+      const { x, z, width, side } = gate
+      rect(x-.55,z-width/2+.34,1.1,width-.68,'#d39445',muted)
+      for (const s of [-1,1]) rect(x-.63,z+s*width/2-.4,1.26,.8,gold,ink,.15)
+      for (const [col,t] of [[paper,.6],[trim,.29]]) {
+        line(x+2.66*side,z,x-1.52*side,z,col,t)
+        shape([[x+.98*side,z-1],[x+2.66*side,z],[x+.98*side,z+1]], null, col, t)
+      }
     }
     for (const u of [-7,0,7]) if (u !== bay) sash(u, c, 3.6)
     rect(bay-5, c+.5, 10, 3, '#c29462', muted, .15)
@@ -330,7 +345,7 @@ export function floorPlan(canvas, b, level = 0, p = null) {
       return
     }
     g.save()
-    g.translate(-a-11.2, mid)
+    g.translate(-span-11.2, mid)
     line(9,-14.24,9,15.98,'#986537',.08)
     for (const z of [-14.24,15.98]) diamond(9,z,.32,trim)
     label(0,-13,place,1.09,trim)
@@ -359,7 +374,8 @@ export function floorPlan(canvas, b, level = 0, p = null) {
       dot(x,z-1.13,.39,'#ad241d',paper,.11)
     }
     label(0,10.41,stair.count+' treads · '+stair.rise+' ft rise',1.08,dark)
-    const info = here ? 'Your position' : near ? 'On the other floor' : level ? 'Front window' : wing ? 'Two exits' : '6 ft entrance'
+    const exits = b.skyline?.gate ? (wing ? 'Three exits' : 'Two exits') : wing ? 'Two exits' : '6 ft entrance'
+    const info = here ? 'Your position' : near ? 'On the other floor' : level ? 'Front window' : exits
     label(0,14.25,info,1.19,trim)
     g.restore()
   }
@@ -368,6 +384,7 @@ export function floorPlan(canvas, b, level = 0, p = null) {
   g.setTransform(scale,0,0,scale,tx,tz)
   g.lineCap = g.lineJoin = 'round'
   parchment()
+  if (!level && b.skyline) drawCourts(g, b)
   if (wing) deck(8,-back,-c)
   deck(a,-c,c)
   furnishings()

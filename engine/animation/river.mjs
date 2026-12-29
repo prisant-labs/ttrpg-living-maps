@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { rng, noise } from '../generation/random.mjs'
+import { wetBanks } from '../geography/terrain.mjs'
 
 // The river consists of two strips meeting the same surveyed cross-section at
 // the cliff. Between them the falling sheet follows a free-fall parabola.
@@ -30,7 +31,7 @@ export function channel(w) {
     throw Error('The river needs a surveyed waterfall lip between its two reaches')
   }
   const head=samples.slice(0,rim+1)
-  const tail=samples.slice(rim)
+  const tail=wetBanks(w).slice(rim)
   const source=samples[0]
   for (let i=1;i<=8;i++) head.unshift({x:source.x,z:source.z-i*17,width:source.width})
   const exit=tail.at(-1)

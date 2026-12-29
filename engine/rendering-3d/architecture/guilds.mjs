@@ -1,4 +1,5 @@
 import { rng } from '../../generation/random.mjs'
+import { gear } from './clockwork.mjs'
 
 const tau = Math.PI * 2
 const ring = (r, angle, y, z) => [r * Math.sin(angle), y, z + r * Math.cos(angle)]
@@ -95,6 +96,12 @@ export function guildDetails(t, p, b) {
   inlay(t,p)
   if (p.elf) canopy(t,p,b)
   else if (p.dwarf) chandelier(t,p)
+  else if (p.gnome) {
+    const v = -b.d/2 + .57
+    gear(t,p,0,14.84,v,2.85,12,true)
+    gear(t,p,-3.84,13.57,v+.1,1.46,9)
+    gear(t,p,3.67,16.58,v+.1,1.34,9)
+  }
   else bunting(t,p,b)
 
   // Hang the emblems flush beside the back passage, away from the window bays.

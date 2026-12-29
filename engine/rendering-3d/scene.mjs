@@ -5,6 +5,8 @@ import { climate } from '../animation/light.mjs'
 import { landscape } from './landscape.mjs'
 import { buildLandmark } from './architecture/building.mjs'
 import { settlement } from './settlement.mjs'
+import { connections, machinery } from './transit.mjs'
+import { waterfront } from './harbor.mjs'
 
 export function stage(canvas) {
   const renderer = new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true})
@@ -42,6 +44,9 @@ export function stage(canvas) {
   }
   const weather=climate({scene,renderer,camera,sky,sun,group})
   const metrics={}
+  let animateTransit, monochrome=false
+  const clay=new T.MeshLambertMaterial({color:'#aaa8a2',side:T.DoubleSide})
+  const paving=new T.MeshLambertMaterial({color:'#59585a',side:T.DoubleSide})
   function clear() {
     for(const m of group.children)m.geometry.dispose()
     group.clear()
@@ -52,11 +57,14 @@ export function stage(canvas) {
     const k=new Kit()
     landscape(k,w)
     settlement(k,w)
+    connections(k,w)
+    waterfront(k,w)
     for(const b of w.buildings)if(b.landmark)buildLandmark(k,b)
-    for(const mesh of k.meshes(materials)) {
+    for(const mesh of k.meshes({...materials,paving:materials.wood})) {
       mesh.castShadow=mesh.material===materials.wood
       group.add(mesh)
     }
+    animateTransit=machinery(w,materials,group)
     weather.load(w)
     renderer.shadowMap.needsUpdate=true
     metrics.buildMs=Math.round(performance.now()-start)
@@ -69,19 +77,28 @@ export function stage(canvas) {
     camera.updateProjectionMatrix()
     camera.position.set(p.x,p.eye,p.z)
     camera.rotation.set(p.pitch,-p.yaw,0,'YXZ')
+    animateTransit?.()
     weather.draw(p,time)
-    renderer.render(scene,camera)
+    if(monochrome){
+      const source=group.children.map(mesh=>mesh.material)
+      for(const mesh of group.children)mesh.material=mesh.name==='paving'?paving:clay
+      try{renderer.render(scene,camera)}
+      finally{group.children.forEach((mesh,i)=>mesh.material=source[i])}
+    }else renderer.render(scene,camera)
     const {triangles,calls}=renderer.info.render
-    Object.assign(metrics,{triangles,calls,width:canvas.width,height:canvas.height})
+    const {geometries,textures}=renderer.info.memory
+    Object.assign(metrics,{triangles,calls,geometries,textures,width:canvas.width,height:canvas.height})
   }
   function dispose() {
     weather.dispose()
     clear()
     for(const m of Object.values(materials))m.dispose()
+    clay.dispose()
+    paving.dispose()
     tex.dispose()
     sun.shadow.dispose()
     renderer.dispose()
   }
   return {load,draw,dispose,metrics,resize:(x,y)=>renderer.setSize(x,y,false),
-    light(mode){weather.set(mode);renderer.shadowMap.needsUpdate=true}}
+    gray(on){monochrome=on},light(mode){weather.set(mode);renderer.shadowMap.needsUpdate=true}}
 }

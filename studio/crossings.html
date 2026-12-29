@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Three Crossings · Living Maps</title>
+<title>Riverlands · Living Maps</title>
 <style>/*fonts*/
 /*sheet*/</style>
 </head>
@@ -14,6 +14,14 @@
       <circle cx="20" cy="20" r="15"/><path d="M2 20l5-2q13-23 26 0l5 2M5 20h30M11 20v8m18-8v8M10 30q10-12 20 0M20 2v14M14 10h12"/><path d="M20 4l2 6-2 6-2-6z" fill="currentColor"/>
     </svg><span>Living Maps</span>
   </a>
+  <select id="wave" aria-label="Experiment">
+    <option value="5">5 · Three Crossings</option>
+    <option value="6">6 · Contours</option>
+    <option value="7">7 · After rain</option>
+    <option value="8">8 · Skylines</option>
+    <option value="9">9 · High roads</option>
+    <option value="10">10 · Storm tide</option>
+  </select>
   <nav id="worlds" aria-label="Settlements">
     <button data-world="canopy"><b>Aureleaf</b><small>Elven canopy</small></button>
     <button data-world="forge"><b>Cinderdeep</b><small>Dwarven hold</small></button>
@@ -30,6 +38,7 @@
    </nav>
    <nav id="light" aria-label="Atmosphere">
     <button data-light="day">Day</button><button data-light="dusk">Dusk</button><button data-light="rain">Rain</button>
+    <button data-light="clearing" hidden>Clearing</button>
     <button id="motion" title="Pause animation" aria-label="Pause animation">Ⅱ</button>
    </nav>
   </div>
@@ -37,6 +46,7 @@
    <canvas id="paper" aria-label="Illustrated map or building plan"></canvas>
    <canvas id="glass" hidden aria-label="3D view"></canvas>
    <div id="tools"><button id="zoom">Town detail</button><button id="trace">Trace route</button></div>
+   <div id="orbit" hidden><button id="out" aria-label="Zoom out">−</button><button id="home">Reset</button><button id="in" aria-label="Zoom in">+</button><button id="above">Top</button></div>
    <button id="wide" title="Toggle wide view" aria-label="Toggle wide view">⛶</button>
    <span id="location" hidden></span>
    <div id="pad" hidden>
@@ -45,6 +55,13 @@
     <button data-key="s" aria-label="Back">↓</button>
     <button data-key="arrowright" aria-label="Turn right">↷</button>
    </div>
+  </div>
+  <div id="action" hidden>
+    <span id="note"></span>
+    <div id="lift" hidden><button id="board">At lift</button><button id="ride">Ride up</button><button id="skip">Instant</button></div>
+    <div id="quay" hidden><button id="jetty">At quay</button><button id="surge">Storm tide</button><button id="recover">Low tide</button></div>
+    <div id="compare" hidden><button id="patina">Show original</button></div>
+    <div id="mono" hidden><button id="stone">Gray model</button></div>
   </div>
   <footer><span id="hint"></span><button id="png">Save view</button></footer>
  </section>
@@ -59,6 +76,10 @@
   <section>
    <div class="between"><small>Building plan</small><button id="undo" disabled>Undo</button></div>
    <div class="pair"><button data-floor="0">Ground floor</button><button data-floor="1">Upper floor</button></div>
+   <label id="guild" hidden>Tradition <select id="style" aria-label="Building tradition">
+    <option value="elven">Elven hall</option><option value="dwarven">Dwarven forge</option>
+    <option value="gnomish">Gnomish workshop</option><option value="human">Human warehouse</option>
+   </select></label>
    <div class="pair dims"><label>Width <select id="w"></select></label><label>Depth <select id="d"></select></label></div>
    <div class="field"><span>Entry</span><div role="group" aria-label="Entrance position">
     <button data-bay="-7">Left</button><button data-bay="0">Center</button><button data-bay="7">Right</button>

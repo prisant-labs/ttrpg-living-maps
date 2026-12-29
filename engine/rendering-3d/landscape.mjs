@@ -1,5 +1,5 @@
 import { Frame, pen, tone } from './kit.mjs'
-import { terrain, shore, riverAt } from '../geography/terrain.mjs'
+import { terrain, shore, riverAt, barAt } from '../geography/terrain.mjs'
 import { toLocal } from '../geography/coordinates.mjs'
 import { rng, noise } from '../generation/random.mjs'
 
@@ -33,17 +33,42 @@ function topography(k,w) {
   const r=rng(kind+'/relief')
   const colors=profile.land
   const ground=(x,z)=>[x,terrain(w,x,z),z]
-  function strip(x,z,step){
-    const a=ground(x,z),b=ground(x,z+step),c=ground(x+step,z+step),d=ground(x+step,z)
+  function strip(x,z,step,depth){
+    const a=ground(x,z),b=ground(x,z+depth),c=ground(x+step,z+depth),d=ground(x+step,z)
     const edge=shore(w,x,z)
-    const slope=Math.max(Math.abs(a[1]-b[1]),Math.abs(a[1]-d[1]))/step
+    const slope=Math.max(Math.abs(a[1]-b[1])/depth,Math.abs(a[1]-d[1])/step)
     const grass=noise(x/32,z/32)
     const pigment=edge<3?'#90765e':slope>.58?profile.rock:colors[grass<.33?2:grass>.67?1:0]
     const value=r.range(.91,1.08)*(.88+.24*grass)
     k.poly('wood',[a,b,c],tone(pigment,value))
     k.poly('wood',[a,c,d],tone(pigment,value*r.range(.94,1.05)))
   }
-  for(let x=-236;x<236;x+=4)for(let z=-196;z<200;z+=4) strip(x,z,4)
+  // Subdivide where streets and shores bend, keeping the same shared
+  // grid edges at the boundary with the coarse distant slopes.
+  for(let x=-236;x<236;){
+    const step=w.wave && x>=-152 && x<152?2:4
+    for(let z=-196;z<200;){
+      const depth=w.wave && z>=-76 && z<152?2:4
+      strip(x,z,step,depth)
+      z+=depth
+    }
+    x+=step
+  }
+  // A steep orbit can look between the outer crags. Continue each edge
+  // beneath them without closing the estuary at the south end of the map.
+  if(w.wave){
+    const pigment=tone(profile.rock,.8)
+    for(const s of [-1,1]){
+      const edge=z=>ground(s*236,z)
+      const toe=z=>[s*378,-22,z]
+      for(let z=-196;z<200;){
+        const next=z+(z>=-76 && z<152?2:4)
+        const strip=[edge(z),edge(next),toe(next),toe(z)]
+        k.poly('wood',s<0?strip.reverse():strip,pigment)
+        z=next
+      }
+    }
+  }
   for(let j=0;j<68;j++){
     const a=tau*j/68, R=r.range(277,382)
     const h=profile.fall*r.range(1.25,3.35)
@@ -72,6 +97,57 @@ function topography(k,w) {
     if(Math.abs(z)<11 || kind==='port' && z>22)continue
     const a=r.range(.65,3.8),h=terrain(w,x,z)
     mass(k,r,x,Math.max(h-.7,-.4),z,a,a*r.range(.6,1.5),a*1.3,profile.rock,5)
+  }
+}
+
+function reeds(k,w){
+  const {face}=pen(k,origin)
+  const r=rng(w.seed+'/sedges')
+  for(const bar of w.river.islands??[]){
+    for(let i=0;i<570;i++){
+      const z=r.range(bar.z+1,bar.end-1)
+      const q=barAt(bar,z),s=r.pick([-1,1])
+      const x=q.x+s*q.radius*r.range(.5,1.02)
+      const y=terrain(w,x,z)-.37
+      const h=r.range(1.9,4.6),color=r.pick(['#a7ac33','#869440','#d8b953','#75954d'])
+      for(let j=-1;j<=1;j++){
+        const v=z+j*.4
+        face([[x-.29,y,v-.17],[x+.29,y,v+.17],[x+.96*j+.28,y+h*r.range(.7,1),v+.4]],color)
+      }
+      if(i%4===0)face([[x+.17,y+h-.45,z],[x+.44,y+h-.45,z],[x+.3,y+h+.92,z]],'#963525')
+    }
+  }
+}
+
+// The outer slopes frame the playable area. Keep roots and the feet of
+// the columns beyond the town boundary even at the widest switchback.
+function foothills(k,w){
+  const r=rng(w.kind+'/outcrops')
+  const {vase}=pen(k,origin)
+  for(const s of [-1,1]){
+    for(let i=0;i<38;i++){
+      const z=-73+i*6+r.range(-4,4)
+      const x=s*r.range(167,188),y=terrain(w,x,z)
+      if(w.kind==='forge'){
+        const d=r.range(5,9),h=r.range(12,28)
+        const stone=r.pick(['#5a4953','#745955','#655562','#6c5966'])
+        vase(x,y-30,z,d*1.18,d,h+30,stone,6)
+        vase(x,y+h,z,d,d*.81,1.6,'#91716a',6)
+        for(let j=0;j<2;j++){
+          const X=x-s*r.range(4,7),Z=z+r.range(-6,6)
+          vase(X,y-33,Z,d*.73,d*.6,h*.38+33,stone,6)
+        }
+      }else{
+        const a=r.range(5,10),h=r.range(5,13)
+        mass(k,r,x,y-4,z,a,h,a*.9,w.profile.rock,7)
+        if(w.kind==='canopy'||i%3===0){
+          const X=x+s*r.range(-4,10)
+          const radius=r.range(4,9)
+          tree(k,w,{x:X,z,y:terrain(w,X,z)-2,height:radius*3.5,
+            radius,kind:i%3?'pine':'broadleaf'},r)
+        }
+      }
+    }
   }
 }
 
@@ -138,6 +214,8 @@ function undergrowth(k,w,r){
 
 export function landscape(k,w){
   topography(k,w)
+  if(w.wave)foothills(k,w)
+  if(w.river.islands)reeds(k,w)
   for(const t of w.trees)tree(k,w,t,rng([t.x,t.z]))
   undergrowth(k,w,rng(w.kind+'/flowers'))
 }

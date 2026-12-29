@@ -2,6 +2,7 @@
 // Height identifies the spire base, mast base, watchtower sill or flue mouth.
 export const stackBase = 25.1
 export function roofFixtures(b) {
+  if (b.skyline) return b.skyline.fixtures
   const D = b.d/2
   const pair = make => [-1,1].map(make)
   const twin = b.id === 'east'

@@ -23,3 +23,34 @@ export const places = {
     landmarks: [['The Tern & Bell', 36, 28, -.42], ['Mariner House', 32, 36, .23]]
   }
 }
+
+// Keep the original recipes intact. The next surveys share their palettes
+// and building dimensions, but start on different land.
+const surveys = {
+  canopy: {
+    name:'Windbough', description:'The ring groves', layout:'groves',
+    width:28, bend:19, fall:71, deck:20, grade:14, estuary:0,
+    setback:78, forest:242
+  },
+  forge: {
+    name:'Basalt Rise', description:'The switchback hold', layout:'scree',
+    width:30, bend:-12, fall:99, deck:26, grade:26, estuary:1,
+    setback:78, forest:53
+  },
+  port: {
+    name:'Reedmouth', description:'The braided delta', layout:'delta',
+    width:44, bend:8, fall:33, deck:4, grade:4, estuary:142,
+    setback:88, forest:96
+  },
+  tide: {
+    name:'Tidevault', description:'The terraced harbor', layout:'quay',
+    width:44, bend:-8, fall:52, deck:10, grade:10, estuary:94,
+    setback:88, forest:85
+  }
+}
+
+export function siteProfile(kind,wave) {
+  if(wave===5)return structuredClone(places[kind])
+  const site=surveys[kind==='port' && wave===10?'tide':kind]
+  return structuredClone({...places[kind],...site})
+}

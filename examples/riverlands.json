@@ -1,0 +1,7 @@
+[
+  {"wave":6,"kind":"port","seed":"delta-41","edits":{"west":{"bay":7,"wing":true}}},
+  {"wave":7,"kind":"canopy","seed":"after-rain","edits":{"east":{"d":36,"bay":-7}}},
+  {"wave":8,"kind":"forge","seed":"bellfounders","edits":{"west":{"style":"dwarven","side":1},"east":{"style":"gnomish","wing":true}}},
+  {"wave":9,"kind":"canopy","seed":"ropewalk","edits":{"east":{"style":"elven","bay":7},"west":{"style":"gnomish"}}},
+  {"wave":10,"kind":"port","seed":"harbor-bells","edits":{"east":{"style":"human","wing":true,"side":-1}},"flooded":true}
+]

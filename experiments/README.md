@@ -8,6 +8,7 @@ The [Labs history](https://projects.prisantlabs.com/ttrpg-living-maps/labs/#arch
 
 | Question | Where to look |
 | --- | --- |
+| How does the same town change when the water rises? | Visit [Tidevault at low water](https://projects.prisantlabs.com/ttrpg-living-maps/labs/waves/riverlands/?wave=10&world=port&view=quay), raise the tide and follow the new route. [Riverlands](../docs/RIVERLANDS.md) links all five studies from terrain to travel. |
 | Can the same engine build three editable towns? | In [Three Crossings](https://projects.prisantlabs.com/ttrpg-living-maps/labs/?series=Wave+5#archive), change the entrance, stair and rear wing. Regenerate and find the same rooms from the street. The [source guide](../docs/THREE-CROSSINGS.md) explains what is shared. |
 | Can you recognize a building from three perspectives? | In Sallow Hythe, find the Last Lantern on the [illustrated plan](https://projects.prisantlabs.com/ttrpg-living-maps/labs/sallow-hythe/lantern/hythe.html), locate the road from the [rooftops](https://projects.prisantlabs.com/ttrpg-living-maps/labs/sallow-hythe/lantern/hythe.html#scene&roof) and [walk from the ferry](https://projects.prisantlabs.com/ttrpg-living-maps/labs/sallow-hythe/lantern/hythe.html#scene&look=dusk). |
 | How did the river change? | In the [Mill Reach studies](https://projects.prisantlabs.com/ttrpg-living-maps/labs/?q=Mill+Reach&series=Soundings&order=old#archive), compare the bright band in First with the reflections in Crossing. Later versions explore bridge supports, a waterwheel and flood crossings. |

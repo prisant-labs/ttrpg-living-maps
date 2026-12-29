@@ -1,5 +1,7 @@
 import { rng } from '../../generation/random.mjs'
 import { roofFixtures, stackBase } from '../../geography/roofs.mjs'
+import { branch, crest, hoist, kiln } from './crests.mjs'
+import { mechanism } from './clockwork.mjs'
 
 // Progress from the ridge to the eaves. An extra oversailing course turns
 // upward on the canopy roofs and steps down on the forge and harbor roofs.
@@ -51,7 +53,8 @@ function lanternSpire(t, b, p, x, z, y, scale) {
 function watchtower(t, b, p, x, z, y) {
   const { box, line, face, vase } = t
   const r = p.dwarf ? 3.98 : 3.05
-  box(x,y-7,z,r*2,9.4,r*2,p.wall)
+  const sill = b.skyline && p.dwarf ? 20 : y-7
+  box(x,sill,z,r*2,y+2.4-sill,r*2,p.wall)
   for (const side of [-1,1]) {
     for (const sign of [-1,1]) {
       box(x+side*(r-.19),y-6,z+sign*(r-.19),.57,13.3,.57,p.frame)
@@ -99,12 +102,15 @@ function watchtower(t, b, p, x, z, y) {
 function towers(t, b, p) {
   const D = b.d/2
   const twin = b.id === 'east'
-  for (const {kind,x,y,z,scale} of roofFixtures(b)) {
+  for (const fixture of roofFixtures(b)) {
+    const {kind,x,y,z,scale} = fixture
     if (kind === 'spire') {
+      if (b.skyline && x) branch(t,p,fixture)
       lanternSpire(t,b,p,x,z,y,scale)
-      if (twin && z>0) pennant(t,x,48,z,p)
+      if (b.skyline && !x) pennant(t,x,y+12.75,z,p)
+      else if (!b.skyline && twin && z>0) pennant(t,x,48,z,p)
     } else if (kind === 'vent') {
-      watchtower(t,b,p,x,z,stackBase)
+      watchtower(t,b,p,x,z,b.skyline ? y-7.76 : stackBase)
       t.box(x,y,z,4.82,.09,4.82,p.dark)
       for (const u of [-1.5, -.5, .5, 1.5]) {
         t.box(x+u,y+.09,z,.61,.046,4.16,'#ff8128',3.25)
@@ -113,11 +119,23 @@ function towers(t, b, p) {
       t.vase(x,y,z,.73,.24,9.4,p.frame,8)
       t.box(x,y+7,z,8,.2,.2,p.metal)
       pennant(t,x,y+9.3,z,p)
+      if (b.skyline) {
+        for (const s of [-1,1]) {
+          t.line([x,y+8,z],[x,y,z+s*7],.12,p.dark)
+          t.line([x+s*3.97,y+7,z],[x,y,z+s*7],.09,p.metal)
+        }
+      }
+    } else if (kind === 'kiln') {
+      kiln(t,p,fixture)
+    } else if (kind === 'hoist') {
+      hoist(t,p,fixture)
+    } else if (p.gnome) {
+      mechanism(t,p,b,fixture)
     } else {
       watchtower(t,b,p,x,z,y)
     }
   }
-  if (p.dwarf) {
+  if (p.dwarf && !b.skyline) {
     for (let i = -2; i <= 2; i++) {
       const height = twin ? 6.1-Math.abs(i)*1.83 : 1.9
       t.box(2.8*i,28,D+.84,1.79,height,2.21,p.frame)
@@ -159,10 +177,14 @@ function gable(t, p, z) {
 export function crown(t, b, p) {
   const { face, box, line } = t
   const half = b.w / 2, depth = b.d / 2
-  const profile = section(half,p)
+  const profile = b.skyline?.profile ?? section(half,p)
   const random = rng(b.id + '/tiles')
   const end = depth + 2
   for (const s of [-1,1]) {
+    if (b.skyline && (p.gnome || p.port)) {
+      const [x,y] = profile.reduce((a,b) => a[1] > b[1] ? a : b)
+      box(s*x,y-.15,0,.61,.57,end*2+.7,p.metal)
+    }
     for (let j = 1; j < profile.length; j++) {
       const [a,y] = profile[j-1], [c,h] = profile[j]
       const point = (f,z,lift=0) => [s*(a+f*(c-a)), y+f*(h-y)+lift,z]
@@ -195,6 +217,7 @@ export function crown(t, b, p) {
     box(s*edge,y-.09,0,.65,.13,end*2+.57,p.metal)
   }
   box(0,profile[0][1]-.15,0,p.dwarf ? 1.42 : .61,.57,end*2+.7,p.metal)
-  gable(t,p,depth+.32)
+  if (b.skyline) crest(t,p,b,depth+.32)
+  else gable(t,p,depth+.32)
   towers(t,b,p)
 }

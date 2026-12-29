@@ -1,6 +1,7 @@
 import { toLocal } from './coordinates.mjs'
 import { floorWalls } from './interiors.mjs'
 import { surface } from './terrain.mjs'
+import { deck } from './transit.mjs'
 
 const standing = 5.5
 const radius = 0.9
@@ -49,6 +50,8 @@ function interiorHeight(b, x, z, eye) {
 // the entire landmark is rotated relative to the street grid.
 function sample(w, X, Z, eye, obstacle) {
   if (![X, Z, eye].every(Number.isFinite)) return null
+  const crossing = deck(w, X, Z, eye)
+  if (crossing !== undefined) return crossing === null ? null : standing + crossing
   const terrain = surface(w, X, Z)
   if (!Number.isFinite(terrain)) return null
   for (const t of w.trees) {
@@ -62,6 +65,14 @@ function sample(w, X, Z, eye, obstacle) {
     const a = b.w / 2, c = b.d / 2
     const main = touches(x, z, -a, -c, a, c)
     const wing = b.wing && touches(x, z, -8, -c - 12, 8, -c)
+    if (b.skyline) {
+      if (b.skyline.walls.some(wall=>touches(x,z,...wall))) {
+        if (obstacle) obstacle.angle=b.turn
+        return null
+      }
+      if (!main && !wing && b.skyline.courts.some(f=>
+        touches(x,z,f.x-f.w/2,f.z-f.d/2,f.x+f.w/2,f.z+f.d/2))) return standing+b.base
+    }
     if (!main && !wing) continue
     if (obstacle) obstacle.angle = b.turn
     if (!b.landmark) return null

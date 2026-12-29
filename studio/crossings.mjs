@@ -1,10 +1,14 @@
-import { dimensions, edit, generate, places, reopen, reseed } from '../engine/generation/world.mjs'
+import { dimensions, edit, generate, places, reseed } from '../engine/generation/world.mjs'
 import { toWorld, toLocal } from '../engine/geography/coordinates.mjs'
 import { surface } from '../engine/geography/terrain.mjs'
 import { travel, walkable, floorLevel } from '../engine/geography/travel.mjs'
 import { floorPlan } from '../engine/rendering-2d/floor-plan.mjs'
 import { atlas } from '../engine/rendering-2d/atlas.mjs'
 import { stage } from '../engine/rendering-3d/scene.mjs'
+
+import { heightOf, liftAt, liftY, moveLift, transitName, keepLanding } from '../engine/geography/transit.mjs'
+import { stormSite, tide, saveMap, openMap, portPath } from '../engine/geography/storm.mjs'
+import { siteProfile } from '../engine/generation/places.mjs'
 
 const $=id=>document.getElementById(id)
 const all=selector=>[...document.querySelectorAll(selector)]
@@ -13,13 +17,34 @@ const paper=$('paper'),glass=$('glass'),frame=$('frame')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 const keys=new Set()
 const saves=new Map()
-const initial=Object.hasOwn(places,query.get('world'))?query.get('world'):'canopy'
-let w=generate(initial),index=query.get('bank')==='east'?1:0
+const chapter=Number(query.get('wave'))
+const requested=[5,6,7,8,9,10].includes(chapter)?chapter:6
+const initial=requested===10?'port':Object.hasOwn(places,query.get('world'))?query.get('world'):'canopy'
+const edition=w=>w.wave??5
+const slot=w=>edition(w)+'/'+w.kind
+const recipe=query.get('seed')||'alder-17'
+const safeSeed=/^[A-Za-z0-9][\w.-]{0,39}$/.test(recipe)?recipe:'alder-17'
+let w=generate(initial,safeSeed,{},requested)
+if(stormSite(w)&&query.get('tide')==='high')w=tide(w,true)
+let index=query.get('bank')==='east'?1:0
 let b=w.buildings[index],mode='plan',level=0,p=null
-let light=['day','dusk','rain'].includes(query.get('weather'))?query.get('weather'):'day'
+let light=['day','dusk','rain',...(requested>=7?['clearing']:[])].includes(query.get('weather'))?query.get('weather'):w.river.water?'rain':'day'
 let scene,pick,drag,approach=null,paused=reduced,time=8,zoom=false,trace=false,previous=null
+let ride=null,original=false,gray=false
+const orbit={angle:0,tilt:0,scale:1}
+const reset=()=>Object.assign(orbit,{angle:0,tilt:0,scale:1})
+const surveyed=()=>original?{...w,materials:false}:w
+const paintScene=()=>{if(scene){scene.load(surveyed());scene.light(light);scene.gray(gray)}}
 const message=s=>$('message').textContent=s
-const stop=()=>{keys.clear();drag=null;approach=null}
+function stop(){
+  keys.clear()
+  drag=null
+  approach=null
+  if(ride){
+    p=moveLift(w,p,ride.end)
+    ride=null
+  }
+}
 const mark=(key,value)=>all('[data-'+key+']').forEach(el=>{
   el.setAttribute('aria-pressed',String(el.dataset[key]===String(value)))
 })
@@ -37,16 +62,35 @@ function inside(){
   return w.buildings.slice(0,2).find(q=>{
     const [u,v]=toLocal(q,p.x,p.z)
     return (Math.abs(u)<=q.w/2 && Math.abs(v)<=q.d/2) ||
-      (q.wing&&Math.abs(u)<=8&&v<0&&v>=-q.d/2-12)
+      (q.wing&&Math.abs(u)<=8&&v<0&&v>=-q.d/2-12) ||
+      q.skyline?.courts.some(c=>Math.abs(u-c.x)<=c.w/2&&Math.abs(v-c.z)<=c.d/2)
   })
 }
 
 function sync(){
   document.body.dataset.site=w.kind
   const labs=location.protocol==='file:'?'https://projects.prisantlabs.com/ttrpg-living-maps/labs/':'../../'
-  $('labs').href=labs+'#wave5-'+w.kind
+  const wave=edition(w)
+  const anchor=wave===5?'wave5-'+w.kind:'wave'+wave+'-riverlands'
+  $('labs').href=labs+'#'+anchor
   document.querySelector('.history').href=labs+'#archive'
-  document.title=w.name+' · Three Crossings'
+  document.title=w.name+' · Living Maps'
+  $('wave').value=String(wave)
+  for(const el of all('[data-world]')){
+    const profile=siteProfile(el.dataset.world,wave)
+    el.hidden=wave===10&&el.dataset.world!=='port'
+    el.querySelector('b').textContent=profile.name
+    el.querySelector('small').textContent=profile.description
+  }
+  document.querySelector('[data-light=clearing]').hidden=wave<7
+  $('guild').hidden=wave<8
+  $('style').value=b.tradition
+  $('action').hidden=wave<6
+  $('compare').hidden=wave!==7
+  $('mono').hidden=wave!==6&&wave!==8
+  $('lift').hidden=!w.transit?.lifts
+  $('quay').hidden=!w.transit?.docks
+  $('surge').hidden=$('recover').hidden=!stormSite(w)
   $('name').textContent=b.name
   $('region').textContent=(index?'East':'West')+' bank · '+b.tradition
   $('info').textContent='Enter from the street. The stairs are on your '+(b.side===1?'right':'left')+
@@ -63,13 +107,27 @@ function sync(){
 
 const pose=(x,z,eye,yaw,pitch,fov)=>({x,z,eye,yaw,pitch,fov})
 function camera(name){
+  if(name==='lift'){
+    const a=w.transit.lifts[index]
+    return pose(a.x,a.z,liftY(w,a)+5.5,index?-Math.PI/2:Math.PI/2,-.065,76)
+  }
+  if(name==='quay'){
+    const [x,z]=portPath(w,index?1:-1).at(-1)
+    const dock=w.transit.docks.find(d=>d.side===(index?1:-1))
+    return pose(x,z,(w.river.water?surface(w,x,z):dock.y)+5.5,index?-1.41:1.41,-.13,76)
+  }
   const local=(u,v,e,yaw,pitch,fov)=>{
     const [x,z]=toWorld(b,u,v)
     return pose(x,z,(surface(w,x,z)??b.base)+e,b.turn+yaw,pitch,fov)
   }
   if(name==='high'){
     const port=w.kind==='port'
-    return pose(port?30:14,port?218:183,w.bridge.y+(port?148:126),port?-.138:-.07,port?-.586:-.56,53)
+    const tilt=Math.max(.23,Math.min(1.55,(port?.67:.625)+orbit.tilt))
+    const yaw=(port?-.12:-.07)+orbit.angle
+    const r=(port?255:231)*orbit.scale
+    const horizontal=Math.cos(tilt)*r
+    return pose(-Math.sin(yaw)*horizontal,(port?22:15)+Math.cos(yaw)*horizontal,
+      w.bridge.y+7+Math.sin(tilt)*r,yaw,-tilt,53)
   }
   if(name==='bridge')return pose(2.6,0,w.bridge.y+5.5,-.025,w.kind==='forge'?.29:.17,70)
   if(name==='harbor')return pose(-2,0,w.bridge.y+5.5,Math.PI,.055,70)
@@ -95,13 +153,37 @@ function render(){
   }
 }
 
+function activities(){
+  const up=heightOf(w)===1
+  const t=w.transit
+  $('orbit').hidden=mode!=='high'||!w.wave
+  $('stone').textContent=gray?'Show color':'Gray model'
+  $('patina').textContent=original?'Restore materials':'Show original'
+  $('jetty').textContent=w.river.water?'Upper street':'At quay'
+  $('surge').setAttribute('aria-pressed',String(!!w.river.water))
+  $('recover').setAttribute('aria-pressed',String(!w.river.water))
+  const aboard=!!(mode==='walk'&&p&&liftAt(w,p.x,p.z))
+  $('ride').textContent=ride?'Moving…':up?'Ride down':'Ride up'
+  $('ride').disabled=$('skip').disabled=!aboard||!!ride
+  const tip=t?.lifts ? ride?'The counterweight travels in the opposite direction.':
+    aboard?(up?'Walk across or descend here.':'Ride up, then walk to the other bank.'):
+    'Board either lift to reach the high crossing.':
+    t?.docks?(w.river.water?'Quays flooded · follow the upper street on the map.':
+    stormSite(w)?'Both quays open · try the storm, then check the map.':'Follow the bank from the warehouse to the pier.'):
+    w.wave===7?'Compare the same surfaces before and after rain.':
+    w.wave===8?'Change tradition to reshape the roof and courts.':
+    'Compare the street patterns from above.'
+  if($('note').textContent!==tip)$('note').textContent=tip
+}
+
 function locate(){
   const now=inside()
-  const s=now?now.name+' · '+(p.eye>now.base+5.55&&p.eye<now.base+15.45?'Stairs':
-    floorLevel(now,p)?'Upper floor':'Ground floor'):w.name+' · '+w.profile.description
+  const s=transitName(w,p)||(now?now.name+' · '+(p.eye>now.base+5.55&&p.eye<now.base+15.45?'Stairs':
+    floorLevel(now,p)?'Upper floor':'Ground floor'):w.name+' · '+w.profile.description)
   if($('location').textContent!==s)$('location').textContent=s
 }
 function refresh(){
+  activities()
   const flat=mode==='plan'||mode==='floor'
   paper.hidden=!flat
   glass.hidden=flat
@@ -116,7 +198,7 @@ function refresh(){
   $('hint').textContent=({
     plan:'Choose a named roof. Trace a path from the bridge to its door.',
     floor:'The red arrow follows you indoors. Press F to resume walking.',
-    high:'Choose Walk to descend. Use the map to select a different landmark.',
+    high:w.wave?'Drag to orbit · Scroll or use + and − to zoom · Walk to descend':'Choose Walk to descend.',
     walk:'WASD to walk · Drag or ← → to turn · Shift to hurry · M for map · F for floor'
   })[mode]
   mark('floor',mode==='floor'?level:-1)
@@ -128,13 +210,14 @@ function refresh(){
 
 function jump(next){
   stop()
-  if(!['high','walk','plan','floor','bridge','door','stair','loft','harbor'].includes(next))next='high'
+  if($('message').textContent.includes('moved to bridge'))message('')
+  if(next==='lift'&&!w.transit?.lifts||next==='quay'&&!w.transit?.docks)next='high'
+  if(!['high','walk','plan','floor','bridge','door','stair','loft','harbor','lift','quay'].includes(next))next='high'
   if(!['plan','floor'].includes(next)&&!scene){
     try{
       scene=stage(glass)
       size()
-      scene.load(w)
-      scene.light(light)
+      paintScene()
     }catch(e){
       console.error(e)
       scene?.dispose()
@@ -143,9 +226,10 @@ function jump(next){
       message('3D unavailable. You can still explore the plans.')
     }
   }
+  if(next!=='high'&&gray){gray=false;scene?.gray(false)}
   if(next==='walk'&&!p)next='door'
   if(next==='door'&&mode==='high'&&!reduced)approach=performance.now()
-  if(['bridge','door','stair','loft','harbor'].includes(next)){
+  if(['bridge','door','stair','loft','harbor','lift','quay'].includes(next)){
     p=camera(next)
     next='walk'
   }
@@ -155,6 +239,7 @@ function jump(next){
 }
 
 function select(i){
+  stop()
   index=i
   b=w.buildings[index]
   p=null
@@ -166,13 +251,18 @@ function select(i){
 
 function load(next,i,old,view){
   stop()
-  const changed=next.kind!==w.kind
+  const changed=slot(next)!==slot(w)
+  if(!changed)keepLanding(w,next)
   w=next
   index=i
   b=w.buildings[i]
   previous=old
-  if(changed){p=null;level=0;trace=false;zoom=false}
-  if(scene){scene.load(w);scene.light(light)}
+  if(changed){
+    p=null;level=0;trace=false;zoom=false;original=false;gray=false;reset()
+    if(edition(w)<7&&light==='clearing')light='day'
+    if(w.river.water)light='rain'
+  }
+  paintScene()
   if(p&&!walkable(w,p))p=camera('door')
   sync()
   jump(view)
@@ -180,7 +270,9 @@ function load(next,i,old,view){
 
 function change(make,notice,view=mode){
   try{
-    const next=make()
+    stop()
+    let next=make()
+    if(w.river.water)next=tide(next,true)
     load(next,index,{w,index},view)
     message(notice)
   }catch(e){sync();message(e.message)}
@@ -190,13 +282,22 @@ function update(key,value){
   const view=key==='bay'&&mode==='walk'&&!inside()?'door':mode
   change(()=>edit(w,b.id,{[key]:value}),'Edited · save to keep',view)
 }
-for(const el of all('[data-world]'))el.onclick=()=>{
-  if(el.dataset.world===w.kind)return
-  saves.set(w.kind,{w,index,previous})
-  const next=saves.get(el.dataset.world)
-  load(next?.w??generate(el.dataset.world),next?.index??0,next?.previous??null,mode==='walk'?'door':mode)
+function switchSite(kind,wave){
+  if(slot(w)===wave+'/'+kind)return
+  stop()
+  saves.set(slot(w),{w,index,previous})
+  const next=saves.get(wave+'/'+kind)
+  const survey=next?.w??generate(kind,'alder-17',{},wave)
+  load(survey,next?.index??0,next?.previous??null,mode==='walk'?'door':mode)
   message('')
 }
+for(const el of all('[data-world]'))el.onclick=()=>switchSite(el.dataset.world,edition(w))
+$('wave').onchange=()=>{
+  const n=+$('wave').value
+  switchSite(n===10?'port':w.kind,n)
+  $('wave').blur()
+}
+$('style').onchange=()=>{update('style',$('style').value);$('style').blur()}
 for(const el of all('[data-view]'))el.onclick=()=>jump(el.dataset.view)
 for(const el of all('[data-jump]'))el.onclick=()=>jump(el.dataset.jump)
 for(const el of all('[data-floor]'))el.onclick=()=>{jump('floor');level=+el.dataset.floor;refresh()}
@@ -205,11 +306,64 @@ for(const key of ['w','d'])$(key).onchange=()=>{update(key,+$(key).value);$(key)
 $('wing').onchange=()=>{update('wing',$('wing').checked);$('wing').blur()}
 for(const el of all('[data-light]'))el.onclick=()=>{
   light=el.dataset.light
-  scene?.light(light)
+  if(light==='clearing'&&original){original=false;paintScene()}
+  else scene?.light(light)
   if(glass.hidden)jump(p?'walk':'high')
   else refresh()
 }
 $('next').onclick=()=>select(1-index)
+$('stone').onclick=()=>{
+  gray=!gray
+  if(mode!=='high')jump('high')
+  scene?.gray(gray)
+  refresh()
+}
+$('patina').onclick=()=>{
+  original=!original
+  if(original && light==='clearing')light='rain'
+  if(glass.hidden)jump('high')
+  paintScene()
+  refresh()
+}
+$('board').onclick=()=>jump('lift')
+$('jetty').onclick=()=>jump('quay')
+function changeTide(high){
+  if(!stormSite(w))return
+  stop()
+  const next=tide(w,high)
+  const rescue=p&&!walkable(next,p)
+  light=high?'rain':'clearing'
+  if(rescue)p=null
+  load(next,index,{w,index},rescue&&mode==='walk'?'bridge':mode)
+  if(rescue && mode!=='walk')p=camera('bridge')
+  message(rescue?'Flooded route · moved to bridge':high?'Water rose 6 ft':'Quays open again')
+  refresh()
+}
+$('surge').onclick=()=>changeTide(true)
+$('recover').onclick=()=>changeTide(false)
+function board(instant){
+  if(ride||!p||mode!=='walk'||!liftAt(w,p.x,p.z))return
+  stop()
+  const start=heightOf(w),end=1-start
+  if(instant){p=moveLift(w,p,end);refresh();return}
+  ride={start,end,at:performance.now()}
+  activities()
+}
+$('ride').onclick=()=>board(false)
+$('skip').onclick=()=>board(true)
+function magnify(f){
+  orbit.scale=Math.min(1.4,Math.max(.51,orbit.scale*f))
+  render()
+}
+$('home').onclick=()=>{reset();render()}
+$('in').onclick=()=>magnify(.84)
+$('out').onclick=()=>magnify(1/.84)
+$('above').onclick=()=>{reset();Object.assign(orbit,{tilt:.92,scale:1.3});render()}
+glass.addEventListener('wheel',e=>{
+  if(mode!=='high'||!w.wave)return
+  e.preventDefault()
+  magnify(Math.exp(e.deltaY*.0012))
+},{passive:false})
 $('zoom').onclick=()=>{zoom=!zoom;refresh()}
 $('trace').onclick=()=>{trace=!trace;refresh()}
 $('wide').onclick=()=>document.body.classList.toggle('wide')
@@ -243,7 +397,7 @@ function download(file,blob){
   a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
-$('save').onclick=()=>download(w.kind+'-'+w.seed+'.json',new Blob([JSON.stringify(w)],{type:'application/json'}))
+$('save').onclick=()=>download(w.kind+'-'+w.seed+'.json',new Blob([JSON.stringify(saveMap(w))],{type:'application/json'}))
 $('png').onclick=()=>(glass.hidden?paper:glass).toBlob(blob=>download(w.kind+'-'+w.seed+'-'+mode+'.png',blob))
 $('open').onclick=()=>$('file').click()
 $('file').onchange=async e=>{
@@ -251,8 +405,8 @@ $('file').onchange=async e=>{
   if(!file)return
   try{
     if(file.size>2e6)throw new Error('Too large')
-    const next=reopen(JSON.parse(await file.text()))
-    if(next.kind!==w.kind)saves.set(w.kind,{w,index,previous})
+    const next=openMap(JSON.parse(await file.text()))
+    if(slot(next)!==slot(w))saves.set(slot(w),{w,index,previous})
     load(next,index,{w,index},mode)
     message('Town reopened')
   }catch{message('Invalid survey. Town retained.')}
@@ -276,6 +430,8 @@ addEventListener('keydown',e=>{
     e.preventDefault()
   }
   if(e.repeat)return
+  if(k==='e')board(reduced)
+  if(mode==='high'&&w.wave&&(k==='+'||k==='='||k==='-'))magnify(k==='-'?1/.84:.84)
   if(k==='m')jump(mode==='walk'||mode==='high'?'plan':'walk')
   if(k==='f')jump(mode==='floor'?'walk':'floor')
   if(k==='escape'){
@@ -284,13 +440,13 @@ addEventListener('keydown',e=>{
   }
 })
 addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()))
-addEventListener('blur',stop)
+addEventListener('blur',()=>{const moving=!!ride;stop();if(moving)refresh()})
 for (const el of all('[data-key]')){
   el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);keys.add(el.dataset.key)}
   el.onlostpointercapture=()=>keys.delete(el.dataset.key)
 }
 glass.onpointerdown=e=>{
-  if(mode==='walk'){
+  if(mode==='walk'||mode==='high'&&w.wave){
     approach=null
     glass.setPointerCapture(e.pointerId)
     drag=[e.clientX,e.clientY]
@@ -298,7 +454,15 @@ glass.onpointerdown=e=>{
 }
 glass.onlostpointercapture=()=>drag=null
 glass.onpointermove=e=>{
-  if(!drag||mode!=='walk')return
+  if(!drag)return
+  if(mode==='high'){
+    orbit.angle+=(e.clientX-drag[0])*.006
+    orbit.tilt=Math.max(-.38,Math.min(.92,orbit.tilt-(e.clientY-drag[1])*.005))
+    drag=[e.clientX,e.clientY]
+    render()
+    return
+  }
+  if(mode!=='walk')return
   p.yaw-=(e.clientX-drag[0])*.005
   p.pitch=Math.max(-1.35,Math.min(1.35,p.pitch+(e.clientY-drag[1])*.005))
   drag=[e.clientX,e.clientY]
@@ -309,7 +473,13 @@ function loop(now){
   const dt=Math.min(.1,(now-last)/1000)
   last=now
   if(!paused&&!glass.hidden)time+=dt
-  if(keys.size&&mode==='walk'){
+  if(ride){
+    const t=Math.max(0,Math.min(1,(now-ride.at)/3750))
+    p=moveLift(w,p,ride.start+(ride.end-ride.start)*t*t*(3-2*t))
+    if(t===1){ride=null;keys.clear();activities()}
+    locate()
+    render()
+  }else if(keys.size&&mode==='walk'){
     approach=null
     const down=k=>+keys.has(k),s=Math.sin(p.yaw),c=Math.cos(p.yaw)
     const u=down('d')-down('a'),v=down('w')+down('arrowup')-down('s')-down('arrowdown')
@@ -318,6 +488,7 @@ function loop(now){
     move(amt*(u*c+v*s),amt*(u*s-v*c))
     render()
     locate()
+    activities()
   }else if(approach!==null||!glass.hidden&&!paused&&now-lastDraw>32){
     render()
     lastDraw=now
@@ -334,13 +505,19 @@ glass.addEventListener('webglcontextlost',e=>{
 })
 size()
 sync()
-jump(query.get('view')||'high')
+const firstView=query.get('view')||'high'
+if(firstView==='top'&&w.wave)Object.assign(orbit,{tilt:.92,scale:1.3})
+jump(firstView==='top'?'high':firstView)
+if(mode==='walk'&&firstView==='lift'&&query.get('level')==='1'){
+  p=moveLift(w,p,1)
+  refresh()
+}
 if(mode==='floor'&&query.get('level')==='1'){level=1;refresh()}
 new ResizeObserver(()=>{size();render()}).observe(frame)
 document.fonts.ready.then(render)
 requestAnimationFrame(loop)
 window.crossings={
-  get state(){return {mode,index,level,p,light,paused,legal:!p||walkable(w,p),metrics:scene?.metrics}},
+  get state(){return {mode,index,level,p,light,paused,orbit:{...orbit},lift:heightOf(w),riding:!!ride,gray,original,legal:!p||walkable(w,p),metrics:scene?.metrics}},
   get survey(){return w},
-  move,render
+  move(dx,dz){if(!ride&&mode==='walk'){move(dx,dz);locate();activities()}},render
 }

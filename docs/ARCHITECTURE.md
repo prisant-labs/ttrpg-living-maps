@@ -28,6 +28,12 @@ Town coordinates are feet east and south. Buildings have a local origin, rotatio
 - **Animation** adds visual motion. A moving ferry can follow a river without rewriting its banks.
 - **Studio and plugins** present changes and previews. Either plugin should be able to reopen work saved through the other. All shared rules belong in the engine.
 
+## What changes during a visit
+
+[Riverlands](RIVERLANDS.md) adds a site profile, terrain-dependent streets, roof and courtyard descriptions and transit geometry to the shared survey. The two renderers and movement checks read the same locations. [Surface response](../engine/animation/materials.mjs) uses exposure and shelter to vary the appearance of materials.
+
+[Storm tide](../engine/geography/storm.mjs) pairs a validated dry survey with a flood flag. Reopening reconstructs the water elevation. The [quay and lift rules](../engine/geography/transit.mjs) choose the active walking surface at a position. The studio keeps the rider on the same landing across an edit. A new visit starts clear of a moving lift.
+
 ## Room for a living world
 
 Keep long-lived world state separate from map geometry. A future event could refer to a bridge by its stable identifier and mark it closed for a season. A view could show a barricade or a detour without deleting the crossing. Maps should remain useful with that layer turned off.

@@ -16,16 +16,16 @@ function pave(k,w,points,width,layer) {
     const f=new Frame(x,0,z,a)
     const P=(s,t)=>{
       const [X,,Z]=f.P(s,0,t)
-      return [X,terrain(w,X,Z)+.10+layer*.005,Z]
+      return [X,terrain(w,X,Z)+(w.wave?.20:.10)+layer*.005,Z]
     }
     // Thin strips conform to the graded path. Wider lanes have a stone curb.
-    const n=Math.ceil(L/2.6),cols=Math.ceil(width/3.2)
+    const n=Math.ceil(L/(w.wave?1.5:2.6)),cols=Math.ceil(width/(w.wave?2:3.2))
     for(let j=0;j<n;j++){
       const left=j*L/n,right=(j+1)*L/n
       for(let m=0;m<cols;m++) {
         const p=-width/2+m*width/cols,q=p+width/cols
         const tile=[P(left,p),P(left,q-.021),P(right-.018,q-.021),P(right-.018,p)]
-        face(tile,pigment,r.range(.81,1.16))
+        face(tile,pigment,r.range(.81,1.16),w.wave?'paving':'wood')
       }
       if(width>=7)for(const s of [-1,1]){
         line(P(left,s*width/2),P(right,s*width/2),.26,'#77543f',r.range(.86,1.26))

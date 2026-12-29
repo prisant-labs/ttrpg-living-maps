@@ -3,6 +3,7 @@ import { fbm, rng } from '../generation/random.mjs'
 import { project, size } from './exposure.mjs'
 import { waterworks } from './river.mjs'
 import { localMotion } from './wildlife.mjs'
+import { runoff } from './runoff.mjs'
 import * as fx from './shaders.mjs'
 
 // The sky near the horizon also supplies the river's reflected color.
@@ -10,17 +11,17 @@ const regions = {
   canopy: {
     sky:'#329bbc', horizon:'#ffefbc', cloud:'#fff6dd', haze:'#c5d6bd',
     deep:'#126b7b', shallow:'#72d8c3', foam:'#e1fff3', sunset:'#ff9951', night:'#453f70',
-    ground:'#efc388', sunlight:'#fff0c9', direction:[-186,265,174]
+    ground:'#efc388', sunlight:'#fff0c9', direction:[-186,265,174], clearing:[-184,134,183]
   },
   forge: {
     sky:'#3c608d', horizon:'#eac1b3', cloud:'#c1c7df', haze:'#c1acbe',
     deep:'#1d4871', shallow:'#69bde0', foam:'#d1f6ff', sunset:'#ff7442', night:'#282349',
-    ground:'#daabb6', sunlight:'#ffdfb8', direction:[-216,234,135]
+    ground:'#daabb6', sunlight:'#ffdfb8', direction:[-216,234,135], clearing:[-208,147,132]
   },
   port: {
     sky:'#488fc3', horizon:'#fff0ce', cloud:'#fff7ed', haze:'#e6d3bb',
     deep:'#174578', shallow:'#36b5b0', foam:'#e0faff', sunset:'#ffb66e', night:'#384477',
-    ground:'#f3c2a4', sunlight:'#ffecd4', direction:[176,260,180]
+    ground:'#f3c2a4', sunlight:'#ffecd4', direction:[176,260,180], clearing:[176,118,180]
   }
 }
 
@@ -102,11 +103,14 @@ export function climate({scene,renderer,camera,sky,sun,group}) {
   const shelter=uniform(new T.DataTexture(null,size,size))
   shelter.value.minFilter=shelter.value.magFilter=T.LinearFilter
   const lightMap=uniform(new T.DataTexture(null,size,size))
+  const finish=uniform(new T.DataTexture(null,size,size))
+  finish.value.minFilter=finish.value.magFilter=T.LinearFilter
   const evening=uniform(0),storm=uniform(0),seconds=uniform(0)
+  const clearing=uniform(0),wet=uniform(0),water=uniform(0)
   const uniforms={
     horizon:color(),zenith:color(),beam:color(),cloud:color(),lightDir:uniform(new T.Vector3()),
     deep:color(),shallow:color(),foam:color(),haze:color(),density:uniform(0),pixels:uniform(1),
-    evening,storm,seconds,tile,shelter,lightMap
+    evening,storm,seconds,tile,shelter,lightMap,clearing
   }
   const {dome,drops,halos}=atmosphere(camera,uniforms)
   layer.add(dome,drops,halos)
@@ -114,8 +118,13 @@ export function climate({scene,renderer,camera,sky,sun,group}) {
     crossingField:shelter,crossingLights:lightMap,crossingTile:tile,
     crossingEvening:evening,crossingStorm:storm,crossingTime:seconds
   }
+  const coated={
+    ...surface,crossingFinish:finish,crossingSun:uniforms.lightDir,
+    crossingHorizon:uniforms.horizon,crossingBeam:uniforms.beam,
+    crossingWet:wet,crossingClearing:clearing,crossingWater:water
+  }
   const hooks=new Map()
-  let mode='day', region=regions.canopy, river, life
+  let mode='day', region=regions.canopy, river, life, drips
 
   function resetHooks() {
     for (const [m,{before,key}] of hooks) {
@@ -131,9 +140,17 @@ export function climate({scene,renderer,camera,sky,sun,group}) {
     const next=waterworks(w,uniforms)
     if (river) removeMeshes(river)
     if (life) removeMeshes(life)
+    if (drips) removeMeshes(drips)
     river=next
     life=localMotion(w,uniforms)
     layer.add(river,life)
+    const finished=Boolean(field.finish)
+    drips=finished ? runoff(field.gutters,uniforms) : null
+    if (drips) layer.add(drips)
+    water.value=w.river.water
+    finish.value.image.data=field.finish??null
+    if (finished) finish.value.needsUpdate=true
+    else if (mode==='clearing') mode='day'
     region=regions[w.kind]
     shelter.value.image.data=field.cover
     lightMap.value.image.data=field.light
@@ -159,20 +176,25 @@ export function climate({scene,renderer,camera,sky,sun,group}) {
       hooks.set(m,{before,key})
       m.onBeforeCompile=function(shader,graphics) {
         before.call(this,shader,graphics)
-        fx.inject(shader,surface,glazing)
+        fx.inject(shader,finished&&!glazing?coated:surface,glazing,finished)
       }
-      m.customProgramCacheKey=()=>glazing?'crossingGlass':'crossingWood'
+      m.customProgramCacheKey=()=>glazing?'crossingGlass':finished?'crossingFinished':'crossingWood'
       m.needsUpdate=true
     })
     set(mode)
   }
 
   function set(next) {
-    if (!['day','dusk','rain'].includes(next)) throw Error('Choose day, dusk or rain')
+    if (!['day','dusk','rain'].includes(next) && !(drips&&next==='clearing')) {
+      throw Error(drips?'Choose day, dusk, rain or clearing':'Choose day, dusk or rain')
+    }
     mode=next
     const dusk=mode==='dusk', rain=mode==='rain'
-    evening.value=mode==='day'?0:1
+    const clear=mode==='clearing'
+    evening.value=clear?.27:mode==='day'?0:1
     storm.value=rain?1:0
+    wet.value=rain?1:clear?.67:0
+    clearing.value=clear?1:0
     const {horizon,zenith,cloud,beam,lightDir,haze,deep,shallow,foam}=uniforms
     const [x,y,z]=region.direction
     sky.color.set(rain?'#aacdfb':dusk?'#a9b4fb':'#fff9ec')
@@ -188,6 +210,20 @@ export function climate({scene,renderer,camera,sky,sun,group}) {
     cloud.value.set(rain?'#556780':dusk?'#cc797d':region.cloud)
     beam.value.set(rain?'#566b8d':dusk?'#ff9a40':'#ffe2b4')
     haze.value.set(rain?'#6e859d':dusk?'#cb928c':region.haze)
+    if (clear) {
+      sky.color.set('#b6ddff')
+      sky.groundColor.set('#e9ac88')
+      sky.intensity=1.42
+      sun.color.set('#ffd18a')
+      sun.intensity=3.85
+      sun.position.set(...region.clearing).add(sun.target.position)
+      lightDir.value.subVectors(sun.position,sun.target.position).normalize()
+      horizon.value.set('#ffe1ab')
+      zenith.value.set('#236392')
+      cloud.value.set('#f4c49e')
+      beam.value.set('#ffbe75')
+      haze.value.set('#b7c6cc')
+    }
     deep.value.set(region.deep)
     shallow.value.set(region.shallow)
     foam.value.set(region.foam)
@@ -202,16 +238,17 @@ export function climate({scene,renderer,camera,sky,sun,group}) {
     seconds.value=time
     uniforms.pixels.value=renderer.domElement.height
     const aerial=T.MathUtils.smoothstep(p.eye,55,145)
-    const density=mode==='rain'?.0064:mode==='dusk'?.00455:.00362
+    const density=mode==='rain'?.0064:mode==='dusk'?.00455:mode==='clearing'?.0041:.00362
     scene.fog.density=uniforms.density.value=T.MathUtils.lerp(density,density*.26,aerial)
     drops.visible=storm.value>0&&p.eye<88
     halos.visible=evening.value>0&&p.eye<145
+    if (drips) drips.visible=wet.value>0&&p.eye<88
   }
 
   function dispose() {
     resetHooks()
     removeMeshes(layer)
-    for (const {value} of [tile,shelter,lightMap]) value.dispose()
+    for (const {value} of [tile,shelter,lightMap,finish]) value.dispose()
     scene.fog=initialFog
     scene.background=initialBackground
   }

@@ -1,8 +1,11 @@
-import { places } from './places.mjs'
+import { places, siteProfile } from './places.mjs'
+import { streets } from './streets.mjs'
 import { rng } from './random.mjs'
 import { rect, toWorld, toLocal } from '../geography/coordinates.mjs'
-import { channel, shore, terrain, relief, riverAt } from '../geography/terrain.mjs'
+import { channel, shore, terrain, relief, riverAt, groveCenter } from '../geography/terrain.mjs'
 import { interiors } from '../geography/interiors.mjs'
+import { styleLandmark } from '../geography/skyline.mjs'
+import { transit } from '../geography/transit.mjs'
 
 export { places }
 export const dimensions = { w:[32,36,40], d:[28,32,36], side:[-1,1], bay:[-7,0,7], wing:[false,true] }
@@ -33,16 +36,25 @@ function landmark(w, i, config) {
     w:width, d:depth, bay:0, wing:i===0, side:side(i), ...config
   }
   for (const key of Object.keys(settings)) {
+    if(key==='style' && w.wave>=8){
+      check(['elven','gnomish','human','dwarven'].includes(settings.style),'Unknown building tradition')
+      continue
+    }
     check(Object.hasOwn(dimensions,key) && dimensions[key].includes(settings[key]), 'Invalid building dimension')
   }
-  const origin=[side(i)*profile.setback,-31+(i?3:0)]
+  const origin=[side(i)*profile.setback,w.wave?-30:-31+(i?3:0)]
   const b={id,name,landmark:true,origin,base:relief(w,...origin),turn,
     tradition:profile.tradition,roof:i?profile.roofs[2]:profile.roof,...settings}
   b.footprint=rect(b)
   b.door={id:id+'-entry',center:toWorld(b,b.bay,b.d/2),width:6}
   b.path=[b.door.center,toWorld(b,b.bay,34)]
   if(b.wing)b.rear={id:id+'-back',center:toWorld(b,0,-b.d/2-12),width:6}
-  return Object.assign(b,interiors(b,w.kind))
+  Object.assign(b,interiors(b,w.kind))
+  if(w.wave>=8){
+    const style=settings.style??(i && w.kind==='canopy'?'gnomish':profile.tradition)
+    return styleLandmark(b,style,{kind:w.kind,grade:profile.grade,space:31})
+  }
+  return b
 }
 
 function connect(w) {
@@ -82,6 +94,7 @@ function cottages(w) {
   // Sample streets at regular intervals and keep oriented, dry lots clear of
   // both the road and the reserved edit envelope. IDs come from street slots.
   const sites=[]
+  const narrow=w.wave && w.kind!=='forge'
   for (const {id,width,points} of w.roads) {
     if (width<7 || id==='span') continue
     for (let i=1;i<points.length;i++) {
@@ -93,19 +106,34 @@ function cottages(w) {
         const t=(j+r.range(.39,.61))/slots
         const point=[a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])]
         const turn=Math.atan2(b[1]-a[1],b[0]-a[0])+(sign===1?Math.PI:0)
-        const d=r.pick([12,14,16,18]),span=r.pick([13,15,17,19])
-        const origin=toWorld({origin:point,turn},0,-(d/2+width/2+r.range(3,6)))
+        const d=r.pick(narrow?[10,12,14]:[12,14,16,18])
+        const span=r.pick(narrow?[12,14,16]:[13,15,17,19])
+        const setback=narrow?r.range(2.2,3.7):r.range(3,6)
+        const origin=toWorld({origin:point,turn},0,-(d/2+width/2+setback))
         const site={id:key,origin,turn,d,w:span,h:r.pick([9,11,12,16]),landmark:false,
           tradition:profile.tradition,roof:r.pick(profile.roofs),base:relief(w,...origin)}
         site.path=[toWorld(site,0,d/2),point]
         site.footprint=rect(site)
-        sites.push({site,score:r()})
+        let score=r()
+        if(w.wave) {
+          // On a slope prefer shallow cuts to stacking a random row.
+          const cut=Math.max(...site.footprint.map(p=>Math.abs(relief(w,...p)-site.base)))
+          if(cut>4.6)continue
+          score+=cut*.28
+        }
+        sites.push({site,score})
       }
     }
   }
   for(const {site:b} of sites.sort((a,b)=>a.score-b.score)){
     const [x,z]=b.origin,rad=Math.hypot(b.w,b.d)/2
     if (Math.abs(x)>146 || z>141 || z< -71 || shore(w,x,z)<rad+11) continue
+    if(w.wave){
+      if(profile.layout==='quay' && z>7 && shore(w,x,z)<rad+34)continue
+      if(w.kind==='canopy' && gap(b.origin,groveCenter(Math.sign(x)))<rad+13)continue
+      if(w.features.some(f=>gap(f.at,b.origin)<f.radius+rad+1))continue
+      if(b.footprint.some(p=>shore(w,...p)<11))continue
+    }
     if (Math.abs(x)<w.bridge.length/2+17 && Math.abs(z)<19) continue
     if (w.buildings.some(q=>q.landmark ? gap(q.origin,b.origin)<rad+37 :
       gap(q.origin,b.origin)<rad+Math.hypot(q.w,q.d)/2+1))continue
@@ -117,15 +145,23 @@ function cottages(w) {
 
 function trees(w) {
   const r=rng(w.seed+'/grove'),list=[]
+  if(w.profile.layout==='groves')for(const s of [-1,1]){
+    const [x,z]=groveCenter(s)
+    list.push({x,z,y:terrain(w,x,z),height:52,radius:16,kind:'elder'})
+  }
   for (let i=0;i<1900 && list.length<w.profile.forest;i++) {
     const x=r.range(-155,155),z=r.range(-80,164),p=[x,z]
     const giant=w.kind==='canopy' && r()<.21
     const radius=giant?r.range(11,19):r.range(3,7.5)
     if (shore(w,x,z)<radius+10 || onRoad(w.roads,p,radius*.7+2))continue
+    if(w.wave && (
+      (w.profile.layout==='quay' && z>7 && shore(w,x,z)<radius+34) ||
+      w.buildings.some(b=>!b.landmark && distance(p,...b.path)<radius*.7+2)
+    ))continue
     if (w.features.some(f=>gap(f.at,p)<f.radius+radius))continue
     if (w.buildings.some(b=>{
       const [u,v]=toLocal(b,x,z)
-      return Math.abs(u)<(b.landmark?24:b.w/2)+radius &&
+      return Math.abs(u)<(b.landmark?(w.wave?28:24):b.w/2)+radius &&
         Math.abs(v)<(b.landmark?36:b.d/2)+radius
     }))continue
     if(list.some(a=>gap(p,[a.x,a.z])<(a.radius+radius)*.77))continue
@@ -135,22 +171,23 @@ function trees(w) {
   return list
 }
 
-export function generate(kind='canopy',seed='alder-17',edits={}) {
+export function generate(kind='canopy',seed='alder-17',edits={},wave=5) {
   check(typeof kind==='string' && Object.hasOwn(places,kind),'Unknown site')
+  check(Number.isInteger(wave) && wave>=5 && wave<=10,'Unknown survey edition')
   check(seedOK(seed),'Use 1–40 letters, digits, hyphens, dots or underscores. Start with a letter or digit.')
   check(edits && Object.getPrototypeOf(edits)===Object.prototype &&
     Object.keys(edits).every(k=>['west','east'].includes(k) && edits[k] && Object.getPrototypeOf(edits[k])===Object.prototype),'Invalid edits')
-  const profile=structuredClone(places[kind])
+  const profile=siteProfile(kind,wave)
   const w={version:1,format:'living-maps/crossings',units:'ft',kind,seed,name:profile.name,
-    profile,edits:structuredClone(edits),...channel(profile)}
+    profile,edits:structuredClone(edits),...channel(profile,seed)}
+  if(wave>5)w.wave=wave
   w.buildings=[landmark(w,0,edits.west),landmark(w,1,edits.east)]
-  w.roads=connect(w)
-  cottages(w)
+  w.roads=w.wave?streets(w):connect(w)
   // Special structures have map footprints too. Background high walks
   // and moored vessels are scenery, outside the ordinary walking surface.
   w.features=[]
   for(const s of [-1,1]){
-    const x=s*(profile.width/2+13)
+    const x=s*(w.wave?34:profile.width/2+13)
     if(kind==='port') {
       const z=s>0?90:53, r=riverAt(w,z)
       w.features.push({kind:'wharf',at:[r.x+s*(r.width/2-3),z],side:s,radius:11})
@@ -159,18 +196,20 @@ export function generate(kind='canopy',seed='alder-17',edits={}) {
       w.features.push({kind:kind==='canopy'?'nest':'tower',at:[x,-65],side:s,radius:9})
     }
   }
+  cottages(w)
   w.trees=trees(w)
   w.lamps=[-1,1].flatMap(s=>[-1,1].map(t=>({x:s*(w.bridge.length/2-2),z:t*6,y:w.bridge.y+9})))
+  if(w.wave>=9)w.transit=transit(w)
   return w
 }
 
 export function edit(w,id,patch) {
   check(['west','east'].includes(id) && patch && Object.getPrototypeOf(patch)===Object.prototype,'Choose a landmark and a change')
-  return generate(w.kind,w.seed,{...w.edits,[id]:{...w.edits[id],...patch}})
+  return generate(w.kind,w.seed,{...w.edits,[id]:{...w.edits[id],...patch}},w.wave)
 }
 
 export function reseed(w,seed) {
-  return generate(w.kind,seed,w.edits)
+  return generate(w.kind,seed,w.edits,w.wave)
 }
 
 // The file carries the geometry as well as the recipe. Reject inconsistent
@@ -178,7 +217,7 @@ export function reseed(w,seed) {
 export function reopen(saved) {
   check(saved?.format==='living-maps/crossings' && saved.version===1 &&
     seedOK(saved.seed) && saved.edits && saved.kind,'Choose a Three Crossings survey')
-  const next=generate(saved.kind,saved.seed,saved.edits)
+  const next=generate(saved.kind,saved.seed,saved.edits,saved.wave)
   const canonical=o=>JSON.stringify(o,(_,v)=>typeof v==='number'?Math.round(v*1e6)/1e6:v)
   check(canonical(saved)===canonical(next),'Saved geometry differs from the survey')
   return next

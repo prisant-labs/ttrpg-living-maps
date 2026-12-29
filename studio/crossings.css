@@ -95,4 +95,31 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);cursor:po
  #wide{width:30px;height:30px;right:7px;top:7px}#tools{left:7px;top:7px}#tools button{font-size:11px;padding:6px}
 }
 @media(max-width:370px){#labs{display:none}#worlds b{font-size:17px}.bar button{padding-inline:3px}}
-@media print{aside,header,.bar,footer,#pad,#tools,#wide,#location{display:none!important}main{display:block}#viewport{height:92vh}canvas{object-fit:contain}}
+#wave{max-width:157px;padding:9px 10px;color:var(--gold);background:var(--pine);border-color:#fff3ce45;font-size:13px}
+#worlds button{min-width:clamp(120px,12vw,210px)}
+#orbit{display:flex;position:absolute;left:12px;top:12px;gap:5px}
+#orbit button{background:#122d2cea;color:#fef2d7;border-color:#f6d28570;padding:5px 11px}
+#orbit #in,#orbit #out{font-size:17px;line-height:1}
+#action{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 16px;background:var(--night);color:var(--gold);font-size:13px}
+#action div{display:flex;gap:5px}
+#action button{padding:6px 10px;color:#162924;background:#ffedc9}
+#action button[aria-pressed=true],#action button:hover{background:var(--gold)}
+#action button:disabled{opacity:.65}
+#guild{display:flex;align-items:center;gap:8px;margin-top:9px}
+#guild select{font-size:12px}
+#light button:nth-child(3){border-radius:0}
+#light button:nth-child(4){border-radius:0 4px 4px 0}
+@media(max-width:1160px){.bar button{padding:6px 8px}#worlds b{font-size:21px}#labs span{display:none}#action{font-size:12px}.history{width:auto}}
+@media(max-width:1000px){.bar button{padding:6px;font-size:12px}}
+@media(max-width:900px){#worlds button{min-width:117px}.history{display:none}#frame{min-height:285px}#viewport{min-height:570px}#worlds b{font-size:20px}}
+@media(max-width:650px){
+  header{flex-wrap:wrap;gap:0;height:auto;justify-content:center;padding:0 5px}
+  #wave{flex:1;max-width:210px;margin:3px 14px;padding:3px 7px;font-size:12px}
+  #labs{display:flex}#labs svg{width:24px;height:27px}
+  #worlds{flex:1 0 100%;justify-content:center}#worlds button{min-width:0;flex:1;padding:3px 2px}#worlds b{font-size:17px}
+  #worlds small{font-size:8px}#action{flex-wrap:wrap;padding:6px 10px;gap:4px;justify-content:center;font-size:11.5px;text-align:center}
+  #action button{padding:5px 9px}#orbit{top:8px;left:8px}#orbit button{font-size:11px;padding:6px 8px}
+  #viewport{min-height:551px;height:77dvh}
+}
+@media(max-width:370px){.bar button{padding:5px 2px}}
+@media print{#orbit,#action{display:none!important}aside,header,.bar,footer,#pad,#tools,#wide,#location{display:none!important}main{display:block}#viewport{height:92vh}canvas{object-fit:contain}}

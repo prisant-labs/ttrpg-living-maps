@@ -2,8 +2,13 @@ import { Frame, pen } from '../kit.mjs'
 import { crown } from './roof.mjs'
 import { lamp, floors, furnish } from './rooms.mjs'
 import { porch, balcony, trim, interior } from './details.mjs'
+import { courtyard } from './courtyard.mjs'
 
 const palettes = {
+  gnomish: {
+    gnome: true, frame: '#4d2930', dark: '#232135', wall: '#ffd785', metal: '#f9b442',
+    light: '#fff2b9', accent: '#137074', cloth: '#b63725', floor: '#ad592b',
+  },
   elven: {
     elf: true, frame: '#67342f', dark: '#351f2d', wall: '#f5d598', metal: '#ffc259',
     light: '#fff1bf', accent: '#0d6760', cloth: '#ae1f41', floor: '#ac5b32',
@@ -103,9 +108,16 @@ function front(t, p, b) {
   trim(t, p, b)
 }
 
-function flank(t, p, length, wingOpening) {
+function flank(t, p, length, wingOpening, gate) {
   const panes = [pane(5 - length/2), pane(length/2 - 5)]
   for (const y of [0, 10]) {
+    if (!y && gate) {
+      // The local x axis points toward the rear on the right-hand flank.
+      const door = opening(-gate.side*gate.z)
+      const window = panes[gate.side > 0 ? 1 : 0]
+      storey(t, p, length, 0, [door,window].sort((a,b) => a.x-b.x))
+      continue
+    }
     const holes = !y && wingOpening ? [panes[0], opening(0), panes[1]] : panes
     storey(t, p, length, y, holes)
     for (const side of [-1, 1]) {
@@ -157,9 +169,11 @@ export function buildLandmark(k, b) {
   front(pen(k, frame.at(0, b.d/2)), p, b)
   flank(pen(k, frame.at(0, -b.d/2, Math.PI)), p, b.w, b.wing)
   for (const s of [-1, 1]) {
-    flank(pen(k, frame.at(s*b.w/2, 0, -s*Math.PI/2)), p, b.d, false)
+    const gate = b.skyline?.gate
+    flank(pen(k, frame.at(s*b.w/2, 0, -s*Math.PI/2)), p, b.d, false, gate?.side === s && gate)
   }
   if (b.wing) rearWing(k, frame, b, p)
+  if (b.skyline) courtyard(t, p, b)
   crown(t, b, p)
   floors(t, b, p)
   furnish(t, b, p)

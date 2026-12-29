@@ -1,3 +1,5 @@
+import * as finish from './materials.mjs'
+
 // Shared tile is seeded in light.mjs. All sky and paving work is evaluated in 3D space.
 export const skyVertex=`
 varying vec3 vSky;
@@ -11,7 +13,7 @@ export const skyFragment=`
 varying vec3 vSky;
 uniform vec3 horizon,zenith,cloud,beam,lightDir;
 uniform sampler2D tile;
-uniform float evening,storm,seconds;
+uniform float evening,storm,seconds,clearing;
 void main(){
   vec3 ray=normalize(vSky);
   float y=max(ray.y,0.);
@@ -25,6 +27,12 @@ void main(){
   paint += beam*(.095*gild+.55*pow(toward,14.)+1.3*pow(toward,260.)+1.6*smoothstep(.9987,.999,toward))*(1.-m*.67);
   float star=smoothstep(.994,1.,texture2D(tile,ray.xz/(.45+y)*1.8).b);
   paint+=vec3(star*smoothstep(.2,.87,y)*evening*(1.-storm)*(1.-m));
+  if(clearing>.5){
+    // A faint sunward cloud rim and an arc around the antisolar point.
+    float arc=dot(-ray,lightDir);
+    vec3 band=1.-smoothstep(.002,.015,abs(vec3(.745,.755,.765)-arc));
+    paint+=beam*gild*.38+band*.22*(1.-m)*smoothstep(.06,.27,y);
+  }
   gl_FragColor=vec4(paint,1.);
   #include <colorspace_fragment>
 }`
@@ -144,14 +152,18 @@ const stainedGlass=`
   outgoingLight+=vec3(1.,.32,.038)*amberPane*crossingEvening*1.35;
 }`
 
-export function inject(shader,uniforms,glazing=false){
+export function inject(shader,uniforms,glazing=false,finished=false){
   const before='#include <begin_vertex>',after='#include <opaque_fragment>'
   if(!shader.vertexShader.includes(before)||!shader.fragmentShader.includes(after))throw Error('Expected Kit vertex and fragment material hooks')
   Object.assign(shader.uniforms,uniforms)
   shader.vertexShader='varying vec3 crossingWorld; varying float crossingSlope;\n'+shader.vertexShader.replace(before,before+'\ncrossingWorld=(modelMatrix*vec4(transformed,1.)).xyz; crossingSlope=abs(normal.y);')
+  if (finished&&!glazing) {
+    shader.vertexShader='varying vec2 crossingGrain; varying vec4 crossingEyeShadow;\n'+shader.vertexShader.replace(before,before+'\n'+finish.vertex)
+    shader.fragmentShader=finish.declarations+shader.fragmentShader
+  }
   shader.fragmentShader=`
     varying vec3 crossingWorld; varying float crossingSlope;
     uniform sampler2D crossingField,crossingTile,crossingLights;
     uniform float crossingEvening,crossingStorm,crossingTime;
-  `+shader.fragmentShader.replace(after,(glazing?stainedGlass:surface)+'\n'+after)
+  `+shader.fragmentShader.replace(after,(glazing?stainedGlass:finished?finish.coat:surface)+'\n'+after)
 }

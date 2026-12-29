@@ -1,7 +1,11 @@
 import { rng, noise } from '../generation/random.mjs'
 import { toLocal, toWorld } from '../geography/coordinates.mjs'
 import { roofFixtures } from '../geography/roofs.mjs'
-import { terrain } from '../geography/terrain.mjs'
+import { terrain, wetBanks } from '../geography/terrain.mjs'
+import { landforms } from './landforms.mjs'
+import { drawSkyline } from './skyline.mjs'
+import { portPath } from '../geography/storm.mjs'
+import { transitName } from '../geography/transit.mjs'
 
 const ink='#433524',cream='#fff3cc', pine='#183e38',red='#942e21'
 const tau=2*Math.PI
@@ -85,7 +89,8 @@ export function atlas(canvas,w,{index=0,zoom=false,trace=false,pose=null}={}) {
     }
     above=row
   }
-  const bank=(sign,margin=0)=>w.river.samples.map(a=>[a.x+sign*(a.width/2+margin),a.z])
+  const banks=wetBanks(w)
+  const bank=(sign,margin=0)=>banks.map(a=>[a.x+sign*(a.width/2+margin),a.z])
   const water=[...bank(-1),...bank(1).reverse()]
   const blue=g.createLinearGradient(0,-102,0,145)
   blue.addColorStop(0,'#80c9b0');blue.addColorStop(.45,forge?'#426f83':'#409993')
@@ -108,6 +113,8 @@ export function atlas(canvas,w,{index=0,zoom=false,trace=false,pose=null}={}) {
     line([[x,-106],[x+r()-.5,r.range(-102,-98)]],cream,.32)
     circle(x,r.range(-100,-96),r.range(.45,2.1),'#faffdfb8')
   }
+  landforms(w,{line,fill,circle})
+  const flood=w.river.water>0
   const ways=w.roads.concat(w.buildings.filter(b=>!b.landmark).map(b=>({points:b.path,width:3})))
   for(const a of ways)line(a.points,'#77552f',a.width+1.05)
   for(const a of ways)line(a.points,'#f7dfac',a.width)
@@ -115,6 +122,7 @@ export function atlas(canvas,w,{index=0,zoom=false,trace=false,pose=null}={}) {
     line(a.points,'#cda66e85',a.width*.42,[.32,1.8])
     line(a.points,'#fff7ce',.5,[2,3])
   }
+  if(flood)fill(water,'#316785bc')
   for(const {x,z,radius,kind} of w.trees){
     const a=radius*.91
     circle(x+a*.38,z+a*.53,a,'#42372a50')
@@ -141,7 +149,8 @@ export function atlas(canvas,w,{index=0,zoom=false,trace=false,pose=null}={}) {
     if(b.wing)roof(8,6,-b.d/2-6)
     roof(b.w/2,b.d/2)
     if(!b.landmark)continue
-    for(const {x,z,kind,scale} of roofFixtures(b)){
+    if(b.skyline)drawSkyline(g,b)
+    else for(const {x,z,kind,scale} of roofFixtures(b)){
       if(kind==='vent'||kind==='lookout'){
         fill(q(x,z,3.7,3.7).map(t=>P(...t)),ochre,ink)
         fill(q(x,z,2.4,2.4).map(t=>P(...t)),kind==='vent'?'#df6c2e':b.roof,ink)
@@ -165,9 +174,22 @@ export function atlas(canvas,w,{index=0,zoom=false,trace=false,pose=null}={}) {
   fill(q(0,0,l,6.5),forge?'#aa8980':'#b97945',ink,.92)
   for(let x=-l+1;x<l;x+=2)line([[x,-6],[x,6]],ink,.36)
   for(const side of [-1,1])line([[-l,side*5.6],[l,side*5.6]],'#ffd484',.79)
-  if(!port)line(w.features.map(f=>f.at),ink,2.15,[.56,1])
+  if(w.transit?.lifts){
+    const path=w.transit.lifts.map(l=>[l.x,l.z])
+    line(path,ink,6.8)
+    line(path,ochre,4.6,[1.1,.65])
+    for(const [x,z] of path){
+      fill(q(x,z,5.2,5.2),pine,cream)
+      text('↕',x,z+.5,7.2,cream,null,'DM')
+    }
+  }else if(!port)line(w.features.map(f=>f.at),ink,2.15,[.56,1])
   for(const {kind,at:[x,z]} of w.features){
-    if(kind==='wharf')fill(q(x,z,7,13),'#9c6236',ink)
+    if(kind==='wharf'){
+      const p=w.transit?.docks.find(d=>d.z===z)
+      if(p)line([[x,z],[p.bank,z]],ink,5)
+      fill(q(x+(p?4*p.side:0),z,7,13),flood?'#537c89':'#9c6236',ink)
+      if(flood)for(const s of [-1,1])line([[x-4,z-4*s],[x+4,z+4*s]],'#fff2bd',1.73)
+    }
     else if(kind==='sloop'){
       fill([[x-3,z-14],[x+4,z-6],[x+5,z+7],[x+2,z+14],[x-3,z+5],[x-6,z-8]],ink)
       fill([[x-6,z+3],[x,z-9],[x+8,z+3],[x,z]],cream,ink)
@@ -176,6 +198,23 @@ export function atlas(canvas,w,{index=0,zoom=false,trace=false,pose=null}={}) {
       circle(x,z,5.8,'#d59940',ink)
       circle(x,z,3.7,pine,cream)
     }
+  }
+  for(const b of w.transit?.district?.buildings??[]){
+    if(b.tower){
+      circle(b.x,b.z,5.9,ink,cream)
+      circle(b.x,b.z,4.15,flood?'#ffc355':red,ink)
+      circle(b.x,b.z,1.8,cream)
+    }else{
+      fill(q(0,0,b.width/2,b.depth/2).map(v=>toWorld(b,...v)),b.roof,ink,.7)
+      line([toWorld(b,0,-4.5),toWorld(b,0,4.5)],ochre,1.15)
+    }
+  }
+  if(flood)for(const p of w.transit.district.lamps)circle(p.x,p.z,1.45,'#ffca4e',ink)
+  if(w.transit?.docks && (trace||w.wave===10)){
+    const path=portPath(w,index?1:-1)
+    line(path,cream,3.45)
+    line(path,flood?'#7f2c18':'#2b6158',2.2,[3,1])
+    circle(...path.at(-1),3.28,red,cream)
   }
   if(trace){
     const path=[[0,0],...w.buildings[index].approach]
@@ -197,6 +236,13 @@ export function atlas(canvas,w,{index=0,zoom=false,trace=false,pose=null}={}) {
     text('WEST BANK',-104,94,5.6);text('EAST BANK',107,94,5.6)
   }
   if(pose){
+    const crossing=transitName(w,pose)
+    if(crossing && w.transit?.lifts){
+      const label=crossing.includes('street')?'LOWER':'UPPER'
+      const unit=Math.max(5,11/s)
+      fill(q(pose.x,pose.z+unit*2.6,unit*2.24,unit*.83),pine,cream)
+      text(label,pose.x,pose.z+unit*2.6,unit,cream,null,'DM')
+    }
     const a=Math.max(3.7,8/s)
     fill([[0,-a],[a*.77,a*.7],[0,a*.38],[-a*.77,a*.7]].map(t=>toWorld({origin:[pose.x,pose.z],turn:pose.yaw},...t)),red,cream,.94)
   }

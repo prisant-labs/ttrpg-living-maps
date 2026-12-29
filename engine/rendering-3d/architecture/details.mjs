@@ -180,7 +180,11 @@ export function interior(t, p, b) {
   const { box, line } = t
   const side = Math.sign(b.stair.x), D = b.d/2
   guildDetails(t,p,b)
-  t.wheel(0,23.86,-D+.63,2.92,p.dwarf ? 6 : 9,p.dark,p.metal,p.accent)
+  if (b.skyline && (p.gnome || p.port)) {
+    for (const s of [-1,1]) t.wheel(s*b.w/4,23.62,-D+.63,2.63,8,p.dark,p.metal,p.accent)
+  } else {
+    t.wheel(0,23.86,-D+.63,2.92,p.dwarf ? 6 : 9,p.dark,p.metal,p.accent)
+  }
   // Point away from the stair on the upper landing. A mirrored stair also
   // mirrors this sign, while the front emblem and the furniture stay upright.
   const x = b.stair.x+side*.62

@@ -1332,5 +1332,14 @@
     "url": "waves/loom-market/index.html",
     "sha256": "e030a96727694a3f067ab33afce005af8ed75b1de7c8429cffda2ea9555b218c",
     "adaptation": "Choose the Silver Loom or the Copper Key. Move the entrance, walk through it and climb the east stair. Press F to check your floor, then look over the rainy market. Both inns keep their edits when the town regenerates."
+  },
+  {
+    "version": "Three Crossings",
+    "date": "2026-12-29",
+    "layout": "Wave 5",
+    "place": "Aureleaf, Cinderdeep and Brinewick",
+    "url": "waves/crossings/index.html",
+    "sha256": "bcc1e6d36359c529e07ffa43e8f150c0a3497d8d121b71fcd9fce26ff09f1b69",
+    "adaptation": "Three settlements share an editor and a seeded map engine. Edit the landmarks, regenerate their neighborhoods and explore each place on the illustrated map, from above and on foot."
   }
 ]

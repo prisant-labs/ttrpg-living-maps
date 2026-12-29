@@ -14,4 +14,4 @@ Keep shared instructions here. Claude Code imports this file through `CLAUDE.md`
 
 Use Node.js 22. Run `npm ci` on a fresh checkout and `npm run check` before committing. The checks cover the repository and example data. Document any additional manual or visual verification with the change.
 
-No installable plugin or renderer is available yet. Describe proposed features as plans until they work.
+Three Crossings includes experimental 2D and 3D renderers. No installable plugin is available yet. Describe proposed features as plans until they work.

@@ -2,9 +2,11 @@
 
 Living Maps is a tabletop mapmaking project. The goal is to turn a written brief or a drawing into an illustrated 2D map and a 3D scene you can explore. Move a bridge once and both views should follow.
 
-**Early development.** This repository contains the project layout, an original [crossing example](examples/ford.json) and a small test suite. The editor, renderers and plugins are planned. There is no plugin to install yet.
+**Early development.** [Three Crossings](docs/THREE-CROSSINGS.md) is the first playable editor built from this repository’s shared engine. It generates three kinds of settlement from a seed, renders the map and the walk, and lets you edit two landmarks in each town. Input from sketches or written briefs and installable plugins are future work.
 
 ## Get started
+
+**[Play Three Crossings](https://projects.prisantlabs.com/ttrpg-living-maps/labs/waves/crossings/)**. Start in [Aureleaf](https://projects.prisantlabs.com/ttrpg-living-maps/labs/waves/crossings/?world=canopy&view=plan), see [Cinderdeep at dusk](https://projects.prisantlabs.com/ttrpg-living-maps/labs/waves/crossings/?world=forge&view=high&weather=dusk) or look out over [Brinewick harbor](https://projects.prisantlabs.com/ttrpg-living-maps/labs/waves/crossings/?world=port&view=harbor). Move a door, climb the stairs and press **F** to see your position on the floor plan. Regenerate to redraw the streets around both landmarks.
 
 **[Open the Labs experiment history](https://projects.prisantlabs.com/ttrpg-living-maps/labs/#archive)** to follow one place through successive studies. Try Sallow Hythe as a [2D map](https://projects.prisantlabs.com/ttrpg-living-maps/labs/sallow-hythe/lantern/hythe.html), a [3D bird’s-eye view](https://projects.prisantlabs.com/ttrpg-living-maps/labs/sallow-hythe/lantern/hythe.html#scene&roof) or a [walk at dusk](https://projects.prisantlabs.com/ttrpg-living-maps/labs/sallow-hythe/lantern/hythe.html#scene&look=dusk). The [experiment guide](experiments/) explains what to compare.
 
@@ -19,7 +21,7 @@ npm ci
 npm run check
 ```
 
-The checks use Node's built-in test runner. They validate the example and check that private working directories stay out of Git.
+The checks exercise the map, geometry, movement, animation and example data, then build the editor. Open `_output/crossings/index.html` in a browser with WebGL 2. Keep `notices.txt` beside the file when sharing the build.
 
 ## What's here
 
@@ -33,8 +35,8 @@ The checks use Node's built-in test runner. They validate the example and check 
 | [tests](tests/) | Automated checks |
 | [docs](docs/ARCHITECTURE.md) | Architecture and boundaries |
 
-## First milestone
+## What to compare
 
-Use a compact settlement to test whether a reader can follow the same route across a labeled print and a movable 3D scene. Then try the same buildings, terrain and materials in a different place.
+Trace a route on the illustrated map, find the same door in the bird’s-eye view and walk from the bridge into the building. Compare the grade, roofline and water across the three towns. The [crossing example](examples/ford.json) is a separate early data study.
 
 The map is the foundation. Later, a changing world could add seasons, events and activity to the same places while preserving their geography.

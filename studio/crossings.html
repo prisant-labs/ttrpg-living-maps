@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three Crossings · Living Maps</title>
+<style>/*fonts*/
+/*sheet*/</style>
+</head>
+<body>
+<header>
+  <a id="labs" href="../../#wave5-canopy" aria-label="Living Maps Labs">
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true">
+      <circle cx="20" cy="20" r="15"/><path d="M2 20l5-2q13-23 26 0l5 2M5 20h30M11 20v8m18-8v8M10 30q10-12 20 0M20 2v14M14 10h12"/><path d="M20 4l2 6-2 6-2-6z" fill="currentColor"/>
+    </svg><span>Living Maps</span>
+  </a>
+  <nav id="worlds" aria-label="Settlements">
+    <button data-world="canopy"><b>Aureleaf</b><small>Elven canopy</small></button>
+    <button data-world="forge"><b>Cinderdeep</b><small>Dwarven hold</small></button>
+    <button data-world="port"><b>Brinewick</b><small>River port</small></button>
+  </nav>
+  <a class="history" href="../../#archive">Lab history ↗</a>
+</header>
+<main>
+ <section id="viewport" aria-label="Current view">
+  <div class="bar">
+   <nav id="views" aria-label="Perspective">
+    <button data-view="plan">Map</button><button data-view="high">Bird’s-eye</button>
+    <button data-view="walk">Walk</button><button data-view="floor">Floor plan</button>
+   </nav>
+   <nav id="light" aria-label="Atmosphere">
+    <button data-light="day">Day</button><button data-light="dusk">Dusk</button><button data-light="rain">Rain</button>
+    <button id="motion" title="Pause animation" aria-label="Pause animation">Ⅱ</button>
+   </nav>
+  </div>
+  <div id="frame">
+   <canvas id="paper" aria-label="Illustrated map or building plan"></canvas>
+   <canvas id="glass" hidden aria-label="3D view"></canvas>
+   <div id="tools"><button id="zoom">Town detail</button><button id="trace">Trace route</button></div>
+   <button id="wide" title="Toggle wide view" aria-label="Toggle wide view">⛶</button>
+   <span id="location" hidden></span>
+   <div id="pad" hidden>
+    <button data-key="w" aria-label="Forward">↑</button>
+    <button data-key="arrowleft" aria-label="Turn left">↶</button>
+    <button data-key="s" aria-label="Back">↓</button>
+    <button data-key="arrowright" aria-label="Turn right">↷</button>
+   </div>
+  </div>
+  <footer><span id="hint"></span><button id="png">Save view</button></footer>
+ </section>
+ <aside>
+  <section>
+   <div class="between"><small id="region"></small><button id="next" title="Switch landmarks" aria-label="Switch landmarks">⇄</button></div>
+   <h1 id="name"></h1>
+   <p id="info"></p>
+   <div class="pair"><button data-jump="bridge">On the bridge</button><button class="primary" data-jump="door">At the door</button></div>
+   <div class="pair"><button data-jump="stair">Stair foot</button><button data-jump="loft">Loft view</button></div>
+  </section>
+  <section>
+   <div class="between"><small>Building plan</small><button id="undo" disabled>Undo</button></div>
+   <div class="pair"><button data-floor="0">Ground floor</button><button data-floor="1">Upper floor</button></div>
+   <div class="pair dims"><label>Width <select id="w"></select></label><label>Depth <select id="d"></select></label></div>
+   <div class="field"><span>Entry</span><div role="group" aria-label="Entrance position">
+    <button data-bay="-7">Left</button><button data-bay="0">Center</button><button data-bay="7">Right</button>
+   </div></div>
+   <div class="field"><span>Stairs</span><div role="group" aria-label="Stair position"><button data-side="-1">Left</button><button data-side="1">Right</button></div></div>
+   <label id="extension"><input type="checkbox" id="wing"> Rear wing and second exit</label>
+  </section>
+  <section>
+   <label for="seed"><small>Settlement seed</small></label>
+   <div class="row"><input id="seed" spellcheck="false" maxlength="40"><button id="grow">Regenerate</button></div>
+   <p>Redraw streets and cottages. Keep both landmarks and their edits.</p>
+   <div class="pair"><button id="save" class="primary">Save town</button><button id="open">Reopen</button></div>
+   <input type="file" id="file" accept=".json" hidden>
+   <div class="between fine"><span id="message" role="status"></span><a href="notices.txt">Credits</a></div>
+  </section>
+ </aside>
+</main>
+<script>/*script*/</script>
+</body></html>

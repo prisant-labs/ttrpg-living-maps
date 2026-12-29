@@ -14,6 +14,12 @@ The first milestone is a reusable map of a settlement and its surroundings. A sh
    Illustrated plan    Spatial scene
 ```
 
+## First working implementation
+
+[Three Crossings](THREE-CROSSINGS.md) starts with a site profile, a seed and protected landmark edits. Its [survey](../engine/generation/world.mjs) contains plain data. The map, cutaway floor plans, scene, weather and [movement rules](../engine/geography/travel.mjs) use the same survey. An edit generates a new revision. A saved file includes the revision and the inputs needed to check it on import.
+
+Town coordinates are feet east and south. Buildings have a local origin, rotation in radians and a base elevation. [Coordinate transforms](../engine/geography/coordinates.mjs) connect façades, doors and travel to the plan. A [shared roof description](../engine/geography/roofs.mjs) places the plan symbols, 3D spires and rising sparks. Weather and camera state remain separate. The brief, drawing and host entry points in the diagram are future work.
+
 ## Boundaries
 
 - **Geography** owns stable feature identities, shapes and relationships. A renderer can exaggerate height without changing the recorded terrain.

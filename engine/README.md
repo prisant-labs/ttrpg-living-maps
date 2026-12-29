@@ -1,11 +1,11 @@
 # Map engine
 
-The shared engine is planned around five responsibilities.
+[Three Crossings](../docs/THREE-CROSSINGS.md) uses all five parts of the engine. The [generator](generation/world.mjs) creates plain data and the [studio](../studio/) controls the views. Walking and survey editing can run without a browser.
 
 | Directory | Responsibility |
 | --- | --- |
 | [geography](geography/) | Coordinates, terrain, features and connections |
-| [generation](generation/) | Layout proposals from briefs and drawings |
+| [generation](generation/) | Site profiles, seeded lots, protected edits and survey replay |
 | [rendering-2d](rendering-2d/) | Illustrated plans, symbols and labels |
 | [rendering-3d](rendering-3d/) | Terrain, buildings, lighting and cameras |
 | [animation](animation/) | Time-based presentation and visual effects |

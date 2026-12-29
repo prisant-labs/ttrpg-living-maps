@@ -8,6 +8,7 @@ The [Labs history](https://projects.prisantlabs.com/ttrpg-living-maps/labs/#arch
 
 | Question | Where to look |
 | --- | --- |
+| Can the same engine build three editable towns? | In [Three Crossings](https://projects.prisantlabs.com/ttrpg-living-maps/labs/?series=Wave+5#archive), change the entrance, stair and rear wing. Regenerate and find the same rooms from the street. The [source guide](../docs/THREE-CROSSINGS.md) explains what is shared. |
 | Can you recognize a building from three perspectives? | In Sallow Hythe, find the Last Lantern on the [illustrated plan](https://projects.prisantlabs.com/ttrpg-living-maps/labs/sallow-hythe/lantern/hythe.html), locate the road from the [rooftops](https://projects.prisantlabs.com/ttrpg-living-maps/labs/sallow-hythe/lantern/hythe.html#scene&roof) and [walk from the ferry](https://projects.prisantlabs.com/ttrpg-living-maps/labs/sallow-hythe/lantern/hythe.html#scene&look=dusk). |
 | How did the river change? | In the [Mill Reach studies](https://projects.prisantlabs.com/ttrpg-living-maps/labs/?q=Mill+Reach&series=Soundings&order=old#archive), compare the bright band in First with the reflections in Crossing. Later versions explore bridge supports, a waterwheel and flood crossings. |
 | Can you read the gate from both views? | [Start at the gate](https://projects.prisantlabs.com/ttrpg-living-maps/labs/nightfall/walk.html?t=32) in Saltwake, raise it and press **M** to compare the chart. You can walk on the pier. The wider flight follows a guided route. |

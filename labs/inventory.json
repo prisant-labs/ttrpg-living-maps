@@ -1323,5 +1323,14 @@
     "url": "waves/alder-exchange/index.html",
     "sha256": "00893e1b9b14c99245097db58c9ba66e982d666784958416aaf9f608268ba260",
     "adaptation": "Seeded settlements. Grow a village from 16 shops to 42 on a fixed street network. Find the same shop on the illustrated plan, from above and on foot. Edit and protect it before rerolling."
+  },
+  {
+    "version": "The Loom Market",
+    "date": "2026-12-29",
+    "layout": "Wave 4",
+    "place": "Alderbreak",
+    "url": "waves/loom-market/index.html",
+    "sha256": "e030a96727694a3f067ab33afce005af8ed75b1de7c8429cffda2ea9555b218c",
+    "adaptation": "Choose the Silver Loom or the Copper Key. Move the entrance, walk through it and climb the east stair. Press F to check your floor, then look over the rainy market. Both inns keep their edits when the town regenerates."
   }
 ]

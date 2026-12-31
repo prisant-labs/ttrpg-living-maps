@@ -10,7 +10,8 @@ permissions:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    # Keep Chromium's system dependencies on the tested Ubuntu LTS.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
         with:
@@ -28,6 +29,8 @@ jobs:
       - name: Exercise offline drawings, 3D walk and previous saves
         timeout-minutes: 8
         run: |
-          python3 -m pip install playwright==1.60.0
-          python3 -m playwright install --with-deps --only-shell chromium
-          python3 scripts/viewer-smoke.py
+          python3 -m venv "$RUNNER_TEMP/viewer"
+          py="$RUNNER_TEMP/viewer/bin/python"
+          "$py" -m pip install playwright==1.60.0
+          "$py" -m playwright install --with-deps --only-shell chromium
+          "$py" scripts/viewer-smoke.py

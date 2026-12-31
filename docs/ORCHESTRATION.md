@@ -20,7 +20,7 @@ Each visual assignment returns a playable place and a candidate for reuse. The c
 
 ## Verification
 
-Use Node 22. Start from a clean checkout. On a development branch use the actual base commit instead of HEAD when comparing already committed work.
+Use Node 22. Start from a clean checkout. On a development branch use the actual base commit instead of HEAD when comparing already committed work. Use a Python virtual environment for browser checks. CI pairs Ubuntu 24.04 with Playwright 1.60.0. Before updating either, confirm the bundled Chromium shell installs on the target image and runs both editions.
 
 ```sh
 npm ci

@@ -1,0 +1,29 @@
+{
+  "name": "Quench Cut · one district across drawings, walking and light",
+  "owner": "District and studio maintainers",
+  "covers": [
+    "engine/ravine/",
+    "studio/ravine"
+  ],
+  "examples": [
+    "Quench Cut"
+  ],
+  "claim": "The original copper workshop, its doors, walking surfaces and light sample survive an awning edit across the plan, overhead model, walk and save.",
+  "counterexample": "Altering a saved bench or awning without regenerating the survey must fail. A flooded route cannot use the dry quay.",
+  "compatibility": "Reopen the frozen Riverlands flood and Quench Cut awning fixtures. Restore the old editor in its own view. Preserve accepted geometry when a file is invalid.",
+  "visual": "Inspect the same bench with fixed exposure before and after extending the awning. Check the illustrated floor, upper street and a ten-foot ascent. Disable WebGL for the drawing.",
+  "limit": "One district family. No second independent layout demonstrating a shared rule. Physical phone performance and unaided wayfinding are open.",
+  "next": "Test the support and clearance rule on a second layout with overlapping streets.",
+  "tests": [
+    "tests/ravine-integrated.test.mjs",
+    "tests/ravine-compatibility.test.mjs",
+    "tests/ravine-light.test.mjs",
+    "tests/ravine-rooms.test.mjs",
+    "tests/ravine-district.test.mjs",
+    "tests/ravine-paper.test.mjs",
+    "tests/ravine-survey.test.mjs"
+  ],
+  "user": "docs/QUENCH-CUT.md",
+  "technical": "docs/ARCHITECTURE.md",
+  "agent": "AGENTS.md"
+}

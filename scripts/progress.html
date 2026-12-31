@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Living Maps · Engine progress</title>
+<style>
+:root{color-scheme:light;--ink:#193c3e;--line:#d4d9cc;--green:#07675b;--paper:#f6f4ec;--rust:#8a4418}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main,header>div,footer{width:min(1150px,92%);margin:auto}
+header{position:relative;overflow:hidden;background:#123f40;color:#ecf5e9;padding:32px 0 30px}
+header svg{position:absolute;top:0;right:0;height:100%;width:42%;opacity:.73}
+header>div{position:relative}
+b,dt,.tag{font-size:.75rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+header b{color:#a3d7c7}
+h1,h2,h3{font-family:Georgia,serif;margin:0;font-weight:500;line-height:1.1}
+h1{font-size:clamp(2.4rem,5vw,4.3rem);margin:6px 0 12px}
+header p{max-width:58%;margin:0;color:#d6e8e2}
+a{color:var(--green);font-weight:600;text-underline-offset:3px}
+nav,.tools,section,details>div,.filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+nav{margin:18px 0 28px;font-size:.95rem}
+.tools{justify-content:space-between;margin-bottom:16px}
+.filters{gap:6px}
+button{font:inherit;cursor:pointer;border:1px solid #b9c8bd;border-radius:24px;background:transparent;color:var(--ink);padding:7px 15px}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+:focus-visible{outline:3px solid #ca762b;outline-offset:4px}
+h2{font-size:1.7rem}
+section{align-items:start;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+article{background:#fffefa;border:1px solid var(--line);border-radius:12px;padding:22px;overflow-wrap:anywhere}
+article[data-current]{border-top:4px solid #14776a;padding-top:19px}
+article[data-warn]{border-top:4px solid #af5920;padding-top:19px}
+h3{font-size:1.9rem;margin:6px 0 12px}
+.tag{display:flex;justify-content:space-between;gap:8px;color:var(--green)}
+p{margin:10px 0}
+.next{background:#edf4ec;padding:12px 14px;border-radius:6px;margin:14px 0}
+.next b{display:block;color:var(--green)}
+dl{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 20px;border-block:1px solid var(--line);padding:12px 0;margin:14px 0}
+dt{color:#516965;font-size:.7rem}
+dd{margin:2px 0 0;font-weight:600}
+small,time,footer{font-size:.88rem;color:#49605e}
+time{display:block;margin-top:14px}
+.warn,[data-warn] .tag{color:var(--rust);font-weight:650}
+summary{cursor:pointer;color:var(--green);font-weight:650;padding:8px 0}
+details>div{gap:6px 18px;font-size:.93rem}
+footer{padding:24px 0 40px}
+[hidden]{display:none}
+@media(max-width:760px){section{grid-template-columns:1fr}header svg{opacity:.16;width:80%}header p{max-width:100%}article{padding:17px}nav{gap:10px 16px}button{font-size:.92rem;padding:7px 12px}}
+@media print{button,svg{display:none}article{break-inside:avoid}header,header p,header b{background:white;color:black}}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 460 220" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+<defs><path id="bank" d="M0 245 Q0 160 85 143 T190 73 T276 -10"/></defs>
+<g stroke="#6da595" stroke-width="1">
+<use href="#bank"/><use href="#bank" x="17"/><use href="#bank" x="35"/><use href="#bank" x="55"/><use href="#bank" x="78"/>
+<use href="#bank" x="174"/><use href="#bank" x="198"/><use href="#bank" x="217"/><use href="#bank" x="235"/><use href="#bank" x="251"/><use href="#bank" x="265"/>
+</g>
+<use href="#bank" stroke="#5aa79e" x="125" stroke-width="44" opacity=".58"/>
+<use href="#bank" stroke="#c8e4ba" x="124" stroke-dasharray="3 9"/>
+<g stroke="#ffdb8f"><path d="M48 32 L156 60 L220 45 L275 79 L374 130 L437 184" stroke-width="2" stroke-dasharray="5 6"/>
+<path d="M269 68 l90 48 m-97 -35 l90 48" stroke-width="4"/>
+<circle cx="156" cy="60" r="6" fill="#ebbc6c"/><circle cx="374" cy="130" r="6" fill="#ebbc6c"/></g>
+</svg>
+<div><b>Living Maps &nbsp; / &nbsp; Engineering</b><h1>Engine progress</h1>
+<p id="headline"></p>
+<p>Recorded checkpoints only. Reload for updates. A session can close before a feature is ready.</p></div>
+</header>
+<main>
+<nav aria-label="Reference"></nav>
+<div class="tools"><h2 aria-live="polite"></h2><div class="filters" aria-label="Show capabilities"></div></div>
+<section aria-label="Capabilities"></section>
+<noscript>Enable JavaScript to read this offline board or open state.json.</noscript>
+</main>
+<footer><strong>How to read this</strong> · Verified means tested and reviewed. Reusable needs two distinct layouts. Integrated adds main and passing CI. Supported also needs guides, compatibility evidence and acceptance. Publication is independent. Working records over an hour old need confirmation.</footer>
+<script>
+const data = /*REGISTER*/
+const make = (parent,tag,text,cls) => {
+  const el = document.createElement(tag)
+  if (text) el.textContent = text
+  if (cls) el.className = cls
+  parent.append(el)
+  return el
+}
+const links = (parent, list) => {
+  for (const [label,href] of Object.entries(list)) make(parent,'a',label).href = href
+}
+const fmt = s => new Date(s).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'})
+const title = s => s.charAt(0).toUpperCase()+s.slice(1)
+const current = r => ['working','review','blocked'].includes(r.session)
+const stale = r => ['working','review'].includes(r.session) && Date.now()-Date.parse(r.updated)>3600000
+const attention = r => r.ci==='failed' || r.session==='blocked' || stale(r)
+const rows = data.items
+const filters = {'All':()=>true,'In progress':r=>current(r)&&!attention(r),'Needs attention':attention,'Queued':r=>r.session==='queued','Closed':r=>!current(r)&&r.session!=='queued'}
+let filter = 'All'
+links(document.querySelector('nav'),data.nav || {})
+const section = document.querySelector('section')
+const buttons = Object.keys(filters).map(name=>{
+  const b=make(document.querySelector('.filters'),'button',name)
+  b.onclick=()=>{filter=name; update()}
+  return b
+})
+const cards = rows.map(r=>{
+  const c=make(section,'article')
+  c.id=r.id
+  const tag=make(c,'div',null,'tag')
+  make(tag,'span',r.owner)
+  make(tag,'span',r.maturity)
+  make(c,'h3',r.name)
+  make(c,'p',r.result)
+  const dl=make(c,'dl')
+  const cell=(label,value)=>{
+    const box=make(dl,'div')
+    make(box,'dt',label)
+    return make(box,'dd',value)
+  }
+  const session=cell('Session')
+  cell('Engine · CI',title(r.engine)+' · '+(r.ci==='unrun'?'No run':title(r.ci)))
+  const pub=cell('Publication',r.publication?'':'Local only')
+  if(r.publication) links(pub,{'Open live ↗':r.publication})
+  cell('Acceptance',title(r.acceptance))
+  const next=make(c,'div',null,'next')
+  make(next,'b','Next')
+  next.append(r.next)
+  make(c,'p',r.limit)
+  if (r.disposition) make(c,'small','Disposition · '+({promote:'Promote to the engine',experiment:'Continue experimenting',history:'Keep as history'}[r.disposition]))
+  const d=make(c,'details')
+  make(d,'summary','Evidence and examples')
+  if (r.examples.length) make(d,'p',r.examples.join(' · '))
+  if (r.revision) make(d,'small','Source revision '+r.revision.slice(0,10))
+  links(make(d,'div'),r.links)
+  make(c,'time','Recorded '+fmt(r.updated)).dateTime=r.updated
+  return {c,session}
+})
+function update(){
+  const count=rows.filter(filters[filter]).length
+  document.querySelector('h2').textContent=count+' '+(count===1?'capability':'capabilities')
+  document.querySelector('#headline').textContent=rows.filter(filters['In progress']).length+' in progress · '+rows.filter(attention).length+' need attention · '+rows.filter(r=>r.engine==='main').length+' on main'
+  buttons.forEach(b=>b.setAttribute('aria-pressed',b.textContent===filter))
+  rows.forEach((r,i)=>{
+    const {c,session}=cards[i]
+    c.hidden=!filters[filter](r)
+    c.toggleAttribute('data-current',current(r))
+    c.toggleAttribute('data-warn',attention(r))
+    session.textContent=stale(r)?'Check activity':title(r.session)
+    session.classList.toggle('warn',attention(r))
+  })
+}
+update()
+setInterval(update,60000)
+</script>
+</body>
+</html>

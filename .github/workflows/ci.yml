@@ -15,8 +15,19 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
       - run: npm ci --ignore-scripts
+      - name: Require a matching acceptance record for engine and viewer changes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node scripts/acceptance.mjs "$BASE"
       - run: npm run check
+      - name: Exercise offline drawings, 3D walk and previous saves
+        timeout-minutes: 8
+        run: |
+          python3 -m pip install playwright==1.60.0
+          python3 -m playwright install --with-deps --only-shell chromium
+          python3 scripts/viewer-smoke.py

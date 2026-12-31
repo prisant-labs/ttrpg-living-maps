@@ -34,6 +34,14 @@ Town coordinates are feet east and south. Buildings have a local origin, rotatio
 
 [Storm tide](../engine/geography/storm.mjs) pairs a validated dry survey with a flood flag. Reopening reconstructs the water elevation. The [quay and lift rules](../engine/geography/transit.mjs) choose the active walking surface at a position. The studio keeps the rider on the same landing across an edit. A new visit starts clear of a moving lift.
 
+## A district with stacked routes
+
+[Quench Cut](QUENCH-CUT.md) is a second editor for a fixed workshop district. Its [survey](../engine/ravine/survey.mjs) pairs the streets and the room layout in one revision. A proposed change builds both parts before the studio offers to keep it. The [room rules](../engine/ravine/rooms/travel.mjs) return a walking height, a blocked surface (`null`) or an area outside their jurisdiction (`undefined`). Only the last case falls through to the street. The previous height keeps a walker under the gallery when the alley and gallery have the same plan coordinates.
+
+The [illustrated plan](../engine/ravine/chart.mjs) and [3D stage](../engine/ravine/stage.mjs) read that revision. The [light field](../engine/ravine/light/field.mjs) uses uncut geometry to test where sun and rain reach the district. A cutaway changes the picture without removing the roof from the calculation. These rules use the workshop layout. A second unrelated district would need to demonstrate reuse.
+
+The [build](../studio/ravine-build.mjs) bundles the existing Three Crossings and Riverlands viewer into Quench Cut so old saves can open offline in their original editor. Build the older editor first with the full `npm run build` command. The [save checks](QUENCH-CUT.md#reopen-a-saved-town) cover both file families.
+
 ## Room for a living world
 
 Keep long-lived world state separate from map geometry. A future event could refer to a bridge by its stable identifier and mark it closed for a season. A view could show a barricade or a detour without deleting the crossing. Maps should remain useful with that layer turned off.

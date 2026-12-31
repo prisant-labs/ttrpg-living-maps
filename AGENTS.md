@@ -10,8 +10,20 @@ Keep shared instructions here. Claude Code imports this file through `CLAUDE.md`
 - Give 2D and 3D equal attention. When changing a view, inspect the artwork as well as running the tests.
 - Use original, redistributable examples. Keep private research, campaign material and working files under `_local/`. Put generated editions under `_output/`.
 
+## Permanent orchestration
+
+Use the [definition of done](docs/DEFINITION-OF-DONE.md) and [technical procedure](docs/ORCHESTRATION.md) at intake, review and closeout. Claude Code imports these instructions. Preserve the existing private working register in the coordinator checkout. Never create a competing register in a worker copy.
+
+1. **Resume.** Read the latest checkpoint and open evidence. Inspect actual sessions, handoffs, worktrees, clean base and CI before calling a task active. Assign one writer per shared interface. If the private register is unavailable, use the tracked acceptance records and say which status is unknown.
+2. **Launch.** Keep visual work on the stable engine, consolidation one wave behind and verification independent. Record scope, output, owner, next test, counterexample and starting revision. Agree who owns the graphics device during measurements. Workers return handoffs. Only the coordinator updates progress.
+3. **Prove.** Maintain a matching [acceptance record](docs/acceptance/) for changes to engine, studio or plugin behavior. Try a bad input, preserve old saves, check notices and inspect the drawing, overhead view and walk whenever affected. Quench Cut uses one fixed district family. Prove a second layout before claiming a shared capability.
+4. **Checkpoint.** At launch, evidence, blocker, handoff, integration, publication and closure, update the affected card and timestamp, render and check the board. Record the exact source and CI run. Keep session, main, publication and acceptance separate. Never infer human acceptance from scripted tests.
+5. **Close.** Compare the brief to the actual result, obtain independent review and resolve holds. Update user, developer and agent guidance or document why each is unchanged. Choose promote, continue experimenting or preserve as history. Give unfinished work a next owner. Verify the originating wrap before archival, retain evidence, and record only confirmed archive actions. No automatic scheduling, merging or publication follows from this procedure.
+
 ## Checks
 
 Use Node.js 22. Run `npm ci` on a fresh checkout and `npm run check` before committing. The checks cover the repository and example data. Document any additional manual or visual verification with the change.
 
-Three Crossings includes experimental 2D and 3D renderers. No installable plugin is available yet. Describe proposed features as plans until they work.
+Run `node scripts/acceptance.mjs HEAD` before committing and compare against the base revision after committing. Run the [offline browser check](docs/ORCHESTRATION.md#verification) after building. Preserve the rendered evidence privately.
+
+Three Crossings, Riverlands and Quench Cut include experimental 2D and 3D views. No installable plugin is available here. Describe proposed features as plans until they work.

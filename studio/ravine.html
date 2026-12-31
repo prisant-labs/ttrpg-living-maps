@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#112f30"><title>Quench Cut · Living Maps</title>
+<style>/*fonts*/
+/*sheet*/</style><meta name="description" content="Edit a terraced district, walk through a copper workshop and see how the awning changes the light. Three experiments in one playable town."></head>
+<body>
+<header>
+ <div id="brand"><svg viewBox="0 0 64 64" aria-hidden="true">
+ <g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="32" cy="32" r="26"/><circle cx="32" cy="32" r="18" stroke-dasharray="2 3"/><path d="M9 9l46 46M9 55 55 9M32 0v64M0 32h64" opacity=".55"/><path fill="#183f3e" d="M32 3l6 21 22 8-22 7-6 22-7-22-21-7 21-8z"/><path fill="currentColor" d="M32 4v28l6-8zM32 60V32l-7 7z"/><circle cx="32" cy="32" r="4" fill="#163434"/></g></svg>
+ <div><small>Living Maps</small><h1>Quench Cut</h1></div></div>
+ <nav id="chapters" aria-label="Experiments">
+  <button data-wave="11"><small>Wave 11</small>Ravine streets</button>
+  <button data-wave="12"><small>Wave 12</small>Workshops</button>
+  <button data-wave="13"><small>Wave 13</small>Light &amp; rain</button>
+ </nav>
+ <div class="tools"><button id="help" class="glyph" data-icon="help" title="Field guide" aria-label="Field guide"></button><button id="load" data-icon="folder">Reopen</button><button id="save" data-icon="save">Save map</button><input type="file" accept=".json" id="file" hidden></div>
+</header>
+<main>
+ <section id="stage" aria-label="Explore the district">
+ <div id="frame">
+  <canvas id="world" tabindex="0" aria-label="District view. Drag to look or orbit. Use WASD to walk."></canvas>
+  <canvas id="paper" tabindex="0" aria-label="District drawing. Drag to pan. Locations are also listed in the side panel." hidden></canvas>
+  <nav id="views" class="floating" aria-label="Perspective">
+   <button data-icon="map" data-mode="plan" title="Illustrated map (M)">Map</button>
+   <button data-icon="orbit" data-mode="high" title="Bird’s-eye (B)">Bird’s-eye</button>
+   <button data-icon="walk" data-mode="walk" title="Walk (V)">Walk</button>
+   <button data-icon="floor" data-mode="floor" title="Floor plan (F)">Floor</button>
+  </nav>
+  <div id="rail" class="floating">
+   <button id="wide" class="glyph" data-icon="expand" title="Wide view" aria-label="Wide view"></button>
+   <button id="plus" class="glyph" data-icon="plus" title="Zoom in" aria-label="Zoom in"></button>
+   <button id="minus" class="glyph" data-icon="minus" title="Zoom out" aria-label="Zoom out"></button>
+   <button id="turn" class="glyph" data-icon="rotate" title="Opposite bank" aria-label="Opposite bank"></button>
+   <button id="top" class="glyph" data-icon="top" title="View from above" aria-label="View from above"></button>
+   <button id="reset" class="glyph" data-icon="home" title="Reset view" aria-label="Reset view"></button>
+  </div>
+  <div id="cut" class="floating" hidden>
+   <button data-level="all">Both</button><button data-level="lower">Lower</button><button data-level="upper">Upper</button>
+  </div>
+  <div id="pad" class="floating" hidden>
+   <button data-key="arrowleft" data-icon="left" aria-label="Turn left"></button><button data-key="w" data-icon="up" aria-label="Walk forward"></button>
+   <button data-key="s" data-icon="down" aria-label="Step back"></button><button data-key="arrowright" data-icon="right" aria-label="Turn right"></button>
+  </div>
+  <div id="callout" hidden></div>
+  <div id="place" role="status" hidden></div>
+  <div id="preview" hidden><b>Proposed revision</b><span id="changes"></span><div class="row"><button id="cancel">Discard</button><button class="accent" id="apply">Keep change</button></div></div>
+ </div>
+ <div id="atmos">
+  <nav id="weather" aria-label="Weather and light">
+   <button data-weather="day" data-icon="sun">Day</button><button data-weather="rain" data-icon="rain">Rain</button>
+   <button data-weather="clearing" data-icon="cloud">Clearing</button><button data-weather="dusk" data-icon="moon">Dusk</button>
+  </nav>
+  <div id="playback"><button id="break" data-icon="play" title="Play the twelve-second clearing">Watch it clear</button>
+  <button id="pause" class="glyph" data-icon="pause" aria-label="Pause movement in the scene" title="Pause animation"></button>
+  <button id="snapshot" class="glyph" data-icon="camera" aria-label="Save this view as PNG" title="Save image"></button></div>
+ </div>
+ </section>
+ <aside aria-label="Map and building controls">
+  <div class="rule"><small id="kicker">The copper district</small><button id="undo" data-icon="undo" disabled>Undo</button></div>
+  <h2 id="headline"></h2>
+  <p id="intro"></p>
+  <div class="row" id="visits"></div>
+  <label class="control" for="places">Go to a landmark</label><select id="places" aria-label="Visit a landmark"></select>
+  <nav id="panels" aria-label="Inspector">
+   <button data-tab="town">Streets</button><button data-tab="shop">Buildings</button><button data-tab="sun">Light</button>
+  </nav>
+  <section id="town">
+   <label class="control" for="profile">Ravine profile</label>
+   <select id="profile"><option value="cut">Quench Cut</option><option value="shelf">Opposite shelf</option></select>
+   <label class="control" for="seed">District seed</label><div class="row"><input id="seed" maxlength="40" autocomplete="off"><button id="shuffle" data-icon="rotate">Regenerate</button></div>
+   <label class="control" for="route">Bend at Kiln Court</label><select id="route"><option value="-6">Toward river · 6 ft</option><option value="0">Original bend</option><option value="6">Uphill · 6 ft</option></select>
+   <label class="control" for="lot">Protect a parcel</label><div class="row"><select id="lot" aria-label="Parcel"></select><button id="pin" data-icon="pin">Pin</button></div>
+   <p class="sub">The workshop, hall and scales stay fixed when you change the seed.</p>
+  </section>
+  <section id="shop" hidden>
+   <label class="control" for="style">Workshop construction</label>
+   <select id="style"><option value="gnomish">Gnomish · Tool bays</option><option value="dwarven">Dwarven · Stone piers</option><option value="elven">Elven · Branching frame</option><option value="human">Human · Merchant house</option></select>
+   <div class="control">Street entrance</div><div class="choices" role="group" aria-label="Entrance position"><button data-door="-6">Left</button><button data-door="0">Center</button><button data-door="6">Right</button></div>
+   <div class="control">Workroom window</div><div class="choices" role="group" aria-label="Window position"><button data-sash="-8">Left bay</button><button data-sash="8">Right bay</button></div>
+   <div id="connections"><label class="control" for="links">Links to neighbors</label>
+   <select id="links"><option value="both">Both passages</option><option value="low">Weigh House only</option><option value="high">Pattern Hall only</option><option value="none">Close both</option></select></div>
+   <p class="sub" id="structure"></p>
+  </section>
+  <section id="sun" hidden>
+   <div class="control">Canvas awning</div><div class="choices"><button data-awning="0">Retract</button><button data-awning="1">Extend</button></div>
+   <div class="control">Window shutters</div><div class="choices"><button data-shutter="0">Open</button><button data-shutter="1">Close</button></div>
+   <label class="control between" for="time">Rain to clearing <output id="percent"></output></label>
+   <input type="range" id="time" min="0" max="100" value="100">
+   <label class="check"><input type="checkbox" id="exposure">Lock exposure</label>
+   <label class="check"><input type="checkbox" id="sunMap">Show light on the plan</label>
+   <p id="sample" class="sub" role="status"></p>
+   <canvas id="beam" width="560" height="316" aria-label="Cross section of the sun path at the copper sample" hidden></canvas>
+   <details><summary>Lighting controls</summary><div id="layers"></div></details>
+  </section>
+  <details id="wayfinding"><summary>Routes &amp; levels</summary>
+    <label class="control" for="trail">Trace on map</label><select id="trail"></select>
+    <p id="journey" class="sub"></p>
+    <div class="row"><button id="trace">Show map</button><button id="go">Walk from start</button></div>
+    <div id="keys"></div>
+    <canvas id="section" width="550" height="172" aria-label="Schematic section through the workshop and upper lane"></canvas>
+  </details>
+  <details id="options"><summary>View settings</summary>
+   <label class="check"><input type="checkbox" id="mono">Neutral model &amp; ink plan</label>
+   <label class="check"><input type="checkbox" id="cutaway">Open roofs in bird’s-eye</label>
+   <label class="check"><input type="checkbox" id="eco">Economy lighting</label>
+   <label class="check"><input type="checkbox" id="names" checked>Map labels</label>
+   <div id="metrics"></div>
+  </details>
+  <footer><span id="message" role="status"></span><a href="notices.txt" target="_blank" rel="noreferrer">Credits</a></footer>
+ </aside>
+</main>
+<dialog id="guide">
+ <form method="dialog"><button aria-label="Close" class="glyph" data-icon="close"></button></form>
+ <small>Quench Cut · Field guide</small><h2>One place, three studies</h2>
+ <p><b>Ravine streets.</b> Start at the low bridge. Find the copper sign, take the outer stair, cross at the top and follow the kiln back down. Use Routes &amp; levels to see a step-free alternative.</p>
+ <p><b>Workshops.</b> Go through the street door, climb to the upper lane and come back by Pattern Hall. Use Floor to see the work spaces, stair and gallery from above.</p>
+ <p><b>Light &amp; rain.</b> Visit the finishing bench. Compare the same view with the awning extended and retracted. Try the shutter and replay the clearing.</p>
+ <h3>Finding your way</h3>
+ <p>Drag to orbit or turn. Walk with WASD, arrow keys or the controls on the view. Shift walks faster. On drawings, drag to pan and scroll to zoom. Use M for map, B for bird’s-eye, V for walking and F for a floor plan. Switching views keeps your place. A landmark jump starts a new walk.</p>
+ <p>Changes are previews until you keep them. Save map downloads an editable town. Save image captures one view. Keep your map before changing studies or opening another file. Reopen accepts Quench Cut and earlier Three Crossings or Riverlands towns.</p>
+ <p>These are experimental scenes. The three workshop buildings open from Wave 12. Other houses are scenery. The section is schematic. Views are illustrative and dimensions use feet.</p>
+<h3>Try an edited town</h3>
+ <p>Choose a sample file from the extracted folder <b>using Reopen</b> in Quench Cut. The links below display their contents. Save your own changes first.</p>
+ <p class="public-links"><a href="wave-11.json" target="_blank">Ravine streets</a><a href="wave-12.json" target="_blank">Workshops</a><a href="wave-13.json" target="_blank">Light &amp; rain</a></p>
+ <p class="public-links"><a href="https://projects.prisantlabs.com/ttrpg-living-maps/showcase/" target="_blank" rel="noopener">Showcase</a><a href="https://projects.prisantlabs.com/ttrpg-living-maps/handbook/#chapter-12" target="_blank" rel="noopener">Lighting chapter</a></p>
+</dialog>
+<dialog id="legacy"><button id="back">Return to Quench Cut</button><iframe title="Earlier Riverlands town"></iframe></dialog>
+<script>/*script*/</script></body></html>

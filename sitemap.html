@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Find every published Living Maps page by place, study, edition or chapter.">
+<title>Sitemap · Living Maps</title>
+<style>
+:root{--ink:#192f31;--jade:#165953;--red:#944622;--line:#d7d1c1;--muted:#596561;--paper:#f7f4eb;--snow:#fffdf6}
+*{box-sizing:border-box}
+html{scroll-padding-top:18px}
+body{margin:0;color:var(--ink);font:16px/1.5 system-ui,sans-serif;background:var(--paper)}
+header{background:#163e3e;color:#f8f3df;border-bottom:4px solid #bd844b}
+main,header>div,footer{width:min(1120px,92%);margin:auto}
+nav,.row,footer{display:flex;align-items:center;gap:1.3rem;flex-wrap:wrap}
+nav{border-bottom:1px solid #ffffff36;padding:17px 0}
+nav a:first-child{font: bold 23px Georgia,serif;margin-right:auto}
+a{color:var(--jade);text-decoration-thickness:1px;text-underline-offset:4px}
+header a{color:inherit;text-decoration:none}
+a:hover,summary:hover,button:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #c56722;outline-offset:3px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:32px 0}
+h1{font:normal clamp(3rem,8vw,5.1rem)/1.08 Georgia,serif;margin:0 0 8px;letter-spacing:-.035em}
+p{margin:0}
+header p{color:#cdddd5;font-size:1.03rem}
+svg{flex:none;width:132px;color:#deb978}
+main{padding:26px 0}
+label,aside strong{display:block;font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;color:var(--red)}
+input,button{font:inherit;padding:.7rem 1rem;border:1px solid #9baba4;border-radius:5px;background:var(--snow);color:var(--ink)}
+input{width:100%;flex:1 1 20rem;min-width:0}
+button{cursor:pointer;color:var(--jade);font-weight:600}
+.row{gap:.6rem}
+#status{margin:10px 0 24px;color:var(--muted);font-size:.91rem}
+.layout{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:2rem}
+aside{align-self:start;position:sticky;top:20px}
+aside a{display:block;padding:7px 0;text-decoration:none}
+aside p,footer{font-size:.9rem;color:var(--muted)}
+aside p{border-top:1px solid var(--line);padding:14px 0;margin-top:15px}
+details{border-top:1px solid var(--line)}
+#tree>details{border-top:2px solid var(--jade);background:var(--snow);margin-bottom:14px;box-shadow:0 2px 3px #162f3008}
+summary{cursor:pointer;display:flex;align-items:center;gap:.75rem;font-weight:600;color:var(--jade);padding:13px 6px;line-height:1.25}
+summary::-webkit-details-marker{display:none}
+summary:before{content:'+';font:22px/1 system-ui;color:var(--red);width:1rem;flex:none}
+details[open]>summary:before{content:'−'}
+summary b{margin-left:auto;color:var(--muted);font:normal .88rem system-ui;font-variant-numeric:tabular-nums}
+#tree>details>summary{padding:18px 21px;font:normal 1.65rem Georgia,serif;color:var(--ink)}
+details>div{padding:0 20px 6px 25px}
+ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,222px),1fr));list-style:none;padding:0;margin:0 0 14px;gap:4px}
+li a{display:block;height:100%;padding:10px 13px;line-height:1.35;background:#eaf0e9;text-decoration:none;border-left:2px solid #ceddd3;overflow-wrap:anywhere}
+li a:hover{border-color:var(--jade);background:#dce9e3}
+a[data-view],a[data-pdf]{background:#f5f0e3;border-color:#dfc592;color:#77421f}
+small{display:block;color:var(--muted);margin-top:3px}
+footer{padding:18px 0 32px;border-top:1px solid var(--line);justify-content:space-between}
+[hidden]{display:none!important}
+@media(max-width:790px){
+.layout{display:block}aside{position:static;margin:0 0 22px}aside a{display:inline-block;padding:5px 14px 5px 0}
+aside p{margin-top:8px;padding:8px 0}nav{gap:.9rem}nav a:first-child{flex:1 0 100%}
+.hero{padding:22px 0}svg{width:18vw}header p{font-size:.95rem}
+input{flex-basis:100%}button{font-size:.93rem;padding:.64rem .83rem}
+#tree>details>summary{padding:15px 12px;font-size:1.35rem}
+details>div{padding:0 6px 4px 13px}li a{padding:.75rem}
+}
+</style>
+</head>
+<body id="top">
+<header><div>
+<nav aria-label="Main"><a href="index.html">Living Maps</a><a href="showcase/">Showcase</a><a href="labs/">Labs</a><a href="handbook/">Handbook</a></nav>
+<div class="hero"><div><h1>Sitemap</h1><p>338 pages of places, walks, experiments and field notes.</p></div>
+<svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor">
+<circle cx="60" cy="60" r="44"/><circle cx="60" cy="60" r="41" stroke-dasharray="1 4.36" stroke-width="3"/>
+<path d="M29 29l62 62M91 29L29 91M5 60h110M60 5v110" opacity=".7"/>
+<path d="M60 4L69 51L116 60L69 69L60 116L51 69L4 60L51 51Z" fill="#163e3e"/>
+<path d="M60 4v56l9-9zM116 60H60l9 9zM60 116V60l-9 9zM4 60H60l-9-9z" fill="currentColor"/><circle cx="60" cy="60" r="6" fill="#163e3e"/>
+</svg></div></div></header>
+<main>
+<div id="controls" hidden>
+<label for="search">Find a page</label>
+<div class="row"><input id="search" type="search" placeholder="Try Alderwick, Wave 8 or lighting" autocomplete="off"><button id="clear">Clear</button><button id="expand">Expand all</button><button id="fold">Collapse all</button></div>
+</div>
+<p role="status" id="status">Open a section to see its links.</p>
+<div class="layout">
+<aside aria-label="Jump to section"><strong>Collections</strong><a href="#showcase">Showcase</a><a href="#labs">Labs &amp; map history</a><a href="#quench">Quench Cut</a><a href="#handbook">Illustrated handbook</a><a href="#experiments">Experiments</a><a href="#phandelver">Phandelver</a><a href="#print">Printable PDFs</a><a href="#site">Site navigation</a>
+<p>Section counts include links to individual chapters, views and printable files. The page total counts each HTML file once.</p></aside>
+<div id="tree">
+<details id="showcase" open><summary><span>Showcase</span> <b>71</b></summary><div><ul><li><a data-page href="showcase/index.html"><span>Explore Living Maps</span></a></li>
+<li><a data-page href="showcase/visit/index.html"><span>The rising river</span></a></li>
+<li><a data-page href="showcase/credits/index.html"><span>Sources and credits</span></a></li>
+<li><a data-page href="showcase/explore/index.html"><span>All examples</span></a></li>
+<li><a data-page href="showcase/development/index.html"><span>Development</span></a></li>
+</ul>
+<details id="worlds"><summary><span>Worlds &amp; places</span> <b>40</b></summary><div><ul><li><a data-page href="showcase/worlds/index.html"><span>All worlds</span></a></li>
+<li><a data-page href="showcase/worlds/alder-bridge/index.html"><span>Alder Bridge</span></a></li>
+<li><a data-page href="showcase/worlds/alderbreak-pass/index.html"><span>Alderbreak Pass</span></a></li>
+<li><a data-page href="showcase/worlds/alderbreak/index.html"><span>Alderbreak</span></a></li>
+<li><a data-page href="showcase/worlds/alderwick/index.html"><span>Alderwick</span></a></li>
+<li><a data-page href="showcase/worlds/aureleaf/index.html"><span>Aureleaf</span></a></li>
+<li><a data-page href="showcase/worlds/banks/index.html"><span>Banks</span></a></li>
+<li><a data-page href="showcase/worlds/basalt-rise/index.html"><span>Basalt Rise</span></a></li>
+<li><a data-page href="showcase/worlds/brinewick/index.html"><span>Brinewick</span></a></li>
+<li><a data-page href="showcase/worlds/caddow-stair/index.html"><span>Caddow Stair</span></a></li>
+<li><a data-page href="showcase/worlds/cairn-orchard/index.html"><span>Cairn Orchard</span></a></li>
+<li><a data-page href="showcase/worlds/cinderdeep/index.html"><span>Cinderdeep</span></a></li>
+<li><a data-page href="showcase/worlds/crooked-street/index.html"><span>Crooked Street</span></a></li>
+<li><a data-page href="showcase/worlds/ebbany/index.html"><span>Ebbany</span></a></li>
+<li><a data-page href="showcase/worlds/hayloft/index.html"><span>Hayloft</span></a></li>
+<li><a data-page href="showcase/worlds/larkweir/index.html"><span>Larkweir</span></a></li>
+<li><a data-page href="showcase/worlds/mallow-eyot/index.html"><span>Mallow Eyot</span></a></li>
+<li><a data-page href="showcase/worlds/mallow-fold/index.html"><span>Mallow Fold</span></a></li>
+<li><a data-page href="showcase/worlds/meadow/index.html"><span>Meadow</span></a></li>
+<li><a data-page href="showcase/worlds/mill-reach/index.html"><span>Mill Reach</span></a></li>
+<li><a data-page href="showcase/worlds/plaitwater/index.html"><span>Plaitwater</span></a></li>
+<li><a data-page href="showcase/worlds/reed-glass/index.html"><span>Reed Glass</span></a></li>
+<li><a data-page href="showcase/worlds/reedmouth/index.html"><span>Reedmouth</span></a></li>
+<li><a data-page href="showcase/worlds/rime-pass/index.html"><span>Rime Pass</span></a></li>
+<li><a data-page href="showcase/worlds/rookwood/index.html"><span>Rookwood</span></a></li>
+<li><a data-page href="showcase/worlds/sable-hook/index.html"><span>Sable Hook</span></a></li>
+<li><a data-page href="showcase/worlds/sallow-hythe/index.html"><span>Sallow Hythe</span></a></li>
+<li><a data-page href="showcase/worlds/sallowmouth/index.html"><span>Sallowmouth</span></a></li>
+<li><a data-page href="showcase/worlds/saltwake/index.html"><span>Saltwake</span></a></li>
+<li><a data-page href="showcase/worlds/sarrow-pan/index.html"><span>Sarrow Pan</span></a></li>
+<li><a data-page href="showcase/worlds/skarnholt/index.html"><span>Skarnholt</span></a></li>
+<li><a data-page href="showcase/worlds/sledge-hook/index.html"><span>Sledge Hook</span></a></li>
+<li><a data-page href="showcase/worlds/taper-hollow/index.html"><span>Taper Hollow</span></a></li>
+<li><a data-page href="showcase/worlds/tessaret/index.html"><span>Tessaret</span></a></li>
+<li><a data-page href="showcase/worlds/thrennet/index.html"><span>Thrennet</span></a></li>
+<li><a data-page href="showcase/worlds/tidevault/index.html"><span>Tidevault</span></a></li>
+<li><a data-page href="showcase/worlds/vashel/index.html"><span>Vashel</span></a></li>
+<li><a data-page href="showcase/worlds/vashtrey-cleft/index.html"><span>Vashtrey Cleft</span></a></li>
+<li><a data-page href="showcase/worlds/windbough/index.html"><span>Windbough</span></a></li>
+<li><a data-page href="showcase/worlds/ysolm/index.html"><span>Ysolm</span></a></li>
+</ul>
+</div></details>
+<details id="capabilities"><summary><span>What the engine can do</span> <b>13</b></summary><div><ul><li><a data-page href="showcase/capabilities/index.html"><span>All capabilities</span></a></li>
+<li><a data-page href="showcase/capabilities/architecture-and-interiors/index.html"><span>Architecture and interiors</span></a></li>
+<li><a data-page href="showcase/capabilities/at-the-table/index.html"><span>At the table</span></a></li>
+<li><a data-page href="showcase/capabilities/editing-and-saving/index.html"><span>Editing and saving</span></a></li>
+<li><a data-page href="showcase/capabilities/growing-settlements/index.html"><span>Growing settlements</span></a></li>
+<li><a data-page href="showcase/capabilities/landscape-and-terrain/index.html"><span>Landscape and terrain</span></a></li>
+<li><a data-page href="showcase/capabilities/light-and-weather/index.html"><span>Light and weather</span></a></li>
+<li><a data-page href="showcase/capabilities/map-to-street/index.html"><span>Map to street</span></a></li>
+<li><a data-page href="showcase/capabilities/models-and-export/index.html"><span>Models and export</span></a></li>
+<li><a data-page href="showcase/capabilities/motion-and-mechanisms/index.html"><span>Motion and mechanisms</span></a></li>
+<li><a data-page href="showcase/capabilities/testing-the-tools/index.html"><span>Testing the tools</span></a></li>
+<li><a data-page href="showcase/capabilities/walking-and-wayfinding/index.html"><span>Walking and wayfinding</span></a></li>
+<li><a data-page href="showcase/capabilities/water-and-tides/index.html"><span>Water and tides</span></a></li>
+</ul>
+</div></details>
+<details id="outputs"><summary><span>Maps, walks &amp; other outputs</span> <b>13</b></summary><div><ul><li><a data-page href="showcase/outputs/index.html"><span>All outputs</span></a></li>
+<li><a data-page href="showcase/outputs/3d-models/index.html"><span>3D models</span></a></li>
+<li><a data-page href="showcase/outputs/bird-s-eye-views/index.html"><span>Bird’s-eye views</span></a></li>
+<li><a data-page href="showcase/outputs/directional-sound/index.html"><span>Directional sound</span></a></li>
+<li><a data-page href="showcase/outputs/editable-files/index.html"><span>Editable files</span></a></li>
+<li><a data-page href="showcase/outputs/films/index.html"><span>Films</span></a></li>
+<li><a data-page href="showcase/outputs/floor-plans/index.html"><span>Floor plans</span></a></li>
+<li><a data-page href="showcase/outputs/guided-routes/index.html"><span>Guided routes</span></a></li>
+<li><a data-page href="showcase/outputs/illustrated-maps/index.html"><span>Illustrated maps</span></a></li>
+<li><a data-page href="showcase/outputs/printable-handouts/index.html"><span>Printable handouts</span></a></li>
+<li><a data-page href="showcase/outputs/stills-and-comparisons/index.html"><span>Stills and comparisons</span></a></li>
+<li><a data-page href="showcase/outputs/studies-and-evidence/index.html"><span>Studies and evidence</span></a></li>
+<li><a data-page href="showcase/outputs/walks/index.html"><span>Walks</span></a></li>
+</ul>
+</div></details>
+</div></details>
+<details id="labs"><summary><span>Labs &amp; map history</span> <b>177</b></summary><div><ul><li><a data-page href="labs/index.html"><span>Living Maps Labs</span></a></li>
+<li><a data-page href="labs/progress/index.html"><span>Places and atmosphere</span></a></li>
+<li><a data-page href="labs/fieldbook/index.html"><span>Fieldbook</span></a></li>
+<li><a data-page href="labs/nightfall/index.html"><span>Nightfall · The last star of Saltwake</span></a></li>
+<li><a data-page href="labs/nightfall/walk.html"><span>Walk through Saltwake</span></a></li>
+</ul>
+<details id="waves"><summary><span>Waves · From Alderbreak to Riverlands</span> <b>21</b></summary><div><details id="wave2"><summary><span>Wave 2 · Alderbreak Pass</span> <b>5</b></summary><div><ul><li><a data-page href="labs/waves/bell-gate/index.html"><span>Rain on the Bell Gate</span><small>Alderbreak Pass</small></a></li>
+<li><a data-page href="labs/waves/crooked-street/index.html"><span>The Crooked Street</span><small>Crooked Street</small></a></li>
+<li><a data-page href="labs/waves/geology/index.html"><span>Stone and slope</span><small>Alderbreak Pass</small></a></li>
+<li><a data-page href="labs/waves/ravine/index.html"><span>The planted ravine</span><small>Alderbreak Pass</small></a></li>
+<li><a data-page href="labs/waves/three-halls/index.html"><span>Three Halls</span><small>Alderbreak Pass</small></a></li>
+</ul>
+</div></details>
+<details id="wave3"><summary><span>Wave 3 · Buildings and settlements</span> <b>8</b></summary><div><ul><li><a data-page href="labs/waves/alder-exchange/index.html"><span>The Alder Exchange</span><small>Alderbreak</small></a></li>
+<li><a data-page href="labs/waves/building-editor/index.html"><span>The Brass Finch</span><small>Alderbreak</small></a></li>
+<li><a data-page href="labs/waves/crossing/index.html"><span>Alderbreak Pass</span><small>The crossing</small></a></li>
+<li><a data-page href="labs/waves/lantern-stair/index.html"><span>The Lantern Stair</span><small>Alderbreak</small></a></li>
+<li><a data-page href="labs/waves/seven-halls/compare.html"><span>Compare seven halls</span></a></li>
+<li><a data-page href="labs/waves/seven-halls/index.html"><span>Seven Halls</span><small>Alderbreak Pass</small></a></li>
+<li><a data-page href="labs/waves/transfer/index.html"><span>Alderbreak in Blender</span><small>Alderbreak Pass</small></a></li>
+<li><a data-page href="labs/waves/transfer/inspect.html"><span>Inspect the Alderbreak export</span></a></li>
+</ul>
+</div></details>
+<details id="wave4"><summary><span>Wave 4 · The Loom Market</span> <b>1</b></summary><div><ul><li><a data-page href="labs/waves/loom-market/index.html"><span>The Loom Market</span><small>Alderbreak</small></a></li>
+</ul>
+</div></details>
+<details id="wave5"><summary><span>Wave 5 · Three Crossings</span> <b>1</b></summary><div><ul><li><a data-page href="labs/waves/crossings/index.html"><span>Three Crossings</span><small>Aureleaf, Cinderdeep and Brinewick</small></a></li>
+</ul>
+</div></details>
+<details id="wave6"><summary><span>Waves 6–10 · Riverlands</span> <b>6</b></summary><div><ul><li><a data-page href="labs/waves/riverlands/index.html"><span>Riverlands</span><small>Windbough, Basalt Rise, Reedmouth and Tidevault</small></a></li>
+<li><a data-view href="labs/waves/riverlands/index.html?wave=6&amp;world=port&amp;view=high"><span>Wave 6 · Terrain shapes the town</span></a></li>
+<li><a data-view href="labs/waves/riverlands/index.html?wave=7&amp;world=canopy&amp;view=bridge&amp;weather=rain"><span>Wave 7 · Surfaces tell the weather</span></a></li>
+<li><a data-view href="labs/waves/riverlands/index.html?wave=8&amp;world=canopy&amp;view=door&amp;bank=east&amp;weather=clearing"><span>Wave 8 · Architecture shapes the skyline</span></a></li>
+<li><a data-view href="labs/waves/riverlands/index.html?wave=9&amp;world=canopy&amp;view=lift&amp;level=1&amp;weather=dusk"><span>Wave 9 · Connected vertical districts</span></a></li>
+<li><a data-view href="labs/waves/riverlands/index.html?wave=10&amp;world=port&amp;view=high&amp;tide=high&amp;weather=rain"><span>Wave 10 · A changing river city</span></a></li>
+</ul>
+</div></details>
+</div></details>
+<details id="editions"><summary><span>Lab editions by place</span> <b>151</b></summary><div><details><summary><span>Alderwick</span> <b>51</b></summary><div><ul><li><a data-page href="labs/afterlight/compass/alderwick.html"><span>Alderwick · Afterlight · Compass</span></a></li>
+<li><a data-page href="labs/afterlight/gazetteer/alderwick.html"><span>Alderwick · Afterlight · Gazetteer</span></a></li>
+<li><a data-page href="labs/afterlight/lantern/alderwick.html"><span>Alderwick · Afterlight · Lantern</span></a></li>
+<li><a data-page href="labs/ale/lantern/alderwick.html"><span>Alderwick · Ale · Lantern</span></a></li>
+<li><a data-page href="labs/arrival/alderwick.html"><span>Alderwick · Arrival</span></a></li>
+<li><a data-page href="labs/atelier/lantern/alderwick.html"><span>Alderwick · Atelier · Lantern</span></a></li>
+<li><a data-page href="labs/banquet/lantern/alderwick.html"><span>Alderwick · Banquet · Lantern</span></a></li>
+<li><a data-page href="labs/book/lantern/alderwick.html"><span>Alderwick · Book · Lantern</span></a></li>
+<li><a data-page href="labs/brook/alderwick.html"><span>Alderwick · Brook</span></a></li>
+<li><a data-page href="labs/candle/lantern/alderwick.html"><span>Alderwick · Candle · Lantern</span></a></li>
+<li><a data-page href="labs/copper/lantern/alderwick.html"><span>Alderwick · Copper · Lantern</span></a></li>
+<li><a data-page href="labs/crossroads/compass/alderwick.html"><span>Alderwick · Crossroads · Compass</span></a></li>
+<li><a data-page href="labs/crossroads/gazetteer/alderwick.html"><span>Alderwick · Crossroads · Gazetteer</span></a></li>
+<li><a data-page href="labs/crossroads/lantern/alderwick.html"><span>Alderwick · Crossroads · Lantern</span></a></li>
+<li><a data-page href="labs/dew/lantern/alderwick.html"><span>Alderwick · Dew · Lantern</span></a></li>
+<li><a data-page href="labs/dyers/lantern/alderwick.html"><span>Alderwick · Dyers · Lantern</span></a></li>
+<li><a data-page href="labs/embers/lantern/alderwick.html"><span>Alderwick · Embers · Lantern</span></a></li>
+<li><a data-page href="labs/fair/lantern/alderwick.html"><span>Alderwick · Fair · Lantern</span></a></li>
+<li><a data-page href="labs/feast/lantern/alderwick.html"><span>Alderwick · Feast · Lantern</span></a></li>
+<li><a data-page href="labs/firstlight/lantern/alderwick.html"><span>Alderwick · Firstlight · Lantern</span></a></li>
+<li><a data-page href="labs/guild/lantern/alderwick.html"><span>Alderwick · Guild · Lantern</span></a></li>
+<li><a data-page href="labs/guildhall/lantern/alderwick.html"><span>Alderwick · Guildhall · Lantern</span></a></li>
+<li><a data-page href="labs/hostelry/lantern/alderwick.html"><span>Alderwick · Hostelry · Lantern</span></a></li>
+<li><a data-page href="labs/landfall/compass/alderwick.html"><span>Alderwick · Landfall · Compass</span></a></li>
+<li><a data-page href="labs/landfall/gazetteer/alderwick.html"><span>Alderwick · Landfall · Gazetteer</span></a></li>
+<li><a data-page href="labs/landfall/lantern/alderwick.html"><span>Alderwick · Landfall · Lantern</span></a></li>
+<li><a data-page href="labs/marks/lantern/alderwick.html"><span>Alderwick · Marks · Lantern</span></a></li>
+<li><a data-page href="labs/mill-reach/alderwick.html"><span>Alderwick · Mill Reach</span></a></li>
+<li><a data-page href="labs/mullion/lantern/alderwick.html"><span>Alderwick · Mullion · Lantern</span></a></li>
+<li><a data-page href="labs/orchard-camera/alderwick.html"><span>Alderwick · Orchard camera</span></a></li>
+<li><a data-page href="labs/passage/alderwick.html"><span>Alderwick · Passage</span></a></li>
+<li><a data-page href="labs/pilgrim/lantern/alderwick.html"><span>Alderwick · Pilgrim · Lantern</span></a></li>
+<li><a data-page href="labs/printroom/lantern/alderwick.html"><span>Alderwick · Printroom · Lantern</span></a></li>
+<li><a data-page href="labs/printshop/lantern/alderwick.html"><span>Alderwick · Printshop · Lantern</span></a></li>
+<li><a data-page href="labs/prospect/lantern/alderwick.html"><span>Alderwick · Prospect · Lantern</span></a></li>
+<li><a data-page href="labs/quarters/lantern/alderwick.html"><span>Alderwick · Quarters · Lantern</span></a></li>
+<li><a data-page href="labs/quicklight/alderwick.html"><span>Alderwick · Quicklight</span></a></li>
+<li><a data-page href="labs/riverlight/alderwick.html"><span>Alderwick · Riverlight</span></a></li>
+<li><a data-page href="labs/sallow-hythe/lantern/alderwick.html"><span>Alderwick · Sallow Hythe · Lantern</span></a></li>
+<li><a data-page href="labs/snowline/alderwick.html"><span>Alderwick · Snowline</span></a></li>
+<li><a data-page href="labs/ux-studio/compass/alderwick.html"><span>Alderwick · Studio layouts · Compass</span></a></li>
+<li><a data-page href="labs/ux-studio/gazetteer/alderwick.html"><span>Alderwick · Studio layouts · Gazetteer</span></a></li>
+<li><a data-page href="labs/ux-studio/lantern/alderwick.html"><span>Alderwick · Studio layouts · Lantern</span></a></li>
+<li><a data-page href="labs/sunshine/lantern/alderwick.html"><span>Alderwick · Sunshine · Lantern</span></a></li>
+<li><a data-page href="labs/tabletop/lantern/alderwick.html"><span>Alderwick · Tabletop · Lantern</span></a></li>
+<li><a data-page href="labs/tailor/lantern/alderwick.html"><span>Alderwick · Tailor · Lantern</span></a></li>
+<li><a data-page href="labs/threshold/alderwick.html"><span>Alderwick · Threshold</span></a></li>
+<li><a data-page href="labs/watermill/lantern/alderwick.html"><span>Alderwick · Watermill · Lantern</span></a></li>
+<li><a data-page href="labs/waymark/alderwick.html"><span>Alderwick · Waymark</span></a></li>
+<li><a data-page href="labs/weaver/lantern/alderwick.html"><span>Alderwick · Weaver · Lantern</span></a></li>
+<li><a data-page href="labs/workbench/alderwick.html"><span>Alderwick · Workbench</span></a></li>
+</ul>
+</div></details>
+<details><summary><span>Banks</span> <b>4</b></summary><div><ul><li><a data-page href="labs/brook/banks.html"><span>Banks · Brook</span></a></li>
+<li><a data-page href="labs/cinder/banks.html"><span>Banks · Cinder</span></a></li>
+<li><a data-page href="labs/lantern/banks.html"><span>Banks · Lantern</span></a></li>
+<li><a data-page href="labs/craft/banks.html"><span>Banks · Lantern Craft</span></a></li>
+</ul>
+</div></details>
+<details><summary><span>Hayloft</span> <b>3</b></summary><div><ul><li><a data-page href="labs/brook/dry.html"><span>Hayloft · Brook</span></a></li>
+<li><a data-page href="labs/cinder/dry.html"><span>Hayloft · Cinder</span></a></li>
+<li><a data-page href="labs/lantern/dry.html"><span>Hayloft · Lantern</span></a></li>
+</ul>
+</div></details>
+<details><summary><span>Larkweir</span> <b>1</b></summary><div><ul><li><a data-page href="labs/heron-hook/index.html"><span>Larkweir · Heron &amp; Hook · Lantern</span></a></li>
+</ul>
+</div></details>
+<details><summary><span>Mallow Fold</span> <b>6</b></summary><div><ul><li><a data-page href="labs/harvest/lantern/downs.html"><span>Mallow Fold · Harvest · Lantern</span></a></li>
+<li><a data-page href="labs/landfall/lantern/downs.html"><span>Mallow Fold · Landfall · Lantern</span></a></li>
+<li><a data-page href="labs/meadow/lantern/downs.html"><span>Mallow Fold · Meadow · Lantern</span></a></li>
+<li><a data-page href="labs/orchard-camera/downs.html"><span>Mallow Fold · Orchard camera</span></a></li>
+<li><a data-page href="labs/sheaf/lantern/downs.html"><span>Mallow Fold · Sheaf · Lantern</span></a></li>
+<li><a data-page href="labs/watch/lantern/downs.html"><span>Mallow Fold · Watch · Lantern</span></a></li>
+</ul>
+</div></details>
+<details><summary><span>Meadow</span> <b>3</b></summary><div><ul><li><a data-page href="labs/brook/clearing.html"><span>Meadow · Brook</span></a></li>
+<li><a data-page href="labs/cinder/clearing.html"><span>Meadow · Cinder</span></a></li>
+<li><a data-page href="labs/lantern/clearing.html"><span>Meadow · Lantern</span></a></li>
+</ul>
+</div></details>
+<details><summary><span>Mill Reach</span> <b>31</b></summary><div><ul><li><a data-page href="labs/afterlight/compass/bridge.html"><span>Mill Reach · Afterlight · Compass</span></a></li>
+<li><a data-page href="labs/afterlight/gazetteer/bridge.html"><span>Mill Reach · Afterlight · Gazetteer</span></a></li>
+<li><a data-page href="labs/afterlight/lantern/bridge.html"><span>Mill Reach · Afterlight · Lantern</span></a></li>
+<li><a data-page href="labs/arrival/bridge.html"><span>Mill Reach · Arrival</span></a></li>
+<li><a data-page href="labs/brook/bridge.html"><span>Mill Reach · Brook</span></a></li>
+<li><a data-page href="labs/cinder/bridge.html"><span>Mill Reach · Cinder</span></a></li>
+<li><a data-page href="labs/crossing/lantern/bridge.html"><span>Mill Reach · Crossing · Lantern</span></a></li>
+<li><a data-page href="labs/crossroads/compass/bridge.html"><span>Mill Reach · Crossroads · Compass</span></a></li>
+<li><a data-page href="labs/crossroads/gazetteer/bridge.html"><span>Mill Reach · Crossroads · Gazetteer</span></a></li>
+<li><a data-page href="labs/crossroads/lantern/bridge.html"><span>Mill Reach · Crossroads · Lantern</span></a></li>
+<li><a data-page href="labs/cutwater/lantern/bridge.html"><span>Mill Reach · Cutwater · Lantern</span></a></li>
+<li><a data-page href="labs/first/lantern/bridge.html"><span>Mill Reach · First · Lantern</span></a></li>
+<li><a data-page href="labs/freshet/lantern/bridge.html"><span>Mill Reach · Freshet · Lantern</span></a></li>
+<li><a data-page href="labs/landfall/compass/bridge.html"><span>Mill Reach · Landfall · Compass</span></a></li>
+<li><a data-page href="labs/landfall/gazetteer/bridge.html"><span>Mill Reach · Landfall · Gazetteer</span></a></li>
+<li><a data-page href="labs/landfall/lantern/bridge.html"><span>Mill Reach · Landfall · Lantern</span></a></li>
+<li><a data-page href="labs/lantern/bridge.html"><span>Mill Reach · Lantern</span></a></li>
+<li><a data-page href="labs/craft/bridge.html"><span>Mill Reach · Lantern Craft</span></a></li>
+<li><a data-page href="labs/mill-reach/bridge.html"><span>Mill Reach · Mill Reach</span></a></li>
+<li><a data-page href="labs/millpond/lantern/bridge.html"><span>Mill Reach · Millpond · Lantern</span></a></li>
+<li><a data-page href="labs/passage/bridge.html"><span>Mill Reach · Passage</span></a></li>
+<li><a data-page href="labs/quicklight/bridge.html"><span>Mill Reach · Quicklight</span></a></li>
+<li><a data-page href="labs/riverlight/bridge.html"><span>Mill Reach · Riverlight</span></a></li>
+<li><a data-page href="labs/riverstone/lantern/bridge.html"><span>Mill Reach · Riverstone · Lantern</span></a></li>
+<li><a data-page href="labs/snowline/bridge.html"><span>Mill Reach · Snowline</span></a></li>
+<li><a data-page href="labs/ux-studio/compass/bridge.html"><span>Mill Reach · Studio layouts · Compass</span></a></li>
+<li><a data-page href="labs/ux-studio/gazetteer/bridge.html"><span>Mill Reach · Studio layouts · Gazetteer</span></a></li>
+<li><a data-page href="labs/ux-studio/lantern/bridge.html"><span>Mill Reach · Studio layouts · Lantern</span></a></li>
+<li><a data-page href="labs/threshold/bridge.html"><span>Mill Reach · Threshold</span></a></li>
+<li><a data-page href="labs/waymark/bridge.html"><span>Mill Reach · Waymark</span></a></li>
+<li><a data-page href="labs/workbench/bridge.html"><span>Mill Reach · Workbench</span></a></li>
+</ul>
+</div></details>
+<details><summary><span>Reed Glass</span> <b>1</b></summary><div><ul><li><a data-page href="labs/landfall/lantern/reed.html"><span>Reed Glass · Landfall · Lantern</span></a></li>
+</ul>
+</div></details>
+<details><summary><span>Rime Pass</span> <b>20</b></summary><div><ul><li><a data-page href="labs/afterlight/compass/pass.html"><span>Rime Pass · Afterlight · Compass</span></a></li>
+<li><a data-page href="labs/afterlight/gazetteer/pass.html"><span>Rime Pass · Afterlight · Gazetteer</span></a></li>
+<li><a data-page href="labs/afterlight/lantern/pass.html"><span>Rime Pass · Afterlight · Lantern</span></a></li>
+<li><a data-page href="labs/aurora/lantern/pass.html"><span>Rime Pass · Aurora · Lantern</span></a></li>
+<li><a data-page href="labs/crossroads/compass/pass.html"><span>Rime Pass · Crossroads · Compass</span></a></li>
+<li><a data-page href="labs/crossroads/gazetteer/pass.html"><span>Rime Pass · Crossroads · Gazetteer</span></a></li>
+<li><a data-page href="labs/crossroads/lantern/pass.html"><span>Rime Pass · Crossroads · Lantern</span></a></li>
+<li><a data-page href="labs/flurry/lantern/pass.html"><span>Rime Pass · Flurry · Lantern</span></a></li>
+<li><a data-page href="labs/landfall/compass/pass.html"><span>Rime Pass · Landfall · Compass</span></a></li>
+<li><a data-page href="labs/landfall/gazetteer/pass.html"><span>Rime Pass · Landfall · Gazetteer</span></a></li>
+<li><a data-page href="labs/landfall/lantern/pass.html"><span>Rime Pass · Landfall · Lantern</span></a></li>
+<li><a data-page href="labs/polar/lantern/pass.html"><span>Rime Pass · Polar · Lantern</span></a></li>
+<li><a data-page href="labs/snowline/pass.html"><span>Rime Pass · Snowline</span></a></li>
+<li><a data-page href="labs/solstice/lantern/pass.html"><span>Rime Pass · Solstice · Lantern</span></a></li>
+<li><a data-page href="labs/ux-studio/compass/pass.html"><span>Rime Pass · Studio layouts · Compass</span></a></li>
+<li><a data-page href="labs/ux-studio/gazetteer/pass.html"><span>Rime Pass · Studio layouts · Gazetteer</span></a></li>
+<li><a data-page href="labs/ux-studio/lantern/pass.html"><span>Rime Pass · Studio layouts · Lantern</span></a></li>
+<li><a data-page href="labs/threshold/pass.html"><span>Rime Pass · Threshold</span></a></li>
+<li><a data-page href="labs/winterlight/lantern/pass.html"><span>Rime Pass · Winterlight · Lantern</span></a></li>
+<li><a data-page href="labs/wyvern/lantern/pass.html"><span>Rime Pass · Wyvern · Lantern</span></a></li>
+</ul>
+</div></details>
+<details><summary><span>Rookwood</span> <b>15</b></summary><div><ul><li><a data-page href="labs/afterlight/compass/wood.html"><span>Rookwood · Afterlight · Compass</span></a></li>
+<li><a data-page href="labs/afterlight/gazetteer/wood.html"><span>Rookwood · Afterlight · Gazetteer</span></a></li>
+<li><a data-page href="labs/afterlight/lantern/wood.html"><span>Rookwood · Afterlight · Lantern</span></a></li>
+<li><a data-page href="labs/crossroads/compass/wood.html"><span>Rookwood · Crossroads · Compass</span></a></li>
+<li><a data-page href="labs/crossroads/gazetteer/wood.html"><span>Rookwood · Crossroads · Gazetteer</span></a></li>
+<li><a data-page href="labs/crossroads/lantern/wood.html"><span>Rookwood · Crossroads · Lantern</span></a></li>
+<li><a data-page href="labs/folklore/lantern/wood.html"><span>Rookwood · Folklore · Lantern</span></a></li>
+<li><a data-page href="labs/landfall/compass/wood.html"><span>Rookwood · Landfall · Compass</span></a></li>
+<li><a data-page href="labs/landfall/gazetteer/wood.html"><span>Rookwood · Landfall · Gazetteer</span></a></li>
+<li><a data-page href="labs/landfall/lantern/wood.html"><span>Rookwood · Landfall · Lantern</span></a></li>
+<li><a data-page href="labs/snowline/wood.html"><span>Rookwood · Snowline</span></a></li>
+<li><a data-page href="labs/ux-studio/compass/wood.html"><span>Rookwood · Studio layouts · Compass</span></a></li>
+<li><a data-page href="labs/ux-studio/gazetteer/wood.html"><span>Rookwood · Studio layouts · Gazetteer</span></a></li>
+<li><a data-page href="labs/ux-studio/lantern/wood.html"><span>Rookwood · Studio layouts · Lantern</span></a></li>
+<li><a data-page href="labs/threshold/wood.html"><span>Rookwood · Threshold</span></a></li>
+</ul>
+</div></details>
+<details><summary><span>Sable Hook</span> <b>3</b></summary><div><ul><li><a data-page href="labs/harbour/lantern/bend.html"><span>Sable Hook · Harbour · Lantern</span></a></li>
+<li><a data-page href="labs/landfall/lantern/bend.html"><span>Sable Hook · Landfall · Lantern</span></a></li>
+<li><a data-page href="labs/rain/lantern/bend.html"><span>Sable Hook · Rain · Lantern</span></a></li>
+</ul>
+</div></details>
+<details><summary><span>Sallow Hythe</span> <b>3</b></summary><div><ul><li><a data-page href="labs/sallow-hythe/compass/hythe.html"><span>Sallow Hythe · Sallow Hythe · Compass</span></a></li>
+<li><a data-page href="labs/sallow-hythe/gazetteer/hythe.html"><span>Sallow Hythe · Sallow Hythe · Gazetteer</span></a></li>
+<li><a data-page href="labs/sallow-hythe/lantern/hythe.html"><span>Sallow Hythe · Sallow Hythe · Lantern</span></a></li>
+</ul>
+</div></details>
+<details><summary><span>Sledge Hook</span> <b>1</b></summary><div><ul><li><a data-page href="labs/landfall/lantern/alpine.html"><span>Sledge Hook · Landfall · Lantern</span></a></li>
+</ul>
+</div></details>
+<details><summary><span>Taper Hollow</span> <b>9</b></summary><div><ul><li><a data-page href="labs/canopy/lantern/hollow.html"><span>Taper Hollow · Canopy · Lantern</span></a></li>
+<li><a data-page href="labs/catkin/lantern/hollow.html"><span>Taper Hollow · Catkin · Lantern</span></a></li>
+<li><a data-page href="labs/grotto/lantern/hollow.html"><span>Taper Hollow · Grotto · Lantern</span></a></li>
+<li><a data-page href="labs/landfall/lantern/hollow.html"><span>Taper Hollow · Landfall · Lantern</span></a></li>
+<li><a data-page href="labs/orchard-camera/hollow.html"><span>Taper Hollow · Orchard camera</span></a></li>
+<li><a data-page href="labs/orchard/lantern/hollow.html"><span>Taper Hollow · Orchard · Lantern</span></a></li>
+<li><a data-page href="labs/petal/lantern/hollow.html"><span>Taper Hollow · Petal · Lantern</span></a></li>
+<li><a data-page href="labs/roost/lantern/hollow.html"><span>Taper Hollow · Roost · Lantern</span></a></li>
+<li><a data-page href="labs/vault/lantern/hollow.html"><span>Taper Hollow · Vault · Lantern</span></a></li>
+</ul>
+</div></details>
+</div></details>
+</div></details>
+<details id="quench"><summary><span>Quench Cut</span> <b>4</b></summary><div><ul><li><a data-page href="quench-cut/index.html"><span>Quench Cut · The district</span></a></li>
+<li><a data-view href="quench-cut/index.html?wave=11&amp;view=plan"><span>Wave 11 · Ravine streets</span></a></li>
+<li><a data-view href="quench-cut/index.html?wave=12&amp;view=entrance"><span>Wave 12 · Enter the workshop</span></a></li>
+<li><a data-view href="quench-cut/index.html?wave=13&amp;view=bench&amp;lock=1"><span>Wave 13 · Light at the bench</span></a></li>
+</ul>
+</div></details>
+<details id="handbook"><summary><span>Illustrated handbook</span> <b>25</b></summary><div><ul><li><a data-page href="handbook/index.html"><span>First scene to engine</span></a></li>
+</ul>
+<details id="chapters"><summary><span>Read by chapter</span> <b>24</b></summary><div><ul><li><a data-view href="handbook/index.html#chapter-1"><span>1 · How does a browser draw a town?</span></a></li>
+<li><a data-view href="handbook/index.html#chapter-2"><span>2 · What a program knows</span></a></li>
+<li><a data-view href="handbook/index.html#chapter-3"><span>3 · What runs in a browser</span></a></li>
+<li><a data-view href="handbook/index.html#chapter-4"><span>4 · Why graphics need their own vocabulary</span></a></li>
+<li><a data-view href="handbook/index.html#chapter-5"><span>5 · Where is a door?</span></a></li>
+<li><a data-view href="handbook/index.html#chapter-6"><span>6 · How a map makes choices</span></a></li>
+<li><a data-view href="handbook/index.html#chapter-7"><span>7 · How a camera flattens space</span></a></li>
+<li><a data-view href="handbook/index.html#chapter-8"><span>8 · Where the town comes from</span></a></li>
+<li><a data-view href="handbook/index.html#chapter-9"><span>9 · Repeatable variation</span></a></li>
+<li><a data-view href="handbook/index.html#chapter-10"><span>10 · How a rule becomes geometry</span></a></li>
+<li><a data-view href="handbook/index.html#chapter-11"><span>11 · The journey of a triangle</span></a></li>
+<li><a data-view href="handbook/index.html#chapter-12"><span>12 · Material, light and shadow</span></a></li>
+<li><a data-view href="handbook/index.html#chapter-13"><span>13 · What a shader does</span></a></li>
+<li><a data-view href="handbook/index.html#chapter-14"><span>14 · Water, weather and motion</span></a></li>
+<li><a data-view href="handbook/index.html#chapter-15"><span>15 · From input to movement</span></a></li>
+<li><a data-view href="handbook/index.html#chapter-16"><span>16 · What changes during a visit</span></a></li>
+<li><a data-view href="handbook/index.html#chapter-17"><span>17 · What a file can preserve</span></a></li>
+<li><a data-view href="handbook/index.html#chapter-18"><span>18 · Where the time goes</span></a></li>
+<li><a data-view href="handbook/index.html#chapter-19"><span>19 · What quality costs</span></a></li>
+<li><a data-view href="handbook/index.html#chapter-20"><span>20 · What a test can prove</span></a></li>
+<li><a data-view href="handbook/index.html#chapter-21"><span>21 · What makes an engine</span></a></li>
+<li><a data-view href="handbook/index.html#chapter-22"><span>22 · What a plugin can change</span></a></li>
+<li><a data-view href="handbook/index.html#chapter-23"><span>23 · What travels between engines</span></a></li>
+<li><a data-view href="handbook/index.html#chapter-24"><span>24 · Where the software should run</span></a></li>
+</ul>
+</div></details>
+</div></details>
+<details id="experiments"><summary><span>Experiments</span> <b>82</b></summary><div><ul><li><a data-page href="experiments/index.html"><span>Twenty-seven small experiments</span></a></li>
+</ul>
+<details id="three"><summary><span>Three.js</span> <b>24</b></summary><div><details><summary><span>Arriving at Alder Bridge</span> <b>2</b></summary><div><ul><li><a data-page href="experiments/bridge/index.html"><span>Arriving at Alder Bridge</span><small>Study</small></a></li>
+<li><a data-page href="experiments/bridge/live/bridge.html"><span>Arriving at Alder Bridge</span><small>Live · Alder Bridge</small></a></li>
+</ul>
+</div></details>
+<details><summary><span>The current at Alder Bridge</span> <b>2</b></summary><div><ul><li><a data-page href="experiments/current/index.html"><span>The current at Alder Bridge</span><small>Study</small></a></li>
+<li><a data-page href="experiments/current/live/bridge.html"><span>The current at Alder Bridge</span><small>Live · Alder Bridge</small></a></li>
+</ul>
+</div></details>
+<details><summary><span>Point at a roof</span> <b>4</b></summary><div><ul><li><a data-page href="experiments/picking/index.html"><span>Point at a roof</span><small>Study</small></a></li>
+<li><a data-page href="experiments/picking/live/bridge.html"><span>Point at a roof</span><small>Live · Alder Bridge</small></a></li>
+<li><a data-page href="experiments/picking/live/index.html"><span>Point at a roof</span><small>Live view</small></a></li>
+<li><a data-page href="experiments/picking/live/pass.html"><span>Point at a roof</span><small>Live · Rime Pass</small></a></li>
+</ul>
+</div></details>
+<details><summary><span>One plank</span> <b>2</b></summary><div><ul><li><a data-page href="experiments/plank/index.html"><span>One plank</span><small>Study</small></a></li>
+<li><a data-page href="experiments/plank/media/live.html"><span>One plank</span><small>Live view</small></a></li>
+</ul>
+</div></details>
+<details><summary><span>A shoulder against the rail</span> <b>2</b></summary><div><ul><li><a data-page href="experiments/rail/index.html"><span>A shoulder against the rail</span><small>Study</small></a></li>
+<li><a data-page href="experiments/rail/live/index.html"><span>A shoulder against the rail</span><small>Live view</small></a></li>
+</ul>
+</div></details>
+<details><summary><span>The sign of the Rising Sun</span> <b>2</b></summary><div><ul><li><a data-page href="experiments/sign/index.html"><span>The sign of the Rising Sun</span><small>Study</small></a></li>
+<li><a data-page href="experiments/sign/live/index.html"><span>The sign of the Rising Sun</span><small>Live view</small></a></li>
+</ul>
+</div></details>
+<details><summary><span>The wait before the first step</span> <b>2</b></summary><div><ul><li><a data-page href="experiments/startup/index.html"><span>The wait before the first step</span><small>Study</small></a></li>
+<li><a data-page href="experiments/startup/live/index.html"><span>The wait before the first step</span><small>Live view</small></a></li>
+</ul>
+</div></details>
+<details><summary><span>Evening light at the inn</span> <b>2</b></summary><div><ul><li><a data-page href="experiments/supper/index.html"><span>Evening light at the inn</span><small>Study</small></a></li>
+<li><a data-page href="experiments/supper/live/pass.html"><span>Evening light at the inn</span><small>Live · Rime Pass</small></a></li>
+</ul>
+</div></details>
+<details><summary><span>Tracks at the winter gate</span> <b>2</b></summary><div><ul><li><a data-page href="experiments/tracks/index.html"><span>Tracks at the winter gate</span><small>Study</small></a></li>
+<li><a data-page href="experiments/tracks/live/pass.html"><span>Tracks at the winter gate</span><small>Live · Rime Pass</small></a></li>
+</ul>
+</div></details>
+<details><summary><span>A cart on the bridge</span> <b>2</b></summary><div><ul><li><a data-page href="experiments/travelers/index.html"><span>A cart on the bridge</span><small>Study</small></a></li>
+<li><a data-page href="experiments/travelers/live/bridge.html"><span>A cart on the bridge</span><small>Live · Alder Bridge</small></a></li>
+</ul>
+</div></details>
+<details><summary><span>One wind for the valley</span> <b>2</b></summary><div><ul><li><a data-page href="experiments/wind/index.html"><span>One wind for the valley</span><small>Study</small></a></li>
+<li><a data-page href="experiments/wind/live/index.html"><span>One wind for the valley</span><small>Live view</small></a></li>
+</ul>
+</div></details>
+</div></details>
+<details id="babylon"><summary><span>Babylon.js</span> <b>37</b></summary><div><ul><li><a data-page href="experiments/babylon/index.html"><span>Twelve Babylon.js studies</span></a></li>
+</ul>
+<details><summary><span>Cost</span> <b>2</b></summary><div><ul><li><a data-page href="experiments/babylon/cost/index.html"><span>Cost</span><small>Study</small></a></li>
+<li><a data-page href="experiments/babylon/cost/live.html"><span>Cost</span><small>Live view</small></a></li>
+</ul>
+</div></details>
+<details><summary><span>Crossing</span> <b>3</b></summary><div><ul><li><a data-page href="experiments/babylon/crossing/index.html"><span>Crossing</span><small>Study</small></a></li>
+<li><a data-page href="experiments/babylon/crossing/live.html"><span>Crossing</span><small>Live view</small></a></li>
+<li><a data-page href="experiments/babylon/crossing/paper.html"><span>Crossing on paper</span><small>Print</small></a></li>
+</ul>
+</div></details>
+<details><summary><span>Dials</span> <b>3</b></summary><div><ul><li><a data-page href="experiments/babylon/dials/index.html"><span>Dials</span><small>Study</small></a></li>
+<li><a data-page href="experiments/babylon/dials/live.html"><span>Dials</span><small>Live view</small></a></li>
+<li><a data-page href="experiments/babylon/dials/paper.html"><span>Three bridges from one recipe</span><small>Print</small></a></li>
+</ul>
+</div></details>
+<details><summary><span>Gate</span> <b>3</b></summary><div><ul><li><a data-page href="experiments/babylon/gate/index.html"><span>Gate</span><small>Study</small></a></li>
+<li><a data-page href="experiments/babylon/gate/live.html"><span>Gate</span><small>Live view</small></a></li>
+<li><a data-page href="experiments/babylon/gate/paper.html"><span>Ten people, one bar</span><small>Print</small></a></li>
+</ul>
+</div></details>
+<details><summary><span>Listen</span> <b>3</b></summary><div><ul><li><a data-page href="experiments/babylon/listen/index.html"><span>Listen</span><small>Study</small></a></li>
+<li><a data-page href="experiments/babylon/listen/live.html"><span>Listen</span><small>Live view</small></a></li>
+<li><a data-page href="experiments/babylon/listen/paper.html"><span>What do we hear?</span><small>Print</small></a></li>
+</ul>
+</div></details>
+<details><summary><span>Miniature</span> <b>3</b></summary><div><ul><li><a data-page href="experiments/babylon/miniature/index.html"><span>Miniature</span><small>Study</small></a></li>
+<li><a data-page href="experiments/babylon/miniature/live.html"><span>Miniature</span><small>Live view</small></a></li>
+<li><a data-page href="experiments/babylon/miniature/paper.html"><span>Alder Bridge, the mat</span><small>Print</small></a></li>
+</ul>
+</div></details>
+<details><summary><span>Mist</span> <b>3</b></summary><div><ul><li><a data-page href="experiments/babylon/mist/index.html"><span>Mist</span><small>Study</small></a></li>
+<li><a data-page href="experiments/babylon/mist/live.html"><span>Mist</span><small>Live view</small></a></li>
+<li><a data-page href="experiments/babylon/mist/paper.html"><span>Dawn at Alder Bridge</span><small>Print</small></a></li>
+</ul>
+</div></details>
+<details><summary><span>Night</span> <b>3</b></summary><div><ul><li><a data-page href="experiments/babylon/night/index.html"><span>Night</span><small>Study</small></a></li>
+<li><a data-page href="experiments/babylon/night/live.html"><span>Night</span><small>Live view</small></a></li>
+<li><a data-page href="experiments/babylon/night/paper.html"><span>Alderwick after dark</span><small>Print</small></a></li>
+</ul>
+</div></details>
+<details><summary><span>Shoulder</span> <b>3</b></summary><div><ul><li><a data-page href="experiments/babylon/shoulder/index.html"><span>Shoulder</span><small>Study</small></a></li>
+<li><a data-page href="experiments/babylon/shoulder/live.html"><span>Shoulder</span><small>Live view</small></a></li>
+<li><a data-page href="experiments/babylon/shoulder/paper.html"><span>Three ways to meet a rail</span><small>Print</small></a></li>
+</ul>
+</div></details>
+<details><summary><span>Unfold</span> <b>4</b></summary><div><ul><li><a data-page href="experiments/babylon/unfold/index.html"><span>Unfold</span><small>Study</small></a></li>
+<li><a data-page href="experiments/babylon/unfold/live.html"><span>Unfold</span><small>Live view</small></a></li>
+<li><a data-page href="experiments/babylon/unfold/paper.html"><span>Unfold, a flip card</span><small>Print</small></a></li>
+<li><a data-page href="experiments/babylon/unfold/strip.html"><span>Unfold · Flip card strip</span></a></li>
+</ul>
+</div></details>
+<details><summary><span>Window</span> <b>3</b></summary><div><ul><li><a data-page href="experiments/babylon/window/index.html"><span>Window</span><small>Study</small></a></li>
+<li><a data-page href="experiments/babylon/window/live.html"><span>Window</span><small>Live view</small></a></li>
+<li><a data-page href="experiments/babylon/window/paper.html"><span>Ten minutes to five</span><small>Print</small></a></li>
+</ul>
+</div></details>
+<details><summary><span>Wreck</span> <b>3</b></summary><div><ul><li><a data-page href="experiments/babylon/wreck/index.html"><span>Wreck</span><small>Study</small></a></li>
+<li><a data-page href="experiments/babylon/wreck/live.html"><span>Wreck</span><small>Live view</small></a></li>
+<li><a data-page href="experiments/babylon/wreck/paper.html"><span>The cart on Alder Bridge</span><small>Print</small></a></li>
+</ul>
+</div></details>
+</div></details>
+<details id="stories"><summary><span>Strangers, Table &amp; Year</span> <b>20</b></summary><div><details><summary><span>Strangers</span> <b>16</b></summary><div><ul><li><a data-page href="experiments/strangers/index.html"><span>Strangers</span><small>Study</small></a></li>
+<li><a data-page href="experiments/strangers/caddow-stair.html"><span>Caddow Stair</span><small>Map</small></a></li>
+<li><a data-page href="experiments/strangers/ebbany.html"><span>Ebbany</span><small>Map</small></a></li>
+<li><a data-page href="experiments/strangers/mallow-eyot.html"><span>Mallow Eyot</span><small>Map</small></a></li>
+<li><a data-page href="experiments/strangers/paper-ebbany.html"><span>Ebbany · a sheet for players</span><small>Print</small></a></li>
+<li><a data-page href="experiments/strangers/paper-sallowmouth.html"><span>Sallowmouth · a sheet for players</span><small>Print</small></a></li>
+<li><a data-page href="experiments/strangers/paper-sarrow-pan.html"><span>Sarrow Pan · a sheet for players</span><small>Print</small></a></li>
+<li><a data-page href="experiments/strangers/plaitwater.html"><span>Plaitwater</span><small>Map</small></a></li>
+<li><a data-page href="experiments/strangers/sallowmouth.html"><span>Sallowmouth</span><small>Map</small></a></li>
+<li><a data-page href="experiments/strangers/sarrow-pan.html"><span>Sarrow Pan</span><small>Map</small></a></li>
+<li><a data-page href="experiments/strangers/skarnholt.html"><span>Skarnholt</span><small>Map</small></a></li>
+<li><a data-page href="experiments/strangers/tessaret.html"><span>Tessaret</span><small>Map</small></a></li>
+<li><a data-page href="experiments/strangers/thrennet.html"><span>Thrennet</span><small>Map</small></a></li>
+<li><a data-page href="experiments/strangers/vashel.html"><span>Vashel</span><small>Map</small></a></li>
+<li><a data-page href="experiments/strangers/vashtrey-cleft.html"><span>Vashtrey Cleft</span><small>Map</small></a></li>
+<li><a data-page href="experiments/strangers/ysolm.html"><span>Ysolm</span><small>Map</small></a></li>
+</ul>
+</div></details>
+<details><summary><span>Table</span> <b>1</b></summary><div><ul><li><a data-page href="experiments/table/index.html"><span>Table</span><small>Study</small></a></li>
+</ul>
+</div></details>
+<details><summary><span>Year</span> <b>3</b></summary><div><ul><li><a data-page href="experiments/year/index.html"><span>Year</span><small>Study</small></a></li>
+<li><a data-page href="experiments/year/live.html"><span>Year</span><small>Live view</small></a></li>
+<li><a data-page href="experiments/year/paper.html"><span>What has changed since we were last here? · Alderwick</span><small>Print</small></a></li>
+</ul>
+</div></details>
+</div></details>
+</div></details>
+<details id="phandelver"><summary><span>Phandelver</span> <b>9</b></summary><div><ul><li><a data-page href="phandelver/index.html"><span>Phandelver · Collection</span></a></li>
+<li><a data-page href="phandelver/conyberry.html"><span>Conyberry</span><small>Cinder</small></a></li>
+<li><a data-page href="phandelver/cragmaw-castle-first.html"><span>Cragmaw Castle</span><small>Cinder · first survey</small></a></li>
+<li><a data-page href="phandelver/cragmaw-castle-second.html"><span>Cragmaw Castle</span><small>Cinder · second survey</small></a></li>
+<li><a data-page href="phandelver/cragmaw-castle.html"><span>Cragmaw Castle</span><small>Cinder</small></a></li>
+<li><a data-page href="phandelver/old-owl-well-first.html"><span>Old Owl Well</span><small>Cinder · first survey</small></a></li>
+<li><a data-page href="phandelver/old-owl-well.html"><span>Old Owl Well</span><small>Cinder</small></a></li>
+<li><a data-page href="phandelver/phandalin.html"><span>Phandalin</span><small>District preview</small></a></li>
+<li><a data-page href="phandelver/thundertree.html"><span>Thundertree</span><small>Cinder</small></a></li>
+</ul>
+</div></details>
+<details id="print"><summary><span>Printable PDFs</span> <b>7</b></summary><div><ul><li><a data-pdf href="experiments/babylon/miniature/files/alder-bridge-mat.pdf"><span>Alder Bridge · Table mat</span><small>PDF</small></a></li>
+<li><a data-pdf href="experiments/bridge/print/matching-test-A4.pdf"><span>Matching test · A4</span><small>PDF</small></a></li>
+<li><a data-pdf href="experiments/bridge/print/travelers-sketch-2xA4.pdf"><span>Traveler’s sketch · Two A4 sheets</span><small>PDF</small></a></li>
+<li><a data-pdf href="experiments/bridge/print/travelers-sketch-A3.pdf"><span>Traveler’s sketch · A3</span><small>PDF</small></a></li>
+<li><a data-pdf href="experiments/tracks/print/winter-gate-first-light-A4.pdf"><span>Winter Gate at first light · A4</span><small>PDF</small></a></li>
+<li><a data-pdf href="experiments/tracks/print/winter-gate-first-light-Letter.pdf"><span>Winter Gate at first light · Letter</span><small>PDF</small></a></li>
+<li><a data-pdf href="labs/nightfall/Gannet-Sound.pdf"><span>Gannet Sound</span><small>PDF</small></a></li>
+</ul>
+</div></details>
+<details id="site"><summary><span>Site navigation</span> <b>2</b></summary><div><ul><li><a data-page href="index.html"><span>Site entrance · Redirects to Labs</span></a></li>
+<li><a data-self href="sitemap.html"><span>Sitemap · This page</span></a></li>
+</ul>
+</div></details>
+
+</div></div>
+</main>
+<footer><span>Living Maps · Site directory</span><a href="#top">Back to top ↑</a></footer>
+<script>
+const byId=id=>document.getElementById(id), field=byId('search');
+const branches=[...document.querySelectorAll('details')], leaves=[...document.querySelectorAll('li')];
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const index=leaves.map(li=>{
+ let a=li.firstElementChild, text=a.innerText||a.textContent;
+ for(let d=li.closest('details');d;d=d.parentElement.closest('details'))text+=' '+d.querySelector('summary span').textContent;
+ return norm(text+' '+a.getAttribute('href'));
+});
+const initial=branches.map(b=>b.open);
+function filter(){
+ const words=norm(field.value).split(' ').filter(Boolean);
+ let total=0;
+ leaves.forEach((li,i)=>{li.hidden=!words.every(w=>index[i].includes(w));if(!li.hidden)total++});
+ branches.forEach((b,i)=>{
+  const n=b.querySelectorAll('li:not([hidden])').length;
+  b.hidden=!n;b.querySelector('summary b').textContent=n;
+  b.open=words.length?n>0:initial[i];
+ });
+ byId('status').textContent=total?(words.length?total+' matching '+(total===1?'link':'links'):'338 pages · '+document.querySelectorAll('[data-view]').length+' chapter and wave shortcuts · '+document.querySelectorAll('[data-pdf]').length+' PDFs'):'No matches. Try a place name or clear the search.';
+}
+function jump(){
+ const b=byId(location.hash.slice(1));
+ if(!b||b.tagName!=='DETAILS')return;
+ if(field.value){field.value='';filter()}
+ for(let d=b;d;d=d.parentElement.closest('details'))d.open=true;
+ b.scrollIntoView();
+}
+byId('controls').hidden=false;
+field.oninput=filter;
+byId('clear').onclick=()=>{field.value='';filter();field.focus()};
+byId('expand').onclick=()=>branches.forEach(b=>b.open=!b.hidden);
+byId('fold').onclick=()=>branches.forEach(b=>b.open=false);
+document.querySelectorAll('aside a').forEach(a=>a.onclick=()=>{if(location.hash===a.hash)jump()});
+window.addEventListener('hashchange',jump);
+filter();jump();
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Living Maps · The quick tour</title>
+<meta name="description" content="Walk a flooded harbor, unfold a paper town and inspect the geometry behind Living Maps.">
+<link rel="icon" href="../labs/favicon.svg">
+<link rel="stylesheet" href="tour.css">
+<script defer src="tour.js"></script>
+</head>
+<body>
+<header><nav><a class="brand" href="../showcase/"><img width="38" height="38" src="../labs/favicon.svg" alt="">Living Maps</a><a href="#play">Demos</a><a href="#engine">How it works</a></nav></header>
+<main>
+<section class="hero">
+<img id="scene" src="../showcase/assets/10-port-high-rain.jpg" alt="A rainstorm over Tidevault’s twin lantern towers and waterfall" fetchpriority="high">
+<div class="wrap">
+<div class="copy"><small>The quick tour &nbsp; / &nbsp; Tidevault</small>
+<h1>Step inside <br>the map.</h1>
+<p>Find the bridge on your party’s map. Look down on it in a storm. Then head to the docks and look back up.</p>
+<a class="go" id="launch" href="../labs/waves/riverlands/index.html?wave=10&amp;world=port&amp;view=high&amp;tide=high&amp;weather=rain">Open the storm view <span>↗</span></a></div>
+<div class="switch" role="group" aria-label="Preview a starting view">
+<button aria-pressed="false">2D map</button><button aria-pressed="true">3D storm</button><button aria-pressed="false">Quay</button>
+</div></div>
+</section>
+<section class="wrap stops" id="play">
+<small>More to play</small><h2>Three detours worth taking</h2>
+<div class="grid">
+<a href="../experiments/babylon/unfold/live.html"><img src="../experiments/art/babylon-unfold.jpg" alt="Ink drawing of the bridge at Mill Reach rising off the page"><h3>Unfold Mill Reach <span>↗</span></h3><p>Drag the slider slowly. Watch the roofs rise from the paper while the ink stays on the walls.</p></a>
+<a href="../labs/waves/crossings/index.html?world=forge&amp;view=high&amp;weather=dusk"><img src="../showcase/assets/5-forge-high-dusk.jpg" alt="Lanterns glowing in a mountain gorge"><h3>Cross Cinderdeep <span>↗</span></h3><p>Start above the waterfall at dusk. Switch to the bridge and see how far down the water drops.</p></a>
+<a href="../experiments/year/live.html"><img src="../experiments/art/year.jpg" alt="Market stalls shading a cobbled town square"><h3>Skip a season <span>↗</span></h3><p>Pick a date, then check the bridge and the market. Compare what changed on paper and in the street.</p></a>
+</div>
+<div class="extra"><b>Want to build?</b> <a href="../quench-cut/">Reshape the streets in Quench Cut ↗</a></div>
+</section>
+<section id="engine"><div class="wrap">
+<small>Under the hood &nbsp; / &nbsp; Tidevault</small>
+<h2>One town, two views</h2>
+<p class="intro">Follow the west inn from a saved coordinate to the map and the skyline. Toggle the layers to see what each part of the town file contributes.</p>
+<div class="blueprint">
+<article><small>01 &nbsp; / &nbsp; Town data</small>
+<h3>The Tern &amp; Bell</h3>
+<pre>id       "west"
+origin   [−88, −30] ft
+width    36 ft
+depth    28 ft
+roof     <i></i> #aa3c27</pre>
+<p>The origin places the inn west of the crossing. Four recorded corners trace its main footprint.</p>
+<a href="../labs/waves/riverlands/wave-10.json">Inspect the town JSON ↗</a></article>
+<article><small>02 &nbsp; / &nbsp; Shared geometry</small>
+<svg viewBox="-190 -119 380 270" role="img" aria-label="Top-down trace of Tidevault. The gold ring marks the west inn." id="trace"></svg>
+<div id="layers"></div><p id="status" role="status">Loading the public survey…</p></article>
+<article><small>03 &nbsp; / &nbsp; Rendered views</small>
+<a class="output" href="../labs/waves/riverlands/index.html?wave=10&amp;world=port&amp;view=plan&amp;tide=high&amp;weather=rain"><img loading="lazy" src="../showcase/assets/10-port-plan-rain.jpg" alt="Tidevault plan with the inn above and left of the bridge">2D · Find the red label ↗</a>
+<a class="output" href="../labs/waves/riverlands/index.html?wave=10&amp;world=port&amp;view=high&amp;tide=high&amp;weather=rain"><img loading="lazy" src="../showcase/assets/10-port-high-rain.jpg" alt="The same harbor in three dimensions">3D · Look left of the falls ↗</a></article>
+</div>
+<p class="note">Both links set the same town, high tide and rain. Only <code>view=plan</code> changes to <code>view=high</code>. The wireframe above reads the saved coordinates directly and leaves out height, trees and lighting.</p>
+</div></section>
+</main>
+<footer class="wrap"><a href="../showcase/">Full showcase ↗</a><a href="../handbook/">Illustrated handbook ↗</a><a href="../sitemap.html">All projects ↗</a></footer>
+</body></html>

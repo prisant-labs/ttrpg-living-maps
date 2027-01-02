@@ -2,6 +2,8 @@
 
 [Phandelver Field 1.3.0](docs/FIELD-1.3.md) · Follow the stream under the bridge and operate two independent flood reserves.
 
+[Rainward workshop](docs/RAINWARD.md) · Rehearse a rotated doorway, inspect the flood detour and compare local rendering options in two original settlements.
+
 [Phandelver Field 1.2.0](docs/FIELD-1.2.md) · Walk through the west door and send a living map to the table.
 
 **Doorway workshop** · [Walk the turned guild hall](docs/DOORWAY.md) · [Print the final room and test a flood](docs/DOORWAY.md#a-five-minute-walk) · [Recover a copy](docs/RECOVERY.md). Build locally with Node 22. Older editions keep their own maps and visits.

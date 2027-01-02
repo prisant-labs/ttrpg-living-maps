@@ -1,0 +1,20 @@
+Living Maps photographic light
+
+Poly Haven assets adapted under CC0 1.0 Universal
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Metal Plate 02 by Rob Tuytel
+https://polyhaven.com/a/metal_plate_02
+Reduced colour, OpenGL normal, roughness and metalness for iron hardware.
+
+Overcast Soil (Pure Sky) by Sergej Majboroda, sky edits by Jarod Guest
+https://polyhaven.com/a/overcast_soil_puresky
+
+Rocky Ridge (Pure Sky) by Greg Zaal, sky edits by Jarod Guest
+https://polyhaven.com/a/rocky_ridge_puresky
+
+Both HDR skies were reduced, exposure-normalized and limited for indirect
+illumination, with a neutral earth return below the horizon. They supply
+no map geometry or background. Keep the existing six surface credits in
+the Surface detail and daylight notice alongside this notice.

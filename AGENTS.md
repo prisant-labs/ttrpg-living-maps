@@ -50,6 +50,8 @@ Follow [the release procedure](docs/ENGINE-RELEASES.md). Keep engine tags, map r
 
 ## Checks
 
+For [Rainward](docs/RAINWARD-ENGINE.md), keep optional assets isolated, verify the procedural path and the blocked GM printout and never use a GM canvas as the player source. Work on detached survey or visit copies. Read the [walkthrough](docs/RAINWARD.md) before a visual review.
+
 Use Node.js 22. Run `npm ci` on a fresh checkout and `npm run check` before committing. The checks cover the repository and example data. Document any additional manual or visual verification with the change.
 
 Run `node scripts/acceptance.mjs HEAD` before committing and compare against the base revision after committing. Run the [offline browser check](docs/ORCHESTRATION.md#verification) after building. Preserve the rendered evidence privately.

@@ -1,5 +1,6 @@
 import { terrain } from './terrain.mjs'
 import { harbor, harborWall } from './harbor.mjs'
+import { sample } from '../settlements/walk.mjs'
 
 // Travel state is local to a visit. Saving the survey never strands a rider
 // between landings. Both cages run in unison, each with its own counterweight.
@@ -30,16 +31,29 @@ export function keepLanding(old,next) {
     heights.set(next,heightOf(old)>=.5?1:0)
   }
 }
-export const liftY = (w,lift)=>lift.low+(w.transit.top-lift.low)*heightOf(w)
+// The sampler works in local units. Both this rail and its distance are feet.
+function railY({x,z,low},top,fraction){
+  if (!(top>low)) throw new RangeError('Lift needs an upper landing')
+  return sample([{x,y:low,z},{x,y:top,z}], (top-low)*fraction, {vertical:true}).y
+}
+export const liftY = (w,lift)=>railY(lift,w.transit.top,heightOf(w))
 export function liftAt(w,x,z){
   return w.transit?.lifts?.find(l=>Math.abs(x-l.x)<=depth&&Math.abs(z-l.z)<=depth)
 }
-export function moveLift(w,p,fraction){
+// Closures apply to the destination on every tick, including after a pause.
+// Leave the rider on the current deck and allow reversal towards an open stop.
+export function moveLift(w,p,fraction,{blocked=[]}={}){
+  if(!Number.isFinite(p?.x)||!Number.isFinite(p.z)||!Number.isFinite(p.eye)||
+     (p.yaw!==undefined&&!Number.isFinite(p.yaw))) return p
   const lift=liftAt(w,p.x,p.z)
-  if(!lift||!Number.isFinite(p.eye)||!Number.isFinite(fraction)||fraction<0||fraction>1 ||
-     Math.abs(p.eye-liftY(w,lift)-5.5)>.0001) return p
+  if(!lift||!Number.isFinite(fraction)||fraction<0||fraction>1||fraction===heightOf(w)||
+     !Array.isArray(blocked)||blocked.some(stop=>stop!=='upper'&&stop!=='lower')||
+     blocked.includes(fraction>heightOf(w)?'upper':'lower')) return p
+  const floor=deck(w,p.x,p.z,p.eye)
+  if(!Number.isFinite(floor)||Math.abs(p.eye-floor-5.5)>.0001) return p
+  const eye=railY(lift,w.transit.top,fraction)+5.5
   heights.set(w,fraction)
-  return {...p,eye:liftY(w,lift)+5.5}
+  return {...p,eye}
 }
 
 export function spanY(t,x){

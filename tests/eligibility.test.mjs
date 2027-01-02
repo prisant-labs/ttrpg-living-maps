@@ -5,6 +5,10 @@ import { execFileSync } from 'node:child_process'
 import { readRecords } from '../scripts/acceptance.mjs'
 import { preview } from '../engine/settlements/detail-edition.mjs'
 import { assess, policiesFor } from '../scripts/eligibility.mjs'
+import {angledHall} from '../examples/angled-hall.mjs'
+import {porchFixture} from '../engine/settlements/porch/fit.mjs'
+import {digest} from '../engine/settlements/guided-recovery.mjs'
+import {route} from '../engine/settlements/model.mjs'
 
 const records = readRecords()
 const policies = await policiesFor(records)
@@ -43,6 +47,17 @@ test('every registered capability recognizes an example and rejects a near miss'
     bearing:90,to:'pier',target:'end',targetEdition:'pier-v1',reverse:'both',visibility:'arrival'}
   const b={...a,site:'pier',id:'end',edition:'pier-v1',targetEdition:'gate-v1',to:'gate',target:'hall'}
   examples['reciprocal-passage']=[JSON.stringify([a,b]),{},'gm-review']
+  const edition=source('examples/trindle-chalk.json'),survey=JSON.parse(edition)
+  const target=survey.targets[0]
+  const visit=JSON.stringify({format:'guided-visit/1',party:'red',edition:digest(edition),target,
+    metres:0,closed:[],path:route(survey,target).map(n=>n.id),known:[survey.start],blackout:true})
+  const ends=[a,b].map(p=>({portal:{...p,scale:'measured'},route:[[0,0,p.y],[8,0,p.y]],stair:null}))
+  examples['rainward-visit']=[JSON.stringify({edition,visit}),{visit:'{}'},'convert-copy']
+  examples['rainward-paired']=[JSON.stringify({version:1,id:'gate',ends}),{ends:[]},'gm-review']
+  examples['rainward-porch']=[JSON.stringify({survey,doorId:'loomDoor',dimensions:porchFixture()}),{dimensions:null},'author-review']
+  for(const key of ['survey','floors'])examples['rainward-'+key]=[edition,{version:0},'preview-copy']
+  for(const key of ['terrain','water','wet-routes','drainage','ecology','shelter'])
+    examples['rainward-'+key]=[JSON.stringify(angledHall()),{version:0},'preview-copy']
   if (records['docs/acceptance/presentation.json']) {
     const { edition, features } = await import('../engine/presentation/contract.mjs')
     examples['table-presentation'] = [JSON.stringify({

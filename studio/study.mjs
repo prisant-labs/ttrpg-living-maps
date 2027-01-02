@@ -7,6 +7,7 @@ import {roomLayout} from '../engine/settlements/detail-walk-layout.mjs'
 import {sample,length} from '../engine/settlements/walk.mjs'
 import {changeKit,loadThreshold,sockets} from '../engine/settlements/threshold.mjs'
 import {floorPlate,drawPlate,destinationSite,underRoof} from '../engine/settlements/floor-atlas.mjs'
+import {openFloorAtlas} from './floor-atlas.mjs'
 import {seasonalVisit} from '../engine/settlements/landscape.mjs'
 import {seasonalKit,seasonMarks} from '../engine/settlements/landscape-view.mjs'
 
@@ -61,6 +62,12 @@ $('atlas').onclick=()=>{
   sheet.showModal()
 }
 $('print').onclick=()=>window.print()
+$('routeAtlas').onclick=()=>{
+  keys.clear()
+  stop()
+  try { openFloorAtlas(world,{target:goal.value||null,closed:visit?.closed??[]}) }
+  catch(error) { note(error.message) }
+}
 for(const k of checks)$(k).onchange=()=>{
   if(k==='iron'||k==='photo')dispose()
   request()

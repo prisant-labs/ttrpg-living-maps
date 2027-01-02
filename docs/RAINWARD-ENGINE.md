@@ -1,0 +1,31 @@
+# Rainward integration
+
+[Build](../studio/crossing/build.mjs) reads the angled Ashbell example and Trindle survey. The street view projects the selected wall and opening into a local frame. The valley and paper views use world metres from that same source. Procedural room scenery, relief vegetation symbols and door study fixtures are display geometry. They never create a surveyed destination. The scene is isolated from current viewers and uses no persistence. See the [acceptance record](acceptance/rainward.json).
+
+## Doors and visibility
+
+The [studio adapter](../engine/settlements/study-crossing.mjs) checks both legs against fixed local end poses and the immutable study descriptors. It stages a fresh trip and commits the receipt only after the second observation and crossing agree. It holds no live campaign authority. Its level 4.8 m approach and 4 m return-side segment describe this sill illustration only. The regional approach follows the original grades, widths and destination nodes.
+
+[Opening](../engine/settlements/opening.mjs) drives the leaf angle, coverage and crossing ticket. Cancel restores the previous safe pose. The [passage reader](../engine/settlements/route-passage.mjs) separately admits reciprocal measured portals. Use guardedPassage with two current endpoint observations tied to the action party, revision and matching body. The host authorizes the request and serializes compare-and-write. The pure reducer alone grants no access. Neither protocol turns a generic travel link into a measured arrival.
+
+[Player output](../engine/presentation/masked-player.mjs) uses detached approved art plus an explicit mask. Every animated frame ends with the mask and opaque black outside. Never forward the viewer, camera, raw receipts, visibility decisions or GM sheets. Losing focus, switching worlds, interruption and renderer failure retire the send. [Cavern](../engine/settlements/cavern.mjs) is a separate geometric query experiment. Its answer cannot grant disclosure.
+
+## Rendering and travel
+
+The [storm front](../engine/settlements/weather-front.mjs) takes normalized progress and the verified landscape. Its display state leaves the clearance survey unchanged. The [short hall example](../examples/shallow-hall.mjs) supplies measured openings, treads and furniture to the atlas without enlarging a site or adding a route node. In Riverlands, [lift motion](../engine/geography/transit.mjs) uses the opt-in vertical path sampler. A cage retains a heading along the shaft and refuses a blocked landing. Ordinary routes keep their slope checks. See [both cage examples](../examples/lift-rides.mjs).
+
+The measured pair must use one unit. Retain the generic reader for proposals, unscaled travel and reference arrivals. The cavern experiment accepts one projected channel column per feed. The optional combine setting selects maximum or sum, with cap applied after combination. A positive stage can select an explicit activeWidth. It does not interpolate a new bank shape. Surveyed grades are world-axis rise per horizontal metre. Unsupported level-specific feeds fail. Geometric sight requires surveyed support and a standing eye no higher than 2.1 m. See [synthetic quarry tests](../tests/cavern.test.mjs).
+
+[Porch](../engine/settlements/porch/index.mjs) checks source dimensions and approved free volumes, validates modules and disposes stale loads. A frame fit alone does not approve a canopy or stone. The inward moving door stays procedural. The optional outward pair is independently tested. [Study optics](../engine/settlements/study-optics.mjs) owns the reversible maps and lens passes. No pass processes a player frame. Textures, reconstructed props and notices ship locally. No capture software or photograph collection is required to run this example.
+
+[Valley](../studio/crossing/valley.mjs) calculates seasonal cover and closures, then [checks the centreline](../engine/settlements/clearance-route.mjs) for two standing bodies in both directions. A larger body can fail a route that looks connected. Avoidance changes the proposed itinerary. A closure changes movement. Unseen leaves on other links are assumed open. The route marker is a survey tool. The older street study keeps its own guided journey semantics. The [print reader](../engine/settlements/route-atlas.mjs) accepts explicit hold and avoid inputs so an unsafe route contributes no marks.
+
+## Recovery and editing
+
+For a detached clearance exercise pass `apertures` to standingWalk or inspectRoute. Each entry specifies site, door id, width, height and units set to m. These measurements affect the sill, jambs, lintel, closed leaf and support together. They cannot infer wall offsets or move the rendered frame. Only supply them for a separately verified matching wall. The workshop uses its existing 2 m fixture. Road widths remain independent.
+
+[Detached edits](../engine/settlements/edition-changes.mjs) bind a receipt to the complete input and revision. Use edition, proposeRoof, applyRoof and undoRoof. The separate port adapter requires the existing first-revision reader, a deliberate migration preview and an unchanged copy for rollback. Retain exact original files. A receipt is a consistency check, contains private data and cannot authenticate a user.
+
+Use `node scripts/guided-recovery.mjs ROOT diff` only with a dedicated local synthetic directory containing recovery.json with `{"format":"synthetic-recovery/1"}`, source.json and an optional matching guided-visit/1 visit.json. The [tests](../tests/guided-recovery-files.test.mjs) construct complete examples. Use the returned approval with copy, then replay to obtain the separate activate approval. Read status before restore. Each action applies only to this isolated rehearsal. Preserve checkpoints and orphan staging directories for inspection. Do not use network shares, concurrent writers or live campaign paths. The two host adapters call the same engine and never return visit contents.
+
+Run `npm run check` and `node scripts/acceptance.mjs HEAD` before committing. Exercise the [walkthrough](RAINWARD.md) with and without graphics and inspect the GM sheet and masked output separately.

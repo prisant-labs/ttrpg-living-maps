@@ -1,0 +1,41 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Rainward · Living Maps</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#0c191c;color:#ede6cf;font:15px/1.45 system-ui;max-width:1530px;padding:2.3vw}header,.line,.bar{display:flex;align-items:center;gap:.58rem;flex-wrap:wrap}header,.line{justify-content:space-between}h1,h2{font-family:Georgia,serif;font-weight:400;margin:.18em 0}h1{font-size:clamp(29px,3.5vw,49px)}h2{font-size:26px}small,b{color:#edbb72;font-size:11px;font-weight:650;letter-spacing:2px;text-transform:uppercase}button,select{font:inherit;color:inherit;background:#23393a;border:1px solid #566663;border-radius:5px;cursor:pointer;padding:10px 13px;min-height:44px}button:hover,select:hover{border-color:#f6c879}button:focus-visible,select:focus-visible{outline:3px solid #fff}button:disabled{opacity:.5;cursor:default}.primary{background:#efbc74;color:#182a29;font-weight:650}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,30%);gap:20px;margin-top:16px}section,aside{min-width:0}figure{margin:0;position:relative}canvas{width:100%;display:block;background:#000}#walk{aspect-ratio:1.64}#sheet,#audience{aspect-ratio:1.8}figcaption{position:absolute;left:12px;top:12px;background:#0c191ce6;padding:6px 11px;border-radius:4px;color:#f6cf95}aside{border-left:1px solid #354748;padding-left:18px}p{color:#bed0c9;margin:.6em 0 1em}#report{min-height:2em;margin:.65em 0;color:#f4cf91}.bar{margin:.8em 0}#state{font-size:13px;color:#b8d2d1}hr{border:0;border-top:1px solid #354748;margin:17px 0}footer{color:#96aba7;font-size:13px;margin:18px 0}#black{border-color:#bb826d}#audience{border:1px solid #445251}
+@media(max-width:850px){main{grid-template-columns:1fr}body{padding:14px}aside{border:0;padding:0}#walk{aspect-ratio:1.24}figcaption{font-size:12px;top:6px;left:6px}}
+@media print{body{background:white;color:black}section,button,select,#audience,#status,footer,hr,aside p,aside b{display:none}main{display:block}aside{border:0}}
+[hidden]{display:none!important}.tabs{border-top:1px solid #355050;padding-top:12px;margin:5px 0}.tabs button[aria-pressed=true]{background:#edd49f;color:#192629}label{cursor:pointer;padding:6px 3px}input{accent-color:#dcae68;width:17px;height:17px;vertical-align:middle}#atlasPlan{background:#d4c6a4}#grade,#fit,#body{font-size:13px;margin:.35em 0}#grade{color:#e8be81}.bar{gap:8px}#report{min-height:1.5em;margin:.4em 0}#restore{margin-left:auto}
+@media print{.tabs,header,.bar,#tools{display:none!important}}
+@media screen and (min-width:900px){body{padding:1vw 2vw}h1{margin:0}header{padding-bottom:6px}.tabs{margin-top:8px}#walk,#atlasPlan{max-height:65vh}#atlasPlan{object-fit:contain;background:#16373c}}
+input{accent-color:#edbb72}#mile{width:min(320px,80vw)}#mileText{font-variant-numeric:tabular-nums}
+</style>
+<header><div><small>Living Maps &nbsp; / &nbsp; Engine workshop</small><h1>Rainward</h1></div><div class=bar><select id=world aria-label=Settlement><option>Ashbell Vale</option><option>Trindle Chalk</option></select><button id=hour>Noon</button><button id=sky>Clear sky</button></div></header>
+<div class="bar tabs"><button id="entrance" aria-pressed="true">Doorway</button><button id="country" aria-pressed="false">Valley plan</button><button id="aerial" aria-pressed="false">Relief model</button><button id="atlas">GM atlas ↗</button><button id="rich">Try full detail</button><button id="restore">Reset view</button></div>
+<main><section><figure><canvas id=walk aria-label="Walk through the doorway"></canvas><canvas id=atlasPlan width=1100 height=680 hidden aria-label="Settlement route"></canvas><figcaption id=place></figcaption></figure>
+<div id="walking" class=bar><button class=primary id=cross>Walk inside</button><button id=leaf>Close door</button><button id=block>Block passage</button><button id=cancel disabled>Cancel walk</button></div>
+<div id=loft hidden><div class=bar><label>Hall to landing <input style="width:min(300px,70vw)" type=range id=climb min=0 max=1000 value=0></label><button id=down>Back to door</button></div></div>
+<div id="terrain"  hidden><div class=bar>
+<label>Season <select id=season><option value=summer>Summer</option><option value=autumn>Autumn</option><option value=winter>Winter</option><option value=spring>Spring thaw</option></select></label>
+<label><input type=checkbox id=flood> High water</label><label><input type=checkbox id=avoid> Try high bridge</label></div>
+<div class=bar id=stormTools><label><input type=checkbox id=storm> Moving rain</label>
+<label>Front <input type=range id=front min=0 max=100 value=50 style="width:min(230px,58vw)"></label><output id=clock></output></div>
+<div class=bar><label>Roof on this copy <select id=roof><option value=clay>Clay</option><option value=slate>Slate</option><option value=verdigris>Verdigris</option></select></label>
+<button id=undoRoof>Undo roof</button><output id=revision></output></div>
+<div class=bar><label>Follow route <input id=mile type=range min=0 max=1000 value=0></label><span id=mileText></span></div><p id=journey></p><div id=body></div></div>
+<div id=report role=status></div><div id=state></div><div id=tools><hr><b>Materials and form</b>
+<div class=bar>
+<select id=kit aria-label="Frame"><option value="">Original frame</option><option value=high>Carved timber</option><option value=low>Plain low mesh</option><option value=baked>Baked relief</option></select>
+<select id=stone aria-label="Stone"><option value=authored>Hand shaped</option><option value=scan>Scanned rock</option><option value=none>No stone</option></select>
+<select id=distance aria-label="Camera"><option value=street>Street</option><option value=detail>Hinge detail</option><option value=rock>Stone detail</option></select>
+</div><div class=bar><label><input id=pbr type=checkbox> Material maps</label>
+<label><input id=env type=checkbox> Sky reflections</label><label><input id=cavity type=checkbox> Baked occlusion</label></div>
+<div class=bar><label><input id=contact type=checkbox> Contact</label><label><input id=smoothing type=checkbox> Smooth edges</label><label><input id=exposure type=checkbox> Exposure</label><label><input id=glow type=checkbox> Glow</label></div>
+<p id=fit role=status></p><p id=grade></p></div><hr>
+<b>Crossing rehearsal</b><p>Walk to the other side, turn and come back. Try blocking the passage mid-walk. Escape stops movement and blacks out the player view. Weather and time here are visual settings only.</p>
+</section><aside><small id=worldTitle></small><h2 id=hall></h2><canvas id=sheet aria-label="Local plan of the selected entrance"></canvas>
+<div class=line><p id=metric></p><button id=print>Print</button></div>
+<hr><div class=line><b>Player preview</b><span id=status role=status>Black</span></div>
+<p>Send reveals a fixed patch of the illustrated plan. The walk and later edits stay private.</p>
+<canvas id=audience width=540 height=300 aria-label="Masked player output"></canvas>
+<div class=bar><button id=send class=primary>Send</button><button id=still>Send still</button><button id=black>Blackout</button></div>
+</aside></main><footer>Original synthetic scenes · The 2 m study opening and the authored route widths are separate. No saved visits or campaign data.</footer>
+<script>/*LAB*/</script></html>

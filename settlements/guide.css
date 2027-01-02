@@ -1,0 +1,31 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f7f3e9;color:#173839;font:16px/1.57 system-ui,sans-serif}
+.wrap{width:min(1170px,92%);margin:auto}
+header{background:#102e32;border-bottom:3px solid #d9a854}
+header .wrap,nav,footer,#filter{display:flex;align-items:center;justify-content:space-between;gap:12px 23px;flex-wrap:wrap}
+header .wrap,footer{padding:18px 0}
+a{color:#11635b;text-underline-offset:4px}header a{color:#fff2d3;text-decoration:none}
+a:hover{text-decoration:underline}a:focus-visible,button:focus-visible{outline:3px solid #df9331}
+.brand,h1,h2{font-family:Georgia,serif;line-height:1.09;letter-spacing:-.035em}
+.brand{font-size:28px}b{color:#efb14b}nav,footer{font-size:14px;font-weight:600}
+h1{font-size:clamp(41px,5.2vw,74px);margin:18px 0}
+h2{font-size:clamp(30px,3vw,43px);margin:14px 0}
+p{max-width:73ch;margin:10px 0 18px}
+small,figcaption{font-size:12px;color:#80502a;letter-spacing:1.2px;font-weight:700;text-transform:uppercase}
+.intro{padding:clamp(34px,5vw,72px) 0 24px}.intro p{font-size:18px}
+.grid,.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.pair{grid-template-columns:1fr 1fr;align-items:center}
+figure{margin:0}figcaption{margin:8px 0}
+img{display:block;width:100%;height:auto;border-radius:10px}
+section{padding:44px 0;border-bottom:1px solid #ccc9b5}
+#filter{justify-content:flex-start;gap:8px;margin-bottom:28px}
+button,.cta{display:inline-block;border:1px solid #b1b9a9;color:inherit;background:transparent;border-radius:7px;font:600 15px system-ui;padding:10px 15px;cursor:pointer}
+.cta,button[aria-pressed=true]{color:white;background:#18544e;text-decoration:none}
+.cta{margin:6px 12px 6px 0}
+article{background:#fffdf7;border:1px solid #d4d2bd;border-radius:11px;overflow:hidden}
+article a{display:block;color:inherit;text-decoration:none}article a:hover{text-decoration:none;color:#146056}
+article img{border-radius:0}article div{padding:17px}article h2{font-size:26px}article p{font-size:15px;margin:4px 0}
+details{background:#ede8da;padding:15px;border-radius:8px;margin:18px 0}summary{cursor:pointer;font-weight:650}
+footer{margin-top:28px!important;padding:22px 0 40px}
+@media(max-width:880px){.grid{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}nav{gap:12px}}
+@media(max-width:590px){.grid{grid-template-columns:1fr}nav{font-size:13px}button{padding:7px 10px}section{padding:28px 0}}

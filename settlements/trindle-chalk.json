@@ -1,0 +1,590 @@
+{
+  "version": 1,
+  "id": "trindle-chalk",
+  "name": "Trindle Chalk",
+  "bounds": {
+    "west": -53,
+    "east": 53,
+    "north": -58,
+    "south": 52
+  },
+  "land": [
+    {
+      "x": 0,
+      "y": 2.2,
+      "z": -45.75,
+      "w": 106,
+      "d": 24.5
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "z": 9.25,
+      "w": 106,
+      "d": 85.5
+    }
+  ],
+  "water": [],
+  "sites": [
+    {
+      "id": "skyloom",
+      "name": "The Skyloom",
+      "x": 9.6,
+      "y": 2.2,
+      "z": -42.8,
+      "w": 11,
+      "d": 12,
+      "floors": 2,
+      "roof": "verdigris",
+      "culture": "elven",
+      "doors": [
+        "loomDoor"
+      ],
+      "angle": 36.86989764584402
+    },
+    {
+      "id": "madder",
+      "name": "Madder Exchange",
+      "x": 29.6,
+      "y": 0,
+      "z": 22.2,
+      "w": 12,
+      "d": 14,
+      "floors": 1,
+      "roof": "clay",
+      "culture": "dwarven",
+      "doors": [
+        "exchangeDoor"
+      ],
+      "angle": 36.86989764584402
+    },
+    {
+      "id": "tenter",
+      "name": null,
+      "x": -12.2,
+      "y": 0,
+      "z": -0.4,
+      "w": 13,
+      "d": 8,
+      "floors": 1,
+      "roof": "clay",
+      "culture": "gnomish",
+      "doors": [],
+      "angle": 36.86989764584402
+    },
+    {
+      "id": "carder",
+      "name": null,
+      "x": -2.2,
+      "y": 0,
+      "z": -10.4,
+      "w": 10,
+      "d": 9,
+      "floors": 2,
+      "roof": "slate",
+      "culture": "gnomish",
+      "doors": [],
+      "angle": 36.86989764584402
+    },
+    {
+      "id": "bales",
+      "name": null,
+      "x": 11.4,
+      "y": 0,
+      "z": -0.2,
+      "w": 12,
+      "d": 7,
+      "floors": 1,
+      "roof": "clay",
+      "culture": "dwarven",
+      "doors": [],
+      "angle": 36.86989764584402
+    },
+    {
+      "id": "shears",
+      "name": null,
+      "x": 3.8,
+      "y": 0,
+      "z": 11.6,
+      "w": 9,
+      "d": 8,
+      "floors": 2,
+      "roof": "verdigris",
+      "culture": "elven",
+      "doors": [],
+      "angle": 36.86989764584402
+    },
+    {
+      "id": "toll",
+      "name": null,
+      "x": -11,
+      "y": 2.2,
+      "z": -42,
+      "w": 10,
+      "d": 8,
+      "floors": 1,
+      "roof": "slate",
+      "culture": "dwarven",
+      "doors": [],
+      "angle": 27.86989764584402
+    },
+    {
+      "id": "gilder",
+      "name": null,
+      "x": -1.4,
+      "y": 2.2,
+      "z": -49.8,
+      "w": 8,
+      "d": 9,
+      "floors": 2,
+      "roof": "verdigris",
+      "culture": "elven",
+      "doors": [],
+      "angle": 36.86989764584402
+    },
+    {
+      "id": "basket",
+      "name": null,
+      "x": 13.6,
+      "y": 0,
+      "z": -24.8,
+      "w": 9,
+      "d": 10,
+      "floors": 2,
+      "roof": "clay",
+      "culture": "gnomish",
+      "doors": [],
+      "angle": 36.86989764584402
+    },
+    {
+      "id": "wool",
+      "name": null,
+      "x": 24.6,
+      "y": 0,
+      "z": -17.8,
+      "w": 11,
+      "d": 11,
+      "floors": 1,
+      "roof": "slate",
+      "culture": "dwarven",
+      "doors": [],
+      "angle": 36.86989764584402
+    },
+    {
+      "id": "chalk",
+      "name": null,
+      "x": 34.4,
+      "y": 0,
+      "z": -9.2,
+      "w": 9,
+      "d": 8,
+      "floors": 3,
+      "roof": "slate",
+      "culture": "elven",
+      "doors": [],
+      "angle": 48.86989764584402
+    },
+    {
+      "id": "reels",
+      "name": null,
+      "x": -23.8,
+      "y": 0,
+      "z": -26.6,
+      "w": 8,
+      "d": 9,
+      "floors": 1,
+      "roof": "clay",
+      "culture": "gnomish",
+      "doors": [],
+      "angle": 36.86989764584402
+    },
+    {
+      "id": "hanks",
+      "name": null,
+      "x": -33,
+      "y": 0,
+      "z": -16,
+      "w": 11,
+      "d": 10,
+      "floors": 2,
+      "roof": "slate",
+      "culture": "dwarven",
+      "doors": [],
+      "angle": 36.86989764584402
+    },
+    {
+      "id": "wax",
+      "name": null,
+      "x": 19.8,
+      "y": 0,
+      "z": 33.6,
+      "w": 10,
+      "d": 10,
+      "floors": 1,
+      "roof": "clay",
+      "culture": "gnomish",
+      "doors": [],
+      "angle": 45.86989764584402
+    },
+    {
+      "id": "mercer",
+      "name": null,
+      "x": 37.8,
+      "y": 0,
+      "z": 9.6,
+      "w": 10,
+      "d": 9,
+      "floors": 2,
+      "roof": "verdigris",
+      "culture": "elven",
+      "doors": [],
+      "angle": 36.86989764584402
+    },
+    {
+      "id": "guild",
+      "name": null,
+      "x": -36.6,
+      "y": 0,
+      "z": 8.8,
+      "w": 12,
+      "d": 11,
+      "floors": 1,
+      "roof": "slate",
+      "culture": "dwarven",
+      "doors": [],
+      "angle": 44.86989764584402
+    },
+    {
+      "id": "spindles",
+      "name": null,
+      "x": -26,
+      "y": 0,
+      "z": 18,
+      "w": 8,
+      "d": 12,
+      "floors": 2,
+      "roof": "clay",
+      "culture": "gnomish",
+      "doors": [],
+      "angle": 36.86989764584402
+    },
+    {
+      "id": "ribbons",
+      "name": null,
+      "x": -9.4,
+      "y": 0,
+      "z": 29.2,
+      "w": 9,
+      "d": 10,
+      "floors": 2,
+      "roof": "verdigris",
+      "culture": "gnomish",
+      "doors": [],
+      "angle": 36.86989764584402
+    },
+    {
+      "id": "rugs",
+      "name": null,
+      "x": 1.8,
+      "y": 0,
+      "z": 37.6,
+      "w": 12,
+      "d": 9,
+      "floors": 1,
+      "roof": "clay",
+      "culture": "dwarven",
+      "doors": [],
+      "angle": 28.86989764584402
+    }
+  ],
+  "nodes": [
+    {
+      "id": "gate",
+      "name": "Spinners Gate",
+      "x": -10.8,
+      "y": 0,
+      "z": 14.4
+    },
+    {
+      "id": "hem",
+      "name": "Hem Corner",
+      "x": 3.6,
+      "y": 0,
+      "z": 25.2
+    },
+    {
+      "id": "rack",
+      "name": "Drying Rack",
+      "x": 13.4,
+      "y": 0,
+      "z": 23.8
+    },
+    {
+      "id": "court",
+      "name": "Madder Court",
+      "x": 20,
+      "y": 0,
+      "z": 15
+    },
+    {
+      "id": "reed",
+      "name": "Reed Bend",
+      "x": 26.6,
+      "y": 0,
+      "z": 6.2
+    },
+    {
+      "id": "cairn",
+      "name": "Chalk Cairn",
+      "x": 25.2,
+      "y": 0,
+      "z": -3.6
+    },
+    {
+      "id": "sheep",
+      "name": "Sheepfold",
+      "x": 10.8,
+      "y": 0,
+      "z": -14.4
+    },
+    {
+      "id": "rise",
+      "name": "Weavers Rise",
+      "x": -3.6,
+      "y": 0,
+      "z": -25.2
+    },
+    {
+      "id": "turn",
+      "name": "Toll Bend",
+      "x": -13.4,
+      "y": 0,
+      "z": -23.8
+    },
+    {
+      "id": "fork",
+      "name": "Wind Fork",
+      "x": -20,
+      "y": 0,
+      "z": -15
+    },
+    {
+      "id": "spool",
+      "name": "Spool Alley",
+      "x": -26.6,
+      "y": 0,
+      "z": -6.2
+    },
+    {
+      "id": "woolway",
+      "name": "Wool Way",
+      "x": -25.2,
+      "y": 0,
+      "z": 3.6
+    },
+    {
+      "id": "caravan",
+      "name": "Caravan Road",
+      "x": -22.8,
+      "y": 0,
+      "z": 30.4
+    },
+    {
+      "id": "foot",
+      "name": "Chalk Steps",
+      "x": -1.8,
+      "y": 0,
+      "z": -27.6
+    },
+    {
+      "id": "landing",
+      "name": "Upper Landing",
+      "x": 2.4,
+      "y": 2.2,
+      "z": -33.2
+    },
+    {
+      "id": "loomDoor",
+      "name": "Skyloom Door",
+      "x": 6,
+      "y": 2.2,
+      "z": -38
+    },
+    {
+      "id": "loom",
+      "name": "The Skyloom",
+      "x": 9.6,
+      "y": 2.2,
+      "z": -42.8
+    },
+    {
+      "id": "exchangeDoor",
+      "name": "Exchange Door",
+      "x": 24.8,
+      "y": 0,
+      "z": 18.6
+    },
+    {
+      "id": "exchange",
+      "name": "Madder Exchange",
+      "x": 29.6,
+      "y": 0,
+      "z": 22.2
+    },
+    {
+      "id": "wind",
+      "name": "Wind Lookout",
+      "x": -35.2,
+      "y": 0,
+      "z": -26.4
+    }
+  ],
+  "edges": [
+    {
+      "id": "gate-hem",
+      "a": "gate",
+      "b": "hem",
+      "width": 4,
+      "kind": "street"
+    },
+    {
+      "id": "hem-rack",
+      "a": "hem",
+      "b": "rack",
+      "width": 4,
+      "kind": "street"
+    },
+    {
+      "id": "rack-court",
+      "a": "rack",
+      "b": "court",
+      "width": 4,
+      "kind": "street"
+    },
+    {
+      "id": "court-reed",
+      "a": "court",
+      "b": "reed",
+      "width": 4,
+      "kind": "street"
+    },
+    {
+      "id": "reed-cairn",
+      "a": "reed",
+      "b": "cairn",
+      "width": 4,
+      "kind": "street"
+    },
+    {
+      "id": "cairn-sheep",
+      "a": "cairn",
+      "b": "sheep",
+      "width": 4,
+      "kind": "street"
+    },
+    {
+      "id": "sheep-rise",
+      "a": "sheep",
+      "b": "rise",
+      "width": 4,
+      "kind": "street"
+    },
+    {
+      "id": "rise-turn",
+      "a": "rise",
+      "b": "turn",
+      "width": 4,
+      "kind": "street"
+    },
+    {
+      "id": "turn-fork",
+      "a": "turn",
+      "b": "fork",
+      "width": 4,
+      "kind": "street"
+    },
+    {
+      "id": "fork-spool",
+      "a": "fork",
+      "b": "spool",
+      "width": 4,
+      "kind": "street"
+    },
+    {
+      "id": "spool-woolway",
+      "a": "spool",
+      "b": "woolway",
+      "width": 4,
+      "kind": "street"
+    },
+    {
+      "id": "woolway-gate",
+      "a": "woolway",
+      "b": "gate",
+      "width": 4,
+      "kind": "street"
+    },
+    {
+      "id": "caravan-gate",
+      "a": "caravan",
+      "b": "gate",
+      "width": 5,
+      "kind": "street"
+    },
+    {
+      "id": "rise-foot",
+      "a": "rise",
+      "b": "foot",
+      "width": 3,
+      "kind": "street"
+    },
+    {
+      "id": "foot-landing",
+      "a": "foot",
+      "b": "landing",
+      "width": 2.6,
+      "kind": "stair"
+    },
+    {
+      "id": "landing-loomDoor",
+      "a": "landing",
+      "b": "loomDoor",
+      "width": 2.4,
+      "kind": "street"
+    },
+    {
+      "id": "loomDoor-loom",
+      "a": "loomDoor",
+      "b": "loom",
+      "width": 1.8,
+      "kind": "room"
+    },
+    {
+      "id": "court-exchangeDoor",
+      "a": "court",
+      "b": "exchangeDoor",
+      "width": 3,
+      "kind": "street"
+    },
+    {
+      "id": "exchangeDoor-exchange",
+      "a": "exchangeDoor",
+      "b": "exchange",
+      "width": 1.8,
+      "kind": "room"
+    },
+    {
+      "id": "fork-wind",
+      "a": "fork",
+      "b": "wind",
+      "width": 3,
+      "kind": "street"
+    }
+  ],
+  "start": "caravan",
+  "targets": [
+    "loom",
+    "exchange",
+    "wind"
+  ]
+}

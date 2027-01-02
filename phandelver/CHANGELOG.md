@@ -1,5 +1,9 @@
 # Phandelver changelog
 
+## Field 1.4.1 · Flight over Phandalin · 2 January 2027
+
+Look up over the green in daylight. Birds now bank into turns, glide between wingbeats and fold the outer wing slightly later than the shoulder. Pause motion to hold the flock. Changing People affects only the walking townsfolk. Both Phandalin visits keep their earlier saves and player drawings.
+
 ## Field edition 1.4.0 · Region and roads · 2 January 2027
 
 [Start a journey](journey/index.html)

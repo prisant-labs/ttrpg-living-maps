@@ -1,5 +1,29 @@
 # Phandelver changelog
 
+## Field edition 1.4.0 · Region and roads · 2 January 2027
+
+[Start a journey](journey/index.html)
+
+### Read the region
+
+Switch between the ink chart and relief. Inspect roads and directions. The atlas is a worksheet. It cannot grant entry or change your road journal.
+
+### Leave the quay
+
+At Neverwinter take the job and the reins or go independently. Compare the quay, the ruts and the sheltered camp at midday and dusk. Use Low detail, Pause motion or F for full screen.
+
+### Find the stream
+
+At the bend compare the driver and lead views. Discover the tracks. Park the wagon and team together before taking the foot trail. Resolve each hazard and follow the stream into the cave. Return the same way and recover the wagon.
+
+### Share a view
+
+In DM mode open the black player window. Reveal, draw and send a still first. Preview motion and send again to approve it. Use Freeze or Blackout. Keep the full-screen GM view private.
+
+### Keep your visits
+
+The journey has its own saves for each party. Return to the original maps to resume earlier visits. The town spur is an arrival card. Local distances are illustrative. The 1.3.0 download retains its original maps and controls.
+
 ## Pages controls · 2 January 2027
 
 Choose Full screen on a map or press F. Press F again or Escape to return. In Phandalin, − and + zoom the aerial view or step back and forward in Walk. Moving townsfolk start hidden. Tap People off to show them. This preference carries between both town viewers without affecting weather, lights or party saves. The archived ZIP retains its original controls.

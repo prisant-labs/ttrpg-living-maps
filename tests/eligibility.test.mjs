@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { readRecords } from '../scripts/acceptance.mjs'
+import { preview } from '../engine/settlements/detail-edition.mjs'
 import { assess, policiesFor } from '../scripts/eligibility.mjs'
 
 const records = readRecords()
@@ -17,7 +18,17 @@ const district = {
 }
 
 test('every registered capability recognizes an example and rejects a near miss', async () => {
+  const study=preview(JSON.parse(port))
+  study.props.push({kind:'well',x:0,y:0,z:0,angle:0})
   const examples = {
+    'surface-library':[port,{version:0},'preview-copy'],
+    'study-edition':[JSON.stringify(study),{runtime:'unknown'},'preview-copy'],
+    'weather-light':[port,{version:0},'gm-review'],
+    'vernacular-buildings':[port,{version:0},'author-review'],
+    'market-props':[JSON.stringify(study),{props:[]},'author-review'],
+    'free-walk':[port,{version:0},'gm-review'],
+    'working-doors':[port,{version:0},'gm-review'],
+    'upper-room':[port,{version:0},'gm-review'],
     'quench-cut-workshop': [awning, { survey: { cfg: {} } }, 'preview-copy'],
     'settlement-survey': [port, { version: 999 }, 'preview-copy'],
     'district-footprints': [JSON.stringify(district), { units: 'feet' }, 'author-review']
@@ -40,6 +51,17 @@ test('every registered capability recognizes an example and rejects a near miss'
     assert.equal(failed.eligible, false)
     assert.equal(failed.next, 'keep-original')
     assert.ok(failed.reason && failed.rollback)
+  }
+})
+
+test('an otherwise clear survey without a reachable destination cannot offer traversal',()=>{
+  for(const targets of [[],['lonely']]){
+    const world=JSON.parse(port)
+    world.nodes.push({id:'lonely',name:'Isolated',x:world.nodes[0].x,y:0,z:world.nodes[0].z})
+    const report=assess(policies,JSON.stringify({...world,targets}))
+    assert.equal(report.find(r=>r.id==='surface-library').eligible,true)
+    for(const key of ['free-walk','working-doors','upper-room'])
+      assert.equal(report.find(r=>r.id===key).eligible,false)
   }
 })
 

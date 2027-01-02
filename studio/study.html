@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Living Maps · Street studies</title>
+<style>/*fonts*/
+/*styles*/</style></head>
+<body>
+<header>
+  <div class="mark" aria-label="Living Maps"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor"><circle cx="16" cy="16" r="12"/><path d="M16 0 20 12 32 16 20 20 16 32 12 20 0 16 12 12Z M16 5V27M5 16H27"/></svg> <span>Living Maps</span></div>
+  <select id="town" aria-label="Settlement"></select>
+  <nav aria-label="View"><button id="plan">Plan</button><button id="air">Bird’s-eye</button><button id="walk">Walk</button><button id="roam">Explore</button></nav>
+  <button id="help">Field notes</button>
+</header>
+<main>
+  <canvas id="space" aria-label="Dimensional settlement"></canvas><canvas id="drawing" hidden aria-label="Settlement plan"></canvas>
+  <div class="tools">
+  <select id="profile" aria-label="Visual treatment"><option value="miniature">01 · Miniature</option><option value="surfaces">02 · Materials</option><option value="buildings">03 · Architecture</option><option value="light">04 · Atmosphere</option><option value="full" selected>05 · Realistic study</option><option value="lite">06 · Lightweight</option></select>
+  <button id="dusk">Dusk</button>
+  <select id="sky" aria-label="Weather"><option value="clear">Clear</option><option value="mist">Mist</option><option value="rain">Rain</option></select>
+  <button id="motion">Animate</button>
+  </div>
+  <div class="side"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset" aria-label="Reset camera">↺</button><button id="stairs" hidden title="Jump to the foot of the stairs">Stairs</button></div>
+  <div id="pad" hidden><button data-key="a" aria-label="Left">←</button><button data-key="w" aria-label="Forward">↑</button><button data-key="s" aria-label="Back">↓</button><button data-key="d" aria-label="Right">→</button><button id="door">Open</button></div>
+  <div id="message" role="status" hidden></div>
+</main>
+<footer>
+  <div class="dest"><label for="goal">ROUTE TO</label><select id="goal"></select></div>
+  <div class="travel"><button id="play" aria-label="Play or pause the walk">▶</button><input type="range" id="step" aria-label="Position along route" min="0" step=".01"><output id="readout"></output></div>
+  <button id="turn">Look back</button>
+  <div id="tip"></div>
+</footer>
+<dialog><form method="dialog"><button autofocus>Close</button></form><div class="label">LIVING MAPS &nbsp; / &nbsp; FIELD NOTES</div>
+<h1 id="name"></h1><p id="intro"></p>
+<h2>Find your bearings</h2><p><b>Plan</b> shows a surveyed route in red. Drag the map or orbit in <b>Bird’s-eye</b>. Use the wheel or + and − to zoom. In <b>Walk</b>, slide to the door, look back and compare all six treatments from the same spot.</p>
+<p><b>Explore</b> uses detailed geometry. Move with WASD or the on-screen arrows. Drag to look around. Use E near a door. Where stairs fit, approach from the bottom and follow the treads. Choose Walk to return to your route.</p>
+<h2>Compare the light</h2><p>Miniature uses the original settlement renderer on this survey. Materials, Architecture and Atmosphere isolate the changes. Realistic study combines them. Lightweight reduces geometry, texture detail and resolution. Mist and rain require atmospheric lighting. Animate adds movement to weather and water.</p>
+<p id="stats"></p><div id="links"></div>
+<h2>Keep the original</h2><p>Changes here affect this preview only. Import a settlement, earlier relative drawing or saved study. A footprint drawing has no guided walk. Download a separate study and keep the original viewer and file.</p>
+<button id="load">Open JSON</button> <input id="file" type="file" accept=".json" hidden><button id="save">Save study</button> <a href="notices.txt">Credits</a>
+<p id="result" role="status"></p><small>Surface photography by Rob Tuytel via Poly Haven · CC0. This experimental viewer does not load visits or send a player view.</small>
+</dialog><script>/*script*/</script></body></html>

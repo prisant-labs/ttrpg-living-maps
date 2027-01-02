@@ -2,6 +2,8 @@
 
 [Open the studio](https://projects.prisantlabs.com/ttrpg-living-maps/settlements/) · [Illustrated examples](https://projects.prisantlabs.com/ttrpg-living-maps/settlements/atlas.html) · [Technical description](SETTLEMENT-ENGINE.md) · [Acceptance record](acceptance/settlements.json)
 
+For detailed materials, free exploration, doors and stairs, open [Street studies](STREET-STUDIES.md) and import a saved survey on a copy.
+
 ## Take a three-minute tour
 
 1. **Vesperreach** · Follow the gold marker from Upper Ward to The Last Glass. The route drops nine metres. Switch from Plan to Bird’s-eye to Walk without losing your position. Use the distance slider or ▶. At 83 m press ↶ to look back through the door. Try Dusk, then switch Glow off and on. Glow filters the image. It does not move the sun.

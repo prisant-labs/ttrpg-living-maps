@@ -36,3 +36,4 @@ jobs:
           "$py" scripts/viewer-smoke.py
           "$py" scripts/settlement-smoke.py
           "$py" scripts/presentation-smoke.py
+          "$py" scripts/study-smoke.py

@@ -7,16 +7,18 @@ import {forge} from './scene-mesh.mjs'
 import {makeSky} from './scene-sky.mjs'
 import {footprint, landscape, water} from './scene-ground.mjs'
 
-function build(scene,world,box){
+function build(scene,world,box,kit){
   // Bound generated facets before allocating the first vertex. Surveys beyond
   // the interactive budget can still be read and studied on the chart.
   const complexity=world.sites.reduce((n,s)=>n+s.floors*(1+(s.w+s.d)/24),0)
   if(complexity>550||world.edges.length>180)
     throw new RangeError('Survey exceeds the 3D preview budget. Use the chart.')
   const g=forge(scene)
-  const barriers=landscape(g,scene,world,box)
+  const barriers=landscape(g,scene,world,box,kit.planting)
   water(g,world.water)
-  buildings(g,world,box.bottom)
+  const city=kit.city??buildings
+  city(g,world,box.bottom)
+  kit.dress?.(g,world)
   g.finish()
   return barriers
 }
@@ -32,11 +34,11 @@ function release(scene){
 
 // Geometry construction and camera setup also run without a WebGL context.
 // The composer is disposable, owns its resources and never edits the survey.
-export function compose(world){
+export function compose(world,kit={}){
   validate(world)
   const scene=new T.Scene(),camera=new T.PerspectiveCamera()
   const box=footprint(world),{cx,cz,y,span,high,low}=box
-  const barriers=build(scene,world,box)
+  const barriers=build(scene,world,box,kit)
   const sky=makeSky(),uniform=sky.material.uniforms
   const sun=new T.DirectionalLight(0xffdeaa),fill=new T.HemisphereLight(0xe0efff,0xffdea9)
   const hearth=new T.PointLight(0xff9a41,0,8)
@@ -60,11 +62,13 @@ export function compose(world){
   pin.lathe(0xffed8c,0,2.29,0,1,0,.83,6)
   pin.finish()
 
-  function aim({mode='air',yaw=0,pitch=mode==='walk'?0:.65,zoom=1,path=[],distance=0,closed=[],dusk=false,focus=null},aspect){
+  const effects=kit.install?.(scene,world)
+  function aim(state,aspect){
+    const {mode='air',yaw=0,pitch=mode==='walk'?0:.65,zoom=1,path=[],distance=0,closed=[],dusk=false,focus=null}=state
     const walk=mode==='walk' && path.length
     for(const [id,group] of barriers)group.visible=closed.includes(id)
     const site=focus&&world.sites.find(s=>s.id===focus)
-    const markerPose=!walk&&path.length?sample(path,distance):null
+    const markerPose=!walk&&path.length?state.position??sample(path,distance):null
     marker.visible=!!markerPose
     if(markerPose){
       marker.position.set(markerPose.x,markerPose.y,markerPose.z)
@@ -109,12 +113,13 @@ export function compose(world){
     uniform.haze.value.copy(scene.fog.color)
     scene.fog.near=walk?span*.12:Math.max(0,camera.position.distanceTo(sun.target.position)-span*.26)
     scene.fog.far=scene.fog.near+span*(walk?1.3:2.55)
+    effects?.update(state,camera,uniform)
   }
-  return {scene,camera,aim,dispose(){release(scene)}}
+  return {scene,camera,aim,dispose(){effects?.dispose();release(scene)}}
 }
 
-export function createScene(canvas,world){
-  const view=compose(world)
+export function createScene(canvas,world,kit={}){
+  const view=compose(world,kit)
   let renderer
   try{
     renderer=new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true})
@@ -123,7 +128,7 @@ export function createScene(canvas,world){
     renderer.shadowMap.autoUpdate=false
     renderer.toneMapping=T.ACESFilmicToneMapping
     renderer.toneMappingExposure=1.07
-    renderer.setPixelRatio(Math.min(globalThis.devicePixelRatio||1,1.5))
+    renderer.setPixelRatio(Math.min(globalThis.devicePixelRatio||1,kit.pixelRatio??1.5))
   }catch(error){
     view.dispose()
     throw error
@@ -137,11 +142,12 @@ export function createScene(canvas,world){
       if(canvas.width!==Math.floor(width*ratio)||canvas.height!==Math.floor(height*ratio))
         renderer.setSize(width,height,false)
       view.aim(state,width/height)
-      const light=JSON.stringify([state.dusk,state.closed])
+      const light=JSON.stringify([state.dusk,state.closed,state.open])
       renderer.shadowMap.needsUpdate=light!==previousLight
       if(state.grade)finish.render(width<700)
       else renderer.render(view.scene,view.camera)
       previousLight=light
+      return {calls:renderer.info.render.calls,triangles:renderer.info.render.triangles}
     },
     dispose(){finish.dispose();view.dispose();renderer.dispose()}
   }

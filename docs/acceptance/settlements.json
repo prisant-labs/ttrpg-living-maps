@@ -1,28 +1,36 @@
 {
   "name": "Shared settlements and portable map copies",
   "owner": "Living Maps engine and studio maintainers",
-  "claim": "A port, a branching valley and a dry hill town share one survey format, plan, overhead view, guided walk, lighting and reversible building edits.",
-  "counterexample": "Close both river crossings, obstruct a surveyed centre line, move a doorway, raise terrain into a room or supply an unknown version. A refused load must preserve the current survey.",
-  "compatibility": "Keep previous editors and readers. District projection is one-way and approximate. A settlement file is not a campaign visit.",
-  "visual": "Compare the port stair and door, inland detour, roof change, interior reverse view, day and dusk at desktop and narrow sizes. Inspect saved PNGs and the no-WebGL fallback.",
-  "limit": "Authored street layouts, surveyed walks and illustrative rooms. No general body collision, upper-floor navigation or visitor acceptance claim.",
-  "next": "Try an independently authored layout, measure clearance and observe a first-time visitor.",
+  "claim": "The port, branching valley, dry hill and chalk town share a survey reader, plan, orbit and guided route. An opt-in study uses that survey for six rendering treatments, free movement, door controls and stairs on compatible lots.",
+  "counterexample": "Obstruct both crossings, disconnect a target, enter a closed door, close one on a walker, corrupt a study or change its runtime. Keep the accepted file on refusal.",
+  "compatibility": "Keep previous editors and visits. District projection is approximate and one-way. Assess files and dependencies before creating separate versioned copies. Test restoration from the original.",
+  "visual": "Compare the same walk pose across all six profiles, stair, daylight, wet surfaces and dusk. Inspect plan, orbit, guided and free views, narrow controls and WebGL fallback.",
+  "limit": "Authored streets, illustrative rooms, a standing walker and one accessible upper floor where stairs fit. No full campaign conversion, real device certification or visitor acceptance claim.",
+  "next": "Check overhead clearance, imported layout extremes and first-time exploration on real devices.",
   "covers": [
     "engine/settlements/",
-    "studio/settlements"
+    "studio/settlements",
+    "studio/study"
   ],
   "examples": [
     "Vesperreach",
     "Ashbell Vale",
-    "Hearth Tor"
+    "Hearth Tor",
+    "Trindle Chalk"
   ],
   "tests": [
     "tests/settlements.test.mjs",
+    "tests/detail-edition.test.mjs",
+    "tests/detail-walk.test.mjs",
+    "tests/detail-city.test.mjs",
+    "tests/detail-light.test.mjs",
+    "tests/detail-planting.test.mjs",
+    "tests/study-audit.test.mjs",
     "tests/settlement-district.test.mjs",
     "tests/settlement-view.test.mjs",
     "tests/settlement-scene.test.mjs"
   ],
-  "user": "docs/SETTLEMENTS.md",
+  "user": "docs/STREET-STUDIES.md",
   "technical": "docs/SETTLEMENT-ENGINE.md",
   "agent": "AGENTS.md"
 }

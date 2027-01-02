@@ -9,7 +9,7 @@ export function viewport(bounds,width,height,zoom,pan) {
   return {scale,X:x=>width/2+pan.x+(x-cx)*scale,Z:z=>height/2+pan.z+(z-cz)*scale}
 }
 
-export function chart(canvas,world,{path,distance,zoom,pan,closed,site,mini,dusk}) {
+export function chart(canvas,world,{path,distance,zoom,pan,closed,site,mini,dusk,props=[],roads=[],plots=[],bearing,position}) {
   const c=canvas.getContext('2d')
   const W=canvas.clientWidth,H=canvas.clientHeight,r=Math.min(devicePixelRatio,2)
   const header=mini?0:56, footer=mini?0:50
@@ -85,6 +85,23 @@ export function chart(canvas,world,{path,distance,zoom,pan,closed,site,mini,dusk
       line([[px,py-size],[px,py+size],[px-size*.55,py]],'#475d48',.8)
     }
   }
+  for(const {grain,area} of plots){
+    const pts=area.map(([x,z])=>[X(x),Z(z)])
+    line(pts,'#938258',1,grain?'#d7ae65':'#98ad56')
+    for(let i=.04;i<1;i+=.09){
+      const at=(a,b)=>pts[a].map((n,k)=>n+i*(pts[b][k]-n))
+      line([at(0,1),at(3,2)],'#65472455',1)
+    }
+  }
+  for(const {a,b,width} of roads)
+    line([[X(a[0]),Z(a[1])],[X(b[0]),Z(b[1])]],'#ac885481',Math.max(1,width*s))
+  for(const p of props){
+    const x=X(p.x),z=Z(p.z)
+    if(p.kind==='tree'){
+      dot(x,z,Math.max(2,1.6*s),'#486140')
+      dot(x-.4*s,z-.4*s,Math.max(1,s),'#97a35a')
+    }else dot(x,z,Math.max(2,s),p.kind==='well'?'#357888':'#9c5033')
+  }
   for(const outer of [true,false])for(const edge of world.edges){
     const a=nodes.get(edge.a),d=nodes.get(edge.b)
     const w=Math.max(2,s*edge.width),strong=edge.kind==='bridge'
@@ -131,18 +148,21 @@ export function chart(canvas,world,{path,distance,zoom,pan,closed,site,mini,dusk
     dot(x,y,10,'#9d3621');for(const i of [-1,1])line([[x-4,y-4*i],[x+4,y+4*i]],'#fff5cf',2)
   }
   if(!mini){
-    const used=[]
+    const marker=position??(path.length?sample(path,distance):null)
+    const used=marker?[{x:X(marker.x),z:Z(marker.z),w:26}]:[]
+    const label=world.sites.find(t=>t.id===site)?.name??path.at(-1)?.name
     function text(str,x,z,w,align='center'){
       c.textAlign=align;c.lineWidth=3.7;c.strokeStyle='#fff4d8';c.fillStyle='#193332'
       c.strokeText(str,x,z,w);c.fillText(str,x,z,w)
     }
     c.font='700 '+(W<620?14:17)+'px EB,serif'
     for(const t of [...world.sites].sort((a,b)=>Number(b.id===site)-Number(a.id===site)||b.doors.length-a.doors.length)){
-      if(!t.name)continue
-      const x=X(t.x),z=Z(t.z)-t.d*s/2-9
-      const w=Math.min(c.measureText(t.name).width,162)
+      const title=t.id===site?label:t.name
+      if(!title||(t.id!==site&&title===label&&site))continue
+      const x=X(t.x),z=Z(t.z)-t.d*s/2-(t.id===site?31:9)
+      const w=Math.min(c.measureText(title).width,162)
       if(x<w/2+5||x>W-w/2-5||z<75||z>H-30||used.some(a=>Math.abs(x-a.x)<(a.w+w)/2+10&&Math.abs(z-a.z)<23))continue
-      text(t.name,x,z,162);used.push({x,z,w})
+      text(title,x,z,162);used.push({x,z,w})
     }
     c.font='700 12px DM,sans-serif'
     if(W>410){
@@ -156,10 +176,10 @@ export function chart(canvas,world,{path,distance,zoom,pan,closed,site,mini,dusk
     }
   }
   if(path.length){
-    const p=sample(path,distance),x=X(p.x),z=Z(p.z)
+    const p=position??sample(path,distance),x=X(p.x),z=Z(p.z)
     const size=mini?5:10
     dot(x,z,size+2,'#fffaeb');dot(x,z,size,ink)
-    c.save();c.translate(x,z);c.rotate(p.yaw)
+    c.save();c.translate(x,z);c.rotate(bearing??p.yaw)
     line([[0,-size*1.3],[size*.6,size*.6],[0,size*.25],[-size*.6,size*.6]],ink,.7,'#ffcd56');c.restore()
   }
   return (x,z)=>lots.findLast(t=>{

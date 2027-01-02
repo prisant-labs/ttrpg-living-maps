@@ -4,6 +4,10 @@
 
 [Compare with plain Three.js](https://projects.prisantlabs.com/ttrpg-living-maps/settlements/three-comparison.html) · [How to reproduce the comparison](three-comparison/README.md)
 
+## Opt-in street studies
+
+[Street studies](STREET-STUDIES.md) extend this base with a separate versioned viewer, [door and stair geometry](DETAIL-WALK.md), [modular buildings](DETAIL-CITY.md), [environment](DETAIL-LIGHT.md), [planting](DETAIL-PLANTING.md) and [compatibility tooling](STUDY-AUDIT.md). The standard editor retains the original guided behavior. Constraints below describe that editor unless indicated.
+
 ## What is shared
 
 | Responsibility | Implementation and boundary |

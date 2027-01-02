@@ -81,7 +81,7 @@ function barrier(root,edge,a,b){
   return group
 }
 
-export function landscape(g,root,world,{bottom,span}) {
+export function landscape(g,root,world,{bottom,span},planting=true) {
   const nodes=new Map(world.nodes.map(n=>[n.id,n]))
   const roads=world.edges.filter(e=>e.kind!=='room').map(e=>[e,nodes.get(e.a),nodes.get(e.b)])
   const clear=(x,z)=>!world.sites.some(s=>Math.hypot(x-s.x,z-s.z)<Math.hypot(s.w,s.d)/2+2.8)
@@ -125,7 +125,7 @@ export function landscape(g,root,world,{bottom,span}) {
       const top=p=>[p[0],-.103,p[1]]
       face(tint(hue<.3?0x8d9a53:0x98a75e,.74+.49*hue),top([a,b]),top([a,v]),top([c,v]),top([c,b]))
     }
-    const count=w*d/Math.max(25,span*span/1250)
+    const count=planting?w*d/Math.max(25,span*span/1250):0
     for(let i=0;i<count && trees<360 && attempts<2600;i++) {
       attempts++
       const a=w*random()-.5*w,b=d*random()-.5*d

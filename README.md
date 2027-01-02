@@ -8,6 +8,10 @@ Living Maps is a tabletop mapmaking project. The goal is to turn a written brief
 
 Participating viewers can use the [two-screen DM guide](docs/PRESENTATION.md). [Engine integration and compatible edition updates](docs/PRESENTATION-ENGINE.md) describe opt-in behavior and the release checks.
 
+## Explore an upgraded settlement
+
+[Visit the street study](https://projects.prisantlabs.com/ttrpg-living-maps/settlements/phandalin/) · [Try six treatments, doors and stairs](docs/STREET-STUDIES.md) · [Assess a library](docs/STUDY-AUDIT.md)
+
 ## Get started
 
 **[What does Living Maps add to Three.js?](https://projects.prisantlabs.com/ttrpg-living-maps/settlements/three-comparison.html)** Compare matched views, reroute a walk and inspect the engine boundaries. The [self-contained comparison](docs/three-comparison.html) also works offline.

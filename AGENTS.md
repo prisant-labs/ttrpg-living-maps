@@ -32,6 +32,10 @@ Read the [shared model](docs/SETTLEMENT-ENGINE.md) and [visitor exercise](docs/S
 
 Use [the host interface](docs/PRESENTATION-ENGINE.md) for new interactive maps. Keep the shared bundle out of native scene code. Require all map IDs, player sheets, display and motion hooks, fail on a changed script, and exercise every adapter before releasing an edition. Use the offline browser test `python scripts/presentation-smoke.py` after building. Review imagery and player disclosure independently. Preserve previous copies.
 
+## Street studies
+
+Read the [study guide](docs/STREET-STUDIES.md) and [batch assessment procedure](docs/STUDY-AUDIT.md). Keep site data out of engine modules. Handle eligibility per feature in the [settlement policies](scripts/eligibility/settlements.mjs). Check the same pose across treatments. A valid descriptor only verifies its presentation contract. Keep private sources and reports local, and offer conversion only on a separate copy. Preserve the original viewer and data. Run the offline study browser exercise in addition to previous checks. Document asset sources, rights, packing and fallbacks.
+
 ## Checks
 
 Use Node.js 22. Run `npm ci` on a fresh checkout and `npm run check` before committing. The checks cover the repository and example data. Document any additional manual or visual verification with the change.

@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Added [Street studies](docs/STREET-STUDIES.md) with six treatments, photographic textures, daylight and weather, planted streets, doors, free movement and one upper floor on qualifying layouts. Older editors retain their existing rendering path.
+- Added [batch assessment](docs/STUDY-AUDIT.md), a versioned study format, dependency checks, per-feature eligibility and separate preview copies. The presentation result and spatial assessment are separate.
+- Added automated offline checks of the study viewer alongside the earlier viewers. Device performance and first-time use still need observation.
+
 - Added [shared DM presentation and scene motion](docs/PRESENTATION.md) for participating maps, including an offline renderer bundle, player-window checks, safe camera transitions and a [compatible-copy upgrader](docs/PRESENTATION-ENGINE.md).
 
 ### January 1, 2027 · Shared settlements preview

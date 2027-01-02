@@ -1,4 +1,123 @@
-<!doctype html><html data-map="wave" lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><script src="../../light.js"></script><script src="../../state.js"></script><script src="../../presentation.js"></script><script src="player-art.js"></script><script src="../../start.js"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wave Echo Cave • GM survey</title>
+<!doctype html><html data-map="wave" lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><script data-site="wave" id="map-screen-controls">// Field map controls. Presentation and the native camera remain independent.
+(()=>{
+const key=document.currentScript.dataset.site
+const town=key==='phandalin'
+const setting='phandelver:display:townsfolk'
+let people=false
+try{people=localStorage.getItem(setting)==='show'}catch{}
+window.fieldPeopleVisible=()=>people
+function start(){
+ const stage=key==='conyberry'?document.querySelector('#plan')?.closest('figure'):document.querySelector(({atlas:'#glass',castle:'#window',redbrand:'.stage',agatha:'#frame',thundertree:'#frame',tor:'#frame'})[key]||'#stage')
+ if(!stage)return
+ const css=document.createElement('style')
+ css.textContent=`
+ @media screen{
+ .field-relative{position:relative!important}
+ .field-image-only{position:fixed!important;inset:0!important;box-sizing:border-box!important;z-index:2147483647!important;max-width:none!important;max-height:none!important;min-height:0!important;min-width:0!important;width:100vw!important;height:100dvh!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#122827!important;aspect-ratio:auto!important;overflow:hidden!important}
+ .field-image-only>canvas:not([data-living-atmosphere])${key==='thundertree'?':not(#ink)':key==='owl'?':not(#map)':''},.field-image-only canvas[data-field-main]{width:100%!important;height:100%!important;max-height:none!important;max-width:none!important;aspect-ratio:auto!important;object-fit:contain!important}
+ #stage.field-image-only{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ ${key==='owl'?'#stage.field-image-only #map{width:auto;height:auto;max-width:100%;max-height:100%}':''}
+ .field-image-only>.toolbar,.field-image-only>figcaption{display:none!important}
+ .field-image-only #map:not(canvas){height:100%!important;max-height:none!important;width:100%!important}
+ .field-image-only #map svg{width:100%!important;height:100%!important}
+ html.field-open{overflow:hidden!important}
+ html.field-open lm-presentation,html.field-open ph-tools,html.field-open body>canvas[data-living-atmosphere]{display:none!important}
+ #stage.field-image-only #motion{bottom:14px!important}
+ ${town?'#stage:not(.field-image-only) #motion{bottom:56px!important}#motion button{line-height:1.2;min-height:36px}':''}
+ }
+ @media print{field-screen{display:none!important}}`
+ document.head.append(css)
+ if(getComputedStyle(stage).position==='static')stage.classList.add('field-relative')
+ const host=document.createElement('field-screen')
+ const root=host.attachShadow({mode:'open'})
+ root.innerHTML=`<style>
+ :host{all:initial;position:absolute;right:10px;top:10px;z-index:100;display:flex;gap:5px;line-height:1}
+ button{cursor:pointer;display:inline-flex;align-items:center;gap:7px;font:600 13px/1.1 system-ui;border:1px solid #ffefc961;color:#fff2d9;background:#122d2af2;padding:9px 11px;box-shadow:0 2px 8px #08151438;border-radius:7px;min-height:38px}
+ button:hover{background:#276452}button:focus-visible{outline:3px solid #ffc75c;outline-offset:2px}
+ svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linejoin:round}
+ #people:before{content:"";width:9px;height:9px;border:1px solid #f5e2b9;border-radius:50%}
+ #people[aria-pressed=true]:before{background:#8be6ac;border-color:#8be6ac}
+ @media(max-width:630px){:host{right:6px;top:6px}#full span{display:none}button{padding:8px 10px;font-size:12px}}
+ @media print{:host{display:none}}
+ </style>${town?'<button type="button" id="people" aria-label="Show moving townsfolk"></button>':''}<button type="button" id="full" aria-keyshortcuts="F"><svg viewBox="0 0 20 20" aria-hidden="true"><path/></svg><span></span></button>`
+ stage.append(host)
+ const b=root.getElementById('full')
+ let sky=null,fitted=false,restore=null,lastFocus=null,opening=false
+ const active=()=>fitted||document.fullscreenElement===stage
+ function label(){
+  const text=active()?'Exit full screen':'Full screen'
+  b.title=text+' (F)';b.setAttribute('aria-label',text)
+  b.querySelector('span').textContent=text
+  b.querySelector('path').setAttribute('d',active()?'M7 2v5H2m11-5v5h5M7 18v-5H2m11 5v-5h5':'M2 7V2h5m11 5V2h-5M2 13v5h5m11-5v5h-5')
+ }
+ function settle(){
+  const on=active()
+  if(on&&!sky){
+   sky=document.querySelector('body>canvas[data-living-atmosphere]')
+   if(sky)stage.append(sky)
+  }else if(!on&&sky){document.body.append(sky);sky=null}
+  stage.classList.toggle('field-image-only',on)
+  document.documentElement.classList.toggle('field-open',on)
+  label()
+  if(!on&&restore){window.scrollTo(...restore);restore=null;lastFocus?.focus?.({preventScroll:true})}
+  requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))
+ }
+ async function toggle(){
+  if(opening||(!active()&&(!stage.clientWidth||!stage.clientHeight)))return
+  if(document.fullscreenElement===stage){await document.exitFullscreen();return}
+  if(fitted){fitted=false;settle();return}
+  if(document.fullscreenElement||document.querySelector('lm-display')||document.querySelector(':modal'))return
+  restore=[scrollX,scrollY];lastFocus=document.activeElement
+  opening=true
+  try{
+   if(!stage.requestFullscreen||!document.fullscreenEnabled)throw Error()
+   await stage.requestFullscreen()
+  }catch{fitted=true}
+  finally{opening=false;settle()}
+ }
+ label()
+ b.addEventListener('click',toggle)
+ for(const name of ['pointerdown','pointerup','mousedown','touchstart','click','dblclick'])host.addEventListener(name,e=>e.stopPropagation())
+ document.addEventListener('fullscreenchange',settle)
+ addEventListener('pagehide',()=>{fitted=false;settle()})
+ window.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.isComposing||e.composedPath().some(n=>n.isContentEditable||n.matches?.('input,select,textarea,dialog,[role=textbox]')))return
+  if((e.key.toLowerCase()==='f'||(e.key==='Escape'&&fitted))&&(active()||stage.clientWidth&&stage.clientHeight)){
+   e.preventDefault();e.stopImmediatePropagation();toggle()
+  }
+ },true)
+ if(town){
+  const p=root.getElementById('people')
+  const paint=()=>{p.setAttribute('aria-pressed',String(people));p.textContent=people?'People on':'People off';p.title=people?'Hide moving townsfolk':'Show moving townsfolk'}
+  const update=()=>{paint();window.dispatchEvent(new Event('field:figures'))}
+  p.onclick=()=>{people=!people;try{localStorage.setItem(setting,people?'show':'hide')}catch{}update()}
+  addEventListener('storage',e=>{if(!e.key||e.key===setting){people=e.newValue==='show';update()}})
+  paint()
+  const motion=document.getElementById('motion')
+  function labels(){
+   const buttons=[...motion.querySelectorAll('button')]
+   if(buttons.length!==4)return
+   if(buttons[1].textContent==='↑'){
+    motion.insertBefore(buttons[2],buttons[1])
+    ;[buttons[1],buttons[2]]=[buttons[2],buttons[1]]
+   }
+   const walk=document.getElementById('walk').getAttribute('aria-pressed')==='true'
+   for(const [index,symbol,name] of [[1,'−',walk?'Step back':'Zoom out'],[2,'+',walk?'Step forward':'Zoom in']]){
+    const button=buttons[index]
+    if(button.textContent===symbol)continue
+    button.textContent=symbol;button.title=name;button.setAttribute('aria-label',name)
+   }
+  }
+  new MutationObserver(labels).observe(motion,{childList:true})
+  labels()
+ }
+ const mount=()=>{if(host.parentNode!==stage)stage.append(host)}
+ new MutationObserver(mount).observe(stage,{childList:true})
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start)
+else start()
+})()
+</script><script src="../../light.js"></script><script src="../../state.js"></script><script src="../../presentation.js"></script><script src="player-art.js"></script><script src="../../start.js"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wave Echo Cave • GM survey</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#e8e3d4;background:#0d171f;font:15px/1.45 system-ui,sans-serif}a{color:#9cd6ca;text-underline-offset:4px}header,nav,.row,footer,.controls{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}header{border-bottom:1px solid #34404a;padding:14px 3vw;justify-content:space-between}header strong{font:24px Georgia;color:#ffdb9c}main{max-width:1560px;margin:auto;padding:20px 3vw;display:grid;grid-template-columns:minmax(0,1fr) minmax(325px,31%);gap:26px}section,aside{min-width:0}h1,h2{font:normal clamp(26px,3vw,42px)/1.1 Georgia;margin:9px 0 14px;color:#faecd3}h2{font-size:23px;margin:0 0 .55em}small,.fine,footer{font-size:13px;color:#b1c4c9}.tag{font:bold 11px/1.45 system-ui;color:#efb974;letter-spacing:2px;text-transform:uppercase}button,select,input,textarea,.link{background:#203340;border:1px solid #405662;border-radius:6px;color:#edf0e8;font:inherit;min-height:40px;padding:.46rem .72rem;max-width:100%;cursor:pointer;text-decoration:none}button:hover,.link:hover,select:hover{border-color:#e7bd7d;background:#354954}button.active,button[aria-pressed=true]{background:#ebc38b;color:#241c15;border-color:#ffdc96}button:disabled{opacity:.5;cursor:default}button:focus-visible,a:focus-visible,:focus-visible{outline:3px solid #ffbd69;outline-offset:2px}nav{justify-content:space-between;margin-bottom:12px}#stage{height:clamp(385px,57vh,760px);border-radius:11px;border:1px solid #445564;background:#13232b;overflow:hidden;position:relative;touch-action:pan-y}#stage svg,#stage canvas{display:block;width:100%;height:100%}#stage g[data-room]{cursor:pointer}#stage g[data-room]:hover rect:first-of-type{fill:#ffcd82}#stage:focus-visible{outline-offset:-4px}.controls{margin-top:10px}p{margin:8px 0 13px}.panel,details{padding:14px 0;border-top:1px solid #344853}details[open] summary{margin-bottom:10px}summary{cursor:pointer;color:#ffdb9c;font:19px Georgia}label{display:flex;gap:8px;align-items:center;min-height:36px}input[type=checkbox]{width:18px;height:18px;min-height:0;accent-color:#dcac69}textarea{width:100%;cursor:text}#links button{display:block;text-align:left;width:100%;margin-top:7px;font-size:14px}#links button b{color:#f5ce8d}#links small{display:block}#flash{color:#94e7ce;min-height:24px;margin-top:6px}.top{align-self:start;position:sticky;top:8px}.mark{color:#82d6be}#pick{width:100%}#facts{margin-top:10px}#print{display:none}#help{margin:0 0 12px}footer{padding:2vh 3vw;border-top:1px solid #405662}#status{color:#90dcca}.left{margin-right:auto}#legend{color:#e4c698}input[type=number]{width:6em}#release{background:#1c3039;padding:14px;border-radius:8px}
 @media(max-width:850px){main{display:block;padding:15px}header{padding:12px 15px}.top{position:static}#stage{height:50svh;min-height:325px}button,select,.link{min-height:44px;font-size:14px;padding:7px 10px}nav,.row,header{gap:6px}aside{margin-top:12px}h1{font-size:28px}.controls{gap:5px}.fine{font-size:13px}}

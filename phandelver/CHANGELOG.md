@@ -1,5 +1,9 @@
 # Phandelver changelog
 
+## Pages controls · 2 January 2027
+
+Choose Full screen on a map or press F. Press F again or Escape to return. In Phandalin, − and + zoom the aerial view or step back and forward in Walk. Moving townsfolk start hidden. Tap People off to show them. This preference carries between both town viewers without affecting weather, lights or party saves. The archived ZIP retains its original controls.
+
 ## Field edition 1.3.0 · 2 January 2027
 
 [Explore Cragmaw Hideout](stream-cave/index.html) · [Original cave](sites/hideout/index.html)

@@ -1,115 +1,115 @@
 [
   {
-    "version": "Field edition 1.1.0",
-    "date": "2027-01-01",
+    "version": "Field edition 1.3.0 · Pages controls",
+    "date": "2027-01-02",
     "place": "Phandalin",
     "url": "sites/phandalin/index.html",
-    "sha256": "794f425e4a756005486dc381dc5f161d8954839a8b762e7652a3af7acb320de5"
+    "sha256": "865747a1386974ba9d2d8ab9cdf0a3e58081b040800689c1a731f291d4313646"
   },
   {
-    "version": "Field edition 1.1.0",
-    "date": "2027-01-01",
+    "version": "Field edition 1.3.0 · Pages controls",
+    "date": "2027-01-02",
     "place": "Stonehill Inn",
     "url": "sites/stonehill/index.html",
-    "sha256": "6bc5da799bccc4a14fc7921dee88ea8ceb31b19a655e8621de4c148f5c36e47f"
+    "sha256": "a02956378090f76c56a32a2f4a10adc932868e84971b6cfd351fbf190259102c"
   },
   {
-    "version": "Field edition 1.1.0",
-    "date": "2027-01-01",
+    "version": "Field edition 1.3.0 · Pages controls",
+    "date": "2027-01-02",
     "place": "Sword Coast region",
     "url": "atlas/index.html",
-    "sha256": "1ef4c66e09b210b33ad3954347ea44e37af51831fe6010a81c47f9313214994b"
+    "sha256": "bdf0264708721b8473796bc66e2e4aecd7e98d724526c70c0ebd84920f7a999a"
   },
   {
-    "version": "Field edition 1.1.0",
-    "date": "2027-01-01",
+    "version": "Field edition 1.3.0 · Pages controls",
+    "date": "2027-01-02",
     "place": "Neverwinter departure",
     "url": "road/neverwinter/index.html",
-    "sha256": "f5a98b8ee0ccd816a55f7074f67ba95782079b2d9f9ecf30eebe1b6172c20490"
+    "sha256": "47a16381410d023847f83f3aedc4c08ebd74f624c9420b3d43e4063ed04f49b4"
   },
   {
-    "version": "Field edition 1.1.0",
-    "date": "2027-01-01",
+    "version": "Field edition 1.3.0 · Pages controls",
+    "date": "2027-01-02",
     "place": "Triboar Trail wilderness",
     "url": "road/wilds/index.html",
-    "sha256": "570ce1b3f82b679f27af17290898546618d23d6b3e73796a81a9072cfbaad76e"
+    "sha256": "35cceb2d8448903858350e2bc1b8b06b54cb49461da93ba39d291a0e826b98de"
   },
   {
-    "version": "Field edition 1.1.0",
-    "date": "2027-01-01",
+    "version": "Field edition 1.3.0 · Pages controls",
+    "date": "2027-01-02",
     "place": "Goblin Ambush",
     "url": "road/ambush/index.html",
-    "sha256": "b1362a7813a3b678c0f210c4e55487a1657dd7081169948b0a914991a327fc0e"
+    "sha256": "5cb584c3f4113e99adffecdef8e9026eafb18725684dd34e6354d042c0dd25d4"
   },
   {
-    "version": "Field edition 1.1.0",
-    "date": "2027-01-01",
+    "version": "Field edition 1.3.0 · Pages controls",
+    "date": "2027-01-02",
     "place": "Goblin Trail",
     "url": "road/goblin-trail/index.html",
-    "sha256": "c1f55dfa0e32cfffdf4793d8d32b5fd9b4fe8a495b9415b43ea8ab83dfefdb57"
+    "sha256": "127cf9cd5f056829f63ae7e38b1f64f972a459274116d5159e0343ac7edf33b0"
   },
   {
-    "version": "Field edition 1.1.0",
-    "date": "2027-01-01",
+    "version": "Field edition 1.3.0 · Pages controls",
+    "date": "2027-01-02",
     "place": "Cragmaw Hideout",
     "url": "sites/hideout/index.html",
-    "sha256": "1878658379879924de16a8bb4eb5afd509502b21b90d391742951a81d9cf314f"
+    "sha256": "33ec2c3dd767b115bd632381b49c593c1466996643b121d4d5fcf32a59cf042d"
   },
   {
-    "version": "Field edition 1.1.0",
-    "date": "2027-01-01",
+    "version": "Field edition 1.3.0 · Pages controls",
+    "date": "2027-01-02",
     "place": "Redbrand Hideout",
     "url": "sites/redbrand/index.html",
-    "sha256": "41010ec69ce57188c86f74248ce33234c13e635441656a32f88da0481dce1c7a"
+    "sha256": "da5ac0f43ef03b6b905b5a8b12a746fbf525a29854498a5ac1097fa9905caaa8"
   },
   {
-    "version": "Field edition 1.1.0",
-    "date": "2027-01-01",
+    "version": "Field edition 1.3.0 · Pages controls",
+    "date": "2027-01-02",
     "place": "Conyberry",
     "url": "sites/conyberry/index.html",
-    "sha256": "3b45ae4c81b685d9f1bd4cf7c4a9823fe83426871f6cde2f1e153f6d0c96851e"
+    "sha256": "896784aa4dd6b6e0134e91150179fea5ad49514b44028298ebf61caca4ac18d7"
   },
   {
-    "version": "Field edition 1.1.0",
-    "date": "2027-01-01",
+    "version": "Field edition 1.3.0 · Pages controls",
+    "date": "2027-01-02",
     "place": "Agatha’s Lair",
     "url": "sites/agatha/index.html",
-    "sha256": "42d5a6ce7f726768f57742c474b9dcc926224ff38648c128c20450240382d3a6"
+    "sha256": "31ab05514957608e15ab1db019a380f35c7a4fc1252560315fd14aa61c215bf3"
   },
   {
-    "version": "Field edition 1.1.0",
-    "date": "2027-01-01",
+    "version": "Field edition 1.3.0 · Pages controls",
+    "date": "2027-01-02",
     "place": "Old Owl Well",
     "url": "sites/owl/index.html",
-    "sha256": "2df82d42a859a1dd6603abef4d757c80914b5e511a6fd284ea259d847b80aab1"
+    "sha256": "58aa9b1f58969ac6597560ffd93f7337c380b76abc6b37883d694d75377133bf"
   },
   {
-    "version": "Field edition 1.1.0",
-    "date": "2027-01-01",
+    "version": "Field edition 1.3.0 · Pages controls",
+    "date": "2027-01-02",
     "place": "Ruins of Thundertree",
     "url": "sites/thundertree/index.html",
-    "sha256": "e71323f497a9f91e2c27711cb44fbcdf67431d5446f4f64c9a2d2cc7187da90f"
+    "sha256": "a851a3c5a3a876faad4128a1cf0d5eb006d0ba4ee9482a7e29e14ecf920d872c"
   },
   {
-    "version": "Field edition 1.1.0",
-    "date": "2027-01-01",
+    "version": "Field edition 1.3.0 · Pages controls",
+    "date": "2027-01-02",
     "place": "Wyvern Tor",
     "url": "sites/tor/index.html",
-    "sha256": "8f7df3642fe4d225bd647a1b7218d6f0614bcc47657943ddd10d3c5bbbb4c826"
+    "sha256": "d1d6328a1fa4b5601d664c0c86d880217be0b164aa9caea91eb0e6dfec9e2728"
   },
   {
-    "version": "Field edition 1.1.0",
-    "date": "2027-01-01",
+    "version": "Field edition 1.3.0 · Pages controls",
+    "date": "2027-01-02",
     "place": "Cragmaw Castle",
     "url": "sites/castle/index.html",
-    "sha256": "8988c8d89484bef094efa75897881cdec53c2aa443d45f5e0bcb5d7f377af57f"
+    "sha256": "b770af6dd43cd559dab6c8e495b18966c4b77bae3f050c422bce2ee2a59586ca"
   },
   {
-    "version": "Field edition 1.1.0",
-    "date": "2027-01-01",
+    "version": "Field edition 1.3.0 · Pages controls",
+    "date": "2027-01-02",
     "place": "Wave Echo Cave",
     "url": "sites/wave/index.html",
-    "sha256": "353306f5dceaae47e4d4fa5f238eb129000a1cebc969729e48eb9adfa9edd67e"
+    "sha256": "b6e4e5a145591236ebecbc47a84046db7e0daad9a66d68f19a370969300ae06d"
   },
   {
     "version": "District preview",

@@ -20,6 +20,18 @@ The measured pair must use one unit. Retain the generic reader for proposals, un
 
 [Valley](../studio/crossing/valley.mjs) calculates seasonal cover and closures, then [checks the centreline](../engine/settlements/clearance-route.mjs) for two standing bodies in both directions. A larger body can fail a route that looks connected. Avoidance changes the proposed itinerary. A closure changes movement. Unseen leaves on other links are assumed open. The route marker is a survey tool. The older street study keeps its own guided journey semantics. The [print reader](../engine/settlements/route-atlas.mjs) accepts explicit hold and avoid inputs so an unsafe route contributes no marks.
 
+## Riverwalk readers
+
+| Reader | Input to the eligibility command | Boundary |
+| --- | --- | --- |
+| [Current](../engine/settlements/current.mjs) | A wet survey | Draw the same sampled position in both views. Stop is a fraction of channel distance. Travel is a fraction of simulated time. The head can slow or stop without changing navigation. |
+| [Cistern](../engine/settlements/cistern.mjs) | World, site id and optional alternate boolean | Recompute from a matching landscape. Litres in equal additional stored litres plus outflow. A basin retains the discharge. A channel receives it. No cumulative weather or saved inventory. |
+| [Stone courses](../engine/settlements/masonry.mjs) | World, doorId and unsigned 32-bit seed | Course geometry fits the centred study sill. Keep the original wall and disable the ten base blocks while showing a bond. |
+| [Window sight](../engine/settlements/window-sight.mjs) | World and doorId | Use the observed study leaf and sill coordinates. Signed turns range from −1 to 1. The marker models the local wall, bars and door. It cannot certify distant visibility. |
+| [Roof forms](../engine/settlements/roof-form.mjs) | World and unsigned 32-bit seed | The same tiles inform the plan and relief. Unsupported lots fall back. Caps are cartographic and do not redefine shelter, drainage or lot sizes. |
+
+See [eligibility examples](../tests/eligibility.test.mjs) for exact JSON keys. A compatible input permits a separate review. Return to the unchanged survey by closing the workshop. No new visit format or release migration is needed.
+
 ## Recovery and editing
 
 ### Read each recommendation independently

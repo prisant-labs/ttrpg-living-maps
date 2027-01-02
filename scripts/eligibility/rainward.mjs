@@ -16,6 +16,12 @@ import {sample} from '../../engine/settlements/walk.mjs'
 import {roomLayout} from '../../engine/settlements/detail-walk-layout.mjs'
 import {landingGuide} from '../../engine/settlements/landing-guide.mjs'
 import {validateMap} from '../../engine/presentation/contract.mjs'
+import {stoneCourses} from '../../engine/settlements/masonry.mjs'
+import {current} from '../../engine/settlements/current.mjs'
+import {cistern} from '../../engine/settlements/cistern.mjs'
+import {roofForms} from '../../engine/settlements/roof-form.mjs'
+import {windowSight} from '../../engine/settlements/window-sight.mjs'
+import {openingState} from '../../engine/settlements/opening.mjs'
 
 const policy=(name,requires,test,accepts,adoption='preview-copy')=>({
  id:'rainward-'+name,requires,adoption,accepts,
@@ -24,6 +30,36 @@ const policy=(name,requires,test,accepts,adoption='preview-copy')=>({
  rollback:'Discard the preview. Return to the original survey, viewer and visit.'
 })
 export default [
+ policy('profiles','A world and unsigned 32-bit seed with at least one eligible roof. Keep existing silhouettes on unsupported lots.',
+  'roof-form',s=>{
+   const {world,seed}=JSON.parse(s)
+   return Number.isInteger(seed)&&roofForms(world,seed).size>0
+  },'author-review'),
+ policy('windows','A world and matching study doorId with a clear ray to both windows from the hall. This does not authorize a reveal.',
+  'window-sight',s=>{
+   const {world,doorId}=JSON.parse(s)
+   const sight=windowSight(world,doorId,openingState({width:2,height:2.45,open:true,blocked:false}))
+   return sight.sample(-1).clear&&sight.sample(1).clear
+  },'gm-review'),
+ policy('stone-courses','A world, centred south doorId and unsigned 32-bit seed. Inspect window and beam clearances before changing the wall.',
+  'masonry',s=>{
+   const {world,doorId,seed}=JSON.parse(s)
+   return stoneCourses(world,doorId,seed).length>0
+  },'author-review'),
+ policy('current','An open surveyed water ribbon that supports a trace. No crossing rights are granted.',
+  'current',s=>{
+   const world=open(s)
+   if(!world.water.length)return false
+   const trace=current(world,createLandscape(world,{enabled:true}))
+   return trace.at(.5).marks.length>0&&trace.at(1).head.metres===trace.length
+  }),
+ policy('cistern','A world and site id with a mountable downspout. Supply an optional alternate boolean for the second eave.',
+  'cistern',s=>{
+   const {world,site,alternate=false}=JSON.parse(s)
+   if(typeof site!=='string')return false
+   const land=createLandscape(world,{enabled:true,rain:true})
+   return !!cistern(world,land,site,{alternate})
+  },'author-review'),
  policy('port-copy','A first-revision legacy port with walk and roofMaterial fields that can be previewed and reversed.',
   'port-rehearsal',s=>{
    const old=JSON.parse(s),ports=portEditions(fromPort)

@@ -1,0 +1,58 @@
+[
+  {
+    "version": "District preview",
+    "date": "2026-12-21",
+    "place": "Phandalin",
+    "url": "phandalin.html",
+    "sha256": "0f5f9371c7598ae56727fabb398f203a05c3a353cdf2df3f423452d296c48fe8"
+  },
+  {
+    "version": "Cinder",
+    "date": "2026-12-22",
+    "place": "Thundertree",
+    "url": "thundertree.html",
+    "sha256": "374e3da0eabfaf95e6e05faa1dbff3cbed80717914a3b1b2022c23a3f49432e5"
+  },
+  {
+    "version": "Cinder",
+    "date": "2026-12-22",
+    "place": "Cragmaw Castle",
+    "url": "cragmaw-castle.html",
+    "sha256": "51afe2fcd26ad9003cba148104c1780e01f415f4d654edba124219ab235b7019"
+  },
+  {
+    "version": "Cinder",
+    "date": "2026-12-22",
+    "place": "Old Owl Well",
+    "url": "old-owl-well.html",
+    "sha256": "0cfb2e60ee36d599e5f65506b0c5f8f472e294b41b25be067f69e169f0570596"
+  },
+  {
+    "version": "Cinder",
+    "date": "2026-12-22",
+    "place": "Conyberry",
+    "url": "conyberry.html",
+    "sha256": "c51b9d8ba0edaba9f3a209354465d2231a8edc8381ce740a2240b83bf644f198"
+  },
+  {
+    "version": "Cinder · first survey",
+    "date": "2026-12-22",
+    "place": "Cragmaw Castle",
+    "url": "cragmaw-castle-first.html",
+    "sha256": "ebc03cb2a228fec949f8804008d04f24c19d964006029f2b3d5cb5d201baaf2b"
+  },
+  {
+    "version": "Cinder · second survey",
+    "date": "2026-12-22",
+    "place": "Cragmaw Castle",
+    "url": "cragmaw-castle-second.html",
+    "sha256": "afaad2df674cbb404263a01ea9dff85821792cede5ecbb0cc7222a1d3f65f30c"
+  },
+  {
+    "version": "Cinder · first survey",
+    "date": "2026-12-22",
+    "place": "Old Owl Well",
+    "url": "old-owl-well-first.html",
+    "sha256": "9fe531068e3999e60196d5f78d278a5e840fd3c232fe384e771a8cf3b64242d3"
+  }
+]

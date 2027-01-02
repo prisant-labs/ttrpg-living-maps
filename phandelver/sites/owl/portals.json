@@ -1,0 +1,18 @@
+[
+  {
+    "id": "coast",
+    "site": "owl",
+    "edition": "owl-1",
+    "floor": "ground",
+    "x": 62.5,
+    "y": 102.5,
+    "bearing": 340,
+    "units": "ft",
+    "scale": "proposal",
+    "visibility": "arrival",
+    "to": "coast",
+    "target": "owl",
+    "targetEdition": "coast-1",
+    "reverse": "both"
+  }
+]

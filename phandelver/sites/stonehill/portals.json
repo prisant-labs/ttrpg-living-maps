@@ -1,0 +1,18 @@
+[
+  {
+    "id": "door",
+    "site": "stonehill",
+    "edition": "stonehill-1",
+    "floor": "ground",
+    "x": 2.5,
+    "y": 22.5,
+    "bearing": 90,
+    "units": "ft",
+    "scale": "proposal",
+    "visibility": "arrival",
+    "to": "phandalin",
+    "target": "inn",
+    "targetEdition": "phandalin-1",
+    "reverse": "both"
+  }
+]

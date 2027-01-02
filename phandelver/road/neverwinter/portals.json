@@ -1,0 +1,34 @@
+[
+  {
+    "id": "coast",
+    "site": "neverwinter",
+    "edition": "neverwinter-1",
+    "floor": "ground",
+    "x": 56,
+    "y": 5,
+    "bearing": 180,
+    "units": "ft",
+    "scale": "proposal",
+    "visibility": "arrival",
+    "to": "coast",
+    "target": "origin",
+    "targetEdition": "coast-1",
+    "reverse": "both"
+  },
+  {
+    "id": "south",
+    "site": "neverwinter",
+    "edition": "neverwinter-1",
+    "floor": "ground",
+    "x": 63,
+    "y": 85,
+    "bearing": 0,
+    "units": "ft",
+    "scale": "proposal",
+    "visibility": "arrival",
+    "to": "wilds",
+    "target": "west",
+    "targetEdition": "wilds-1",
+    "reverse": "both"
+  }
+]

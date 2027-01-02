@@ -1,0 +1,34 @@
+[
+  {
+    "id": "bend",
+    "site": "goblin-trail",
+    "edition": "goblin-trail-1",
+    "floor": "ground",
+    "x": 76,
+    "y": 82,
+    "bearing": 330,
+    "units": "relative",
+    "scale": "relative",
+    "visibility": "tracks",
+    "to": "ambush",
+    "target": "trail",
+    "targetEdition": "ambush-1",
+    "reverse": "both"
+  },
+  {
+    "id": "cave",
+    "site": "goblin-trail",
+    "edition": "goblin-trail-1",
+    "floor": "ground",
+    "x": 9,
+    "y": 6,
+    "bearing": 146,
+    "units": "relative",
+    "scale": "relative",
+    "visibility": "stream",
+    "to": "hideout",
+    "target": "trail",
+    "targetEdition": "hideout-1",
+    "reverse": "both"
+  }
+]

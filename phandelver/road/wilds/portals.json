@@ -1,0 +1,50 @@
+[
+  {
+    "id": "west",
+    "site": "wilds",
+    "edition": "wilds-1",
+    "floor": "ground",
+    "x": 2.5,
+    "y": 62,
+    "bearing": 90,
+    "units": "ft",
+    "scale": "proposal",
+    "visibility": "arrival",
+    "to": "neverwinter",
+    "target": "south",
+    "targetEdition": "neverwinter-1",
+    "reverse": "both"
+  },
+  {
+    "id": "east",
+    "site": "wilds",
+    "edition": "wilds-1",
+    "floor": "ground",
+    "x": 117.5,
+    "y": 46,
+    "bearing": 260,
+    "units": "ft",
+    "scale": "proposal",
+    "visibility": "arrival",
+    "to": "ambush",
+    "target": "west",
+    "targetEdition": "ambush-1",
+    "reverse": "both"
+  },
+  {
+    "id": "town",
+    "site": "wilds",
+    "edition": "wilds-1",
+    "floor": "ground",
+    "x": 90,
+    "y": 97.5,
+    "bearing": 340,
+    "units": "ft",
+    "scale": "proposal",
+    "visibility": "arrival",
+    "to": "phandalin",
+    "target": "spur",
+    "targetEdition": "phandalin-1",
+    "reverse": "both"
+  }
+]

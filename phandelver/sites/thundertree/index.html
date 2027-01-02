@@ -1,0 +1,38 @@
+<!doctype html>
+<html data-map="thundertree" lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><script src="../../light.js"></script><script src="../../state.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thundertree · The ash road | GM study</title><link rel="stylesheet" href="paper.css"></head>
+<body>
+<header><div><small>THE SPIDER’S WEB &nbsp; / &nbsp; GM STUDY</small><h1>Thundertree</h1></div>
+<nav><a href="../../index.html">Run index</a><a id="atlas">Coast ↗</a><button id="party">Party A</button><button id="restore">Resume</button><button id="save" class="accent">Save visit</button></nav></header>
+<main>
+<section>
+<div class="bar"><div id="tabs"><button data-view="plan">Plan</button><button data-view="aerial">Bird’s-eye</button><button data-view="walk">Walk</button></div><div>
+<button id="wide">Village</button><button id="zoom">Inset</button><button id="layer">Keys</button><button id="mesh">Grid</button></div></div>
+<div id="frame" tabindex="0" aria-label="Village. Use arrows to walk or turn. Select numbered areas on the plan.">
+<canvas id="ink" aria-label="Illustrated village plan"></canvas><canvas hidden id="live" aria-label="Three dimensional village"></canvas>
+<div id="position"></div></div>
+<div id="move" class="bar" hidden><div><button data-step="left" aria-label="Turn left">↶</button><button data-step="back" aria-label="Step back">↓</button><button data-step="forward" aria-label="Step forward">↑</button><button data-step="right" aria-label="Turn right">↷</button></div><div><button id="lookUp">Look up</button><button id="lookDown">Down</button><button id="use">Door</button></div></div>
+<div id="orbit" class="bar" hidden><div><button id="ccw">↶ Rotate</button><button id="cw">Rotate ↷</button></div><button id="cut">Roof cut</button></div>
+<div id="caption"></div>
+<div class="bar"><div><button id="west">West lane</button><button id="south">Southeast</button><button id="prev">Backtrack</button></div><div><button id="print">Print plan</button><button id="player">Player card ↓</button></div></div>
+<details><summary>Map key &amp; controls</summary>
+<p>North up. Each bold square spans 10 ft. Insets divide it into four 5 ft cells. Dark continuous lines show stone, broken lines show rubble, copper bars mark closed doors. Red pins are private. The arrow shows your facing.</p>
+<p>Use the arrows or W/S to move and A/D to turn. Drag the walk to look around. E works a door within 6 ft. Steps are 2 ft. The tour menu stages a camera directly at each stop, bypassing barriers without resolving events. Use Backtrack to undo a jump. Resume loads a saved visit for this party in this browser.</p>
+<p>Print on A4 landscape at 100% without headers. The village uses 8 mm per 10 ft. Insets use 15 mm per 5 ft, reduced to 7.5 mm for larger frames. The separate PNG card shows only the western approach and any explicit inspection.</p></details>
+</section>
+<aside>
+<label for="place">STAGE A VIEW</label><select id="place"></select>
+<div id="scene"></div>
+<div id="actions"></div>
+<details id="edit"><summary>Edit the square</summary><p>Shift the stone pile in the square. This local draft is shared by both parties. The source edition stays pinned.</p>
+<label>East <input type="number" id="east" min="214" max="224" step="1"></label>
+<label>South <input type="number" id="southing" min="45" max="58" step="1"></label>
+<div><button id="apply">Apply draft</button><button id="cancel">Cancel</button><button id="undo">Original</button></div></details>
+<details><summary>Visit notes &amp; source</summary><textarea id="notes" maxlength="800" placeholder="GM notes for this party" aria-label="Private notes"></textarea><button id="replace" hidden>Replace saved visit…</button><p>Resume a previous visit before saving. To start over, explicitly replace the saved visit here. A newer visit in another tab is protected.</p>
+<p><a href="../../changelog.html#places-thundertree">Map guide</a></p>
+<p>Original proposed dimensions, fittings and height study. No calibrated export. Party events remain local. No direction grants travel.</p></details>
+</aside></main><div role="status" id="msg"></div>
+<footer>THUNDERTREE &nbsp; / &nbsp; 01 &nbsp; • &nbsp; PROPOSED GEOGRAPHY &nbsp; • &nbsp; GM ONLY</footer>
+<article id="sheet"></article>
+<script src="village.js"></script></body></html>
+<script>document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;let u=new URL(a.href,location.href);if(!u.pathname.endsWith('/index.html')||!(/^(\.\.\/){1,2}index\.html/.test(a.getAttribute('href'))))return;let p=new URLSearchParams(location.search).get('party');const sel=document.querySelector('select#party');if(sel&&['A','B'].includes(sel.value))p=sel.value;const b=document.querySelector('button#party');if(b&&/Party [AB]/.test(b.innerText))p=b.innerText.match(/Party ([AB])/)[1];if(['A','B'].includes(p)){u.searchParams.set('party',p);a.href=u.href}},true)</script><script src="../../field.js"></script>

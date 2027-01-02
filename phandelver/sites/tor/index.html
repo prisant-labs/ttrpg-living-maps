@@ -1,0 +1,76 @@
+<!doctype html>
+<html data-map="tor" lang="en"><head>
+<meta charset="utf-8"><meta name="robots" content="noindex"><script src="../../light.js"></script><script src="../../state.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wyvern Tor · GM field study</title>
+<style>
+*{box-sizing:border-box}html{background:#f1edde;color:#202f2d;font:16px/1.48 system-ui,sans-serif}
+body{margin:0}header{color:#fff6db;background:#192e2c;border-bottom:4px solid #bb814c}header>div,main{max-width:1600px;margin:auto;padding:18px 3.2vw}header>div,.row,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h1,h2,h3,p,figure{margin:0}h1,h2{font:normal clamp(28px,3vw,44px)/1.12 Georgia,serif}h2{font-size:29px}h3,summary{font:bold 19px/1.28 Georgia,serif}small,.kicker{font:700 11px/1.5 system-ui,sans-serif;letter-spacing:1.45px;text-transform:uppercase;color:#8d4024}
+header small{color:#edc28e}header a{color:#ffedca;padding:10px}a{color:#205751;text-underline-offset:.23em}
+button,select,summary,a{cursor:pointer}button,select,textarea{border:1px solid #a4aa99;color:#1f3e37;font:600 14px/1.25 system-ui;background:#fffdf3;padding:10px 13px;border-radius:4px;min-height:42px}button:hover,select:hover{border-color:#194d47;background:#e5eddf}
+button[aria-pressed=true],.strong{background:#24564f;color:#fff8e4;border-color:#24564f}.strong:hover{background:#173b38}button:disabled{opacity:.46;cursor:default}
+:focus-visible{outline:3px solid #b75024;outline-offset:3px}header :focus-visible{outline-color:#edc28e}
+.push{margin-left:auto}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,27%);gap:26px}article,aside{min-width:0}nav{gap:4px;margin:0 0 14px}
+nav button{background:none;border:0;border-bottom:2px solid #afae98;border-radius:0;padding:8px 11px}nav button[aria-pressed=true]{color:#8d4024;border-color:#9a4c26;background:none}
+#frame{overflow:auto;background:#243531;position:relative}canvas{display:block;width:100%;height:auto}#frame.large canvas{min-width:980px}figure{border:1px solid #293e39;background:#233d39;color:#f3ebd6}
+figcaption{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:11px 15px;font-size:14px}
+#tools{margin:12px 0}#readout{font:14px/1.55 system-ui;color:#44554a;margin:6px 0 17px}#info{border-top:1px solid #b7b6a5;padding:14px 0}#info p{max-width:80ch;margin-top:5px}
+aside{border-left:1px solid #b7b6a5;padding-left:22px}aside p,details p,aside label{font-size:14px;margin:8px 0 12px}aside h2{margin-top:7px}details{border-top:1px solid #b7b6a5;padding:12px 0}summary{padding:4px 0}details .row{margin-top:8px}
+textarea{font-weight:400;width:100%;min-height:80px}aside label{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#notice{font-size:14px;color:#77432c;min-height:1.6em;margin:6px 0}#output{padding-bottom:15px}
+#copy{margin-top:10px;max-height:40vh;object-fit:contain;background:#e7dfc8}#copy[hidden]{display:none}
+#summary{font-weight:600;color:#305852}#path{margin-top:12px}#status{color:#f7d7a5;font:14px system-ui}
+@media(max-width:950px){main{grid-template-columns:1fr;gap:8px}aside{border-left:0;padding:0}header>div,main{padding:13px 3vw}.push{margin-left:0}header nav{width:100%}nav button{padding:8px}#tools button{flex:auto}}
+@media(max-width:520px){header a{font-size:14px;padding:7px}button,select{padding:9px 10px}nav{gap:3px}nav button{flex:auto}#readout{font-size:13px}.row{gap:6px}}
+@page{size:landscape;margin:11mm}
+@media print{body{background:white}header{background:white;color:black;border:0}header>div,main{display:block;padding:0}header small{color:black}h1,h2{font-size:18pt}header .row,nav,aside,#tools,#info p:last-child,#edit,#path,#readout+details,article>.row{display:none!important}#frame.large canvas,canvas{min-width:0!important;width:100%;height:auto;max-height:128mm;object-fit:contain}figcaption{color:black;background:white}#info{padding:4px}#info p{font-size:10pt}figure,#frame{background:white;border:0}}
+@media print{body[data-output="blocked"]>*{display:none!important}body[data-output="blocked"]::before{content:"Visit changed or unavailable. Restore before printing."}}
+</style></head><body>
+<header><div><div><small>GM study &nbsp; / &nbsp; The Spider’s Web</small><h1>Wyvern Tor</h1></div>
+<div class="row push"><a id="index" href="../../index.html">Run index</a><a id="coast">↖ Sword Coast</a>
+<select aria-label="Party" id="party"><option value="A">Party A</option><option value="B">Party B</option></select>
+<button id="restore">Restore</button><button id="save">Save visit</button><span id="status" role="status"></span></div></div></header>
+<main>
+<article>
+<nav id="stops" aria-label="GM viewpoints"></nav>
+<div class="row" style="margin-bottom:12px">
+<button data-view="plan">Plan</button><button data-view="aerial">Bird’s-eye</button><button data-view="walk">Walk</button>
+<button class="push" id="large">Enlarge</button><button id="print">Print GM</button>
+</div>
+<figure><div id="frame"><canvas id="scene" tabindex="0" aria-label="Wyvern Tor view"></canvas></div>
+<figcaption><strong id="name"></strong><span id="units"></span></figcaption></figure>
+<div class="row" id="tools"></div>
+<div id="readout"></div>
+<div id="info"><small id="phase"></small><h2 id="title"></h2><p id="description"></p><div id="path" class="row"></div><p>GM camera only. Choose what the party learns in the visit record.</p></div>
+<details id="edit"><summary>Edit the proposal</summary>
+<p>The post slides along a 60 ft arc north of the ridge line. Its boulder follows. The ridge, mouth and 15 ft opening stay fixed. A saved visit pins its own draft.</p>
+<div class="row"><label for="angle">Angle</label><select id="angle"><option>20</option><option>25</option><option>30</option><option>35</option></select><span>degrees</span><button id="preview">Preview</button><button id="apply">Keep draft</button><button id="cancel">Cancel</button></div>
+<p id="measure"></p></details>
+</article>
+<aside>
+<small>Visit record · GM only</small>
+<h2 id="discovery"></h2><p id="summary"></p>
+<div class="row" id="search"></div><p id="hint"></p>
+<div class="row"><button id="undo">Undo event</button><button id="resume">Saved position</button></div>
+<div id="notice" role="status"></div>
+<div id="recoveryBox" hidden><label for="recovery">Recovered private notes · copy before leaving</label><textarea id="recovery" readonly></textarea></div>
+<details id="watch"><summary>Lookout &amp; warning</summary><p id="warning"></p><div id="signal" class="row"></div></details>
+<details id="camp"><summary>Through the mouth</summary><p id="roster"></p><div id="morale" class="row"></div>
+<label>Gog<select id="gog"><option value="here">Present</option><option value="fighting">Fighting</option><option value="down">Defeated</option></select></label>
+<p>Gog keeps fighting even if the orcs run. One scout can go out and return through the same door. An absent scout’s fate stays open.</p>
+<button id="loot"></button><p>The chest holds stolen perfume.</p></details>
+<details><summary>Leads &amp; separate reports</summary><p>Harbin offers 100 gp for handling the raids. Kost’s terms require a separate conversation. Neither learns the result automatically.</p>
+<label>Town notice<select id="harbin"><option value="none">Unknown</option><option value="heard">Read</option><option value="reported">Reported back</option></select></label>
+<label>Kost’s offer<select id="kost"><option value="none">Unknown</option><option value="heard">Discussed</option><option value="reported">Reported back</option></select></label>
+<button id="trail"></button>
+<p>A wilderness clue identifies Many Arrows. A glimpse from Conyberry gives a bearing. Neither locates the shelter.</p>
+<label for="note">Who knows what? Evidence and next steps</label><textarea id="note" maxlength="1200"></textarea>
+</details>
+<details id="output" open><summary>Player sheet</summary><p id="release"></p>
+<div class="row"><button id="show">Preview sheet</button><button id="download" class="strong">Save PNG</button></div>
+<canvas id="copy" hidden aria-label="Player sheet preview"></canvas></details>
+<details><summary>Field references</summary><p>Fan layout · tor-1 · Ground. Local plans start at the northwest corner. East increases x, south increases y. Elevation is illustrative. The published spans are laid out in plan.</p>
+<a href="../../changelog.html#places-tor">Map guide</a></details>
+</aside></main>
+<script src="ground.js"></script><script src="chart.js"></script><script src="relief.js"></script><script src="visit.js"></script></body></html>
+<script>document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;let u=new URL(a.href,location.href);if(!u.pathname.endsWith('/index.html')||!(/^(\.\.\/){1,2}index\.html/.test(a.getAttribute('href'))))return;let p=new URLSearchParams(location.search).get('party');const sel=document.querySelector('select#party');if(sel&&['A','B'].includes(sel.value))p=sel.value;const b=document.querySelector('button#party');if(b&&/Party [AB]/.test(b.innerText))p=b.innerText.match(/Party ([AB])/)[1];if(['A','B'].includes(p)){u.searchParams.set('party',p);a.href=u.href}},true)</script><script src="../../field.js"></script>

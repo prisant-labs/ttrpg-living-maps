@@ -1,0 +1,50 @@
+[
+  {
+    "id": "west",
+    "site": "ambush",
+    "edition": "ambush-1",
+    "floor": "ground",
+    "x": 2.5,
+    "y": 77.5,
+    "bearing": 90,
+    "units": "ft",
+    "scale": "proposal",
+    "visibility": "arrival",
+    "to": "wilds",
+    "target": "east",
+    "targetEdition": "wilds-1",
+    "reverse": "both"
+  },
+  {
+    "id": "east",
+    "site": "ambush",
+    "edition": "ambush-1",
+    "floor": "ground",
+    "x": 157.5,
+    "y": 47.5,
+    "bearing": 265,
+    "units": "ft",
+    "scale": "proposal",
+    "visibility": "arrival",
+    "to": "phandalin",
+    "target": "road",
+    "targetEdition": "phandalin-1",
+    "reverse": "both"
+  },
+  {
+    "id": "trail",
+    "site": "ambush",
+    "edition": "ambush-1",
+    "floor": "ground",
+    "x": 47.5,
+    "y": 2.5,
+    "bearing": 143,
+    "units": "ft",
+    "scale": "proposal",
+    "visibility": "tracks",
+    "to": "goblin-trail",
+    "target": "bend",
+    "targetEdition": "goblin-trail-1",
+    "reverse": "both"
+  }
+]

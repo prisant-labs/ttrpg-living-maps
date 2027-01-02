@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phandalin · A street in six treatments</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f0e6;color:#1c3832;font:16px/1.55 system-ui,sans-serif}header{background:#102423;color:#f4f0e6;border-top:4px solid #dfb56c}nav,main,footer{max-width:1160px;margin:auto;padding:23px 26px}nav,.actions,.pair,.box{display:flex;align-items:center;gap:18px;flex-wrap:wrap}nav b{font:600 24px Georgia,serif;color:#f1d095;margin-right:auto}a{color:#22634f;text-underline-offset:.22em}nav a{font-size:14px;color:inherit}h1,h2,h3{font:normal clamp(2.5rem,5.6vw,4.7rem)/1.02 Georgia,serif;letter-spacing:-.04em;margin:.2em 0}h2{font-size:clamp(2.1rem,4vw,3.2rem)}h3{font-size:1.7rem}small{font:bold .72rem system-ui;letter-spacing:.15em;color:#9c4e28;text-transform:uppercase}p{max-width:72ch;margin:.8em 0 1em}.pair{justify-content:space-between;margin:17px 0}.go{padding:14px 18px;border-radius:5px;color:#fff;background:#215345;text-decoration:none;font-weight:600}
+#stage{position:relative;overflow:hidden;margin-top:20px;box-shadow:0 10px 28px #23352f2b;border-radius:10px;background:#0e201d;--cut:40%}img{width:100%;height:auto;display:block}#stage .over{position:absolute;inset:0;clip-path:inset(0 0 0 var(--cut))}#stage:after{content:'';pointer-events:none;position:absolute;inset:0 auto 0 var(--cut);background:#fff6e1;width:3px;box-shadow:0 0 10px #172f2f}#slide{margin:0;position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}#stage:focus-within{outline:3px solid #c37f28}#grip{pointer-events:none;position:absolute;top:50%;left:var(--cut);transform:translate(-48%,-50%);border-radius:99px;z-index:1;width:44px;height:44px;display:grid;place-content:center;background:#fff6e1;color:#16382d;font-size:22px}
+#controls{display:flex;gap:6px;flex-wrap:wrap}button{font:600 14px system-ui;padding:11px 13px;background:transparent;border:1px solid #b0b6a6;border-radius:6px;color:#153b32;cursor:pointer}button[aria-pressed=true]{background:#183d33;color:white}section{padding:30px 0;border-top:1px solid #9da795;margin-top:32px}.grid{display:grid;gap:25px;grid-template-columns:1fr 1fr}figure{margin:0}figure img{border-radius:6px}figcaption{padding:.6rem 0}.box{background:#e1e6d9;border-left:4px solid #438066;padding:16px;margin:0 0 22px;justify-content:space-between}.box span{flex:1;min-width:235px}footer{font-size:.85rem;padding-bottom:4rem}
+@media(max-width:690px){nav,main,footer{padding:16px}.grid{grid-template-columns:1fr}.pair{gap:6px}.go{padding:10px}#grip{width:31px;height:31px}nav{gap:10px}nav b{width:100%}button{flex:1 1 auto}}
+</style></head><body>
+<header><nav><b>Living Maps &nbsp; / &nbsp; Street studies</b><a href="index.html">Explore</a><a href="https://projects.prisantlabs.com/ttrpg-living-maps/phandelver/">Campaign</a><a href="https://projects.prisantlabs.com/ttrpg-living-maps/labs/#archive">History</a></nav></header>
+<main>
+<div class="pair"><div><small>Phandalin &nbsp; / &nbsp; Market Circuit &nbsp; / &nbsp; 1 January 2027</small><h1>One street, six treatments</h1></div><a class="go" href="index.html">Walk to Stonehill Inn →</a></div>
+<p>At 22.5 metres along the route, the door is straight ahead. Drag across the picture to compare the miniature on the left with another treatment on the right. Each frame uses the same street, building footprint and camera.</p>
+<div id="stage"><img src="miniature.jpg" alt="The standard miniature rendering of the survey"><img class="over" id="after" src="full.jpg" alt="The detailed inn entrance"><span id="grip">↔</span><input id="slide" type="range" value="40" aria-label="Amount of miniature baseline visible"></div>
+<div class="pair"><b>Miniature · original settlement renderer</b><span id="label">Realistic study</span></div>
+<div id="controls"><button data-mode="surfaces">Materials</button><button data-mode="buildings">Architecture</button><button data-mode="light">Atmosphere</button><button data-mode="full" aria-pressed="true">Realistic study</button><button data-mode="lite">Lightweight</button></div>
+<p id="description" aria-live="polite">Photographic surface detail, new joinery, vegetation and light work together. Look at the underside of the canopy and the floor beyond the door.</p>
+<div class="box"><span>This comparison uses the standard settlement renderer as its baseline. The separate campaign viewer keeps its own scene and controls.</span><a href="index.html?profile=full&amp;metres=22.5" id="open">Try this treatment live →</a></div>
+<section><small>Try the shared survey</small><h2>From the market to the landing</h2>
+<p>Choose the inn, Townmaster’s Hall or the Sleeping Giant. Use the map to orient yourself. Drag in the overhead view. Switch to Explore near a door and press E. Inside the two taller destinations, Stairs takes you to the first tread. Walk forward to climb.</p>
+<div class="grid">
+<figure><a href="index.html?view=plan"><img src="plan.jpg" alt="Map and red footpath"></a><figcaption><b>Plan.</b> Trace the marked route across the market.</figcaption></figure>
+<figure><a href="index.html?view=air"><img src="air.jpg" alt="Rooftops in the market district"></a><figcaption><b>Bird’s-eye.</b> Look down on the 61 building lots.</figcaption></figure>
+<figure><a href="index.html?view=roam&amp;metres=25.1"><img src="closed.jpg" alt="Closed entrance at Stonehill"></a><figcaption><b>Free walk.</b> Try the closed threshold and then open the door.</figcaption></figure>
+<figure><a href="index.html?metres=28&amp;dusk=1"><img src="room.jpg" alt="Hearth, rug and staircase"></a><figcaption><b>Interiors.</b> Check the stair from the firelit room.</figcaption></figure>
+</div></section>
+<section><small>Light and weather</small><h2>The same doorway after sunset</h2>
+<div class="grid"><figure><img src="dusk.jpg" alt="Warm evening light"><figcaption>Dusk</figcaption></figure><figure><img src="rain.jpg" alt="Wet street and rainfall"><figcaption>Dusk with rain</figcaption></figure></div>
+<p>In the full profile, select Dusk, change Clear to Rain and choose Animate. The materials darken, reflected highlights change and clouds pass overhead. Try the same controls in <a href="index.html?world=ashbell">Ashbell Vale</a> or <a href="index.html?world=trindle-chalk">Trindle Chalk</a>.</p></section>
+<section><small>What changed in the engine</small><h2>One optional upgrade, five places</h2>
+<p>Survey data drives the drawing, building details and walking checks. The four other towns use the same viewer. Field notes lets you open a compatible survey or save a separate study. The lightweight treatment draws fewer roof and foliage details and uses a smaller shadow map. Device speed varies.</p>
+<p>The current visitor redraw retains all 13 points of the 86.39-foot approach to the inn. The proposed west wing ends at the main wall. The interior, stair, planting and materials illustrate an upgrade. Heights and landmark shapes are simplified. The published adventure, party state and <a href="https://projects.prisantlabs.com/ttrpg-living-maps/phandelver/sites/stonehill/">separate campaign inn</a> stay on their original edition.</p>
+<div class="actions"><a href="index.html" class="go">Open the study</a><a href="https://projects.prisantlabs.com/ttrpg-living-maps/settlements/phandalin/street-study.zip">Offline kit</a><a href="https://github.com/prisant-labs/ttrpg-living-maps/blob/main/docs/STREET-STUDIES.md">Technical guide</a><a href="notices.txt">Credits</a></div></section></main>
+<footer>Unofficial Fan Content permitted under the <a href="https://company.wizards.com/en/legal/fancontentpolicy">Fan Content Policy</a>. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.</footer>
+<script>
+const byId=id=>document.getElementById(id)
+byId('slide').oninput=e=>byId('stage').style.setProperty('--cut',e.target.value+'%')
+const notes={surfaces:'Keep the old geometry. Look for stone courses, timber grain and the change in the road surface.',buildings:'Keep the base lighting. Compare the gable, window frames, porch, sign and entrance trim.',light:'Keep the original buildings. Look for the warmer sun, different shadows, planted edges and distant haze.',full:byId('description').textContent,lite:'Compare the roof, planting and edge detail at a lower rendering cost. The route and doorway stay put.'}
+for(const b of document.querySelectorAll('button'))b.onclick=()=>{
+ const key=b.dataset.mode
+ for(const btn of document.querySelectorAll('button'))btn.setAttribute('aria-pressed',String(btn===b))
+ byId('after').src=key+'.jpg';byId('after').alt=b.textContent+' at the inn'
+ byId('label').textContent=b.textContent;byId('description').textContent=notes[key]
+ byId('open').href='index.html?metres=22.5&profile='+key
+}
+</script></body></html>

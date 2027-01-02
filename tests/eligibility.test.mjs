@@ -7,6 +7,7 @@ import { preview } from '../engine/settlements/detail-edition.mjs'
 import { assess, policiesFor } from '../scripts/eligibility.mjs'
 import {angledHall} from '../examples/angled-hall.mjs'
 import {shallowHall} from '../examples/shallow-hall.mjs'
+import {legacyPorts} from '../examples/port-rehearsal.mjs'
 import {porchFixture} from '../engine/settlements/porch/fit.mjs'
 import {digest} from '../engine/settlements/guided-recovery.mjs'
 import {route} from '../engine/settlements/model.mjs'
@@ -26,6 +27,16 @@ test('every registered capability recognizes an example and rejects a near miss'
   const study=preview(JSON.parse(port))
   study.props.push({kind:'well',x:0,y:0,z:0,angle:0})
   const examples = {
+    'rainward-port-copy':[JSON.stringify(legacyPorts()[0]),{formatVersion:2},'convert-copy'],
+    'rainward-roof':[JSON.stringify({world:angledHall(),site:'guild',after:'clay'}),{site:'missing'},'author-review'],
+    'rainward-front':[JSON.stringify(angledHall()),{version:0},'preview-copy'],
+    'rainward-landing':[JSON.stringify({world:angledHall(),site:'guild'}),{site:'missing'},'gm-review'],
+    'rainward-sill':[JSON.stringify({world:angledHall(),aperture:{site:'guild',id:'hall-south',width:2,height:2.3,units:'m'}}),
+      {aperture:{}},'gm-review'],
+    'rainward-lift':[JSON.stringify({rail:[{x:0,z:0,y:1},{x:0,z:0,y:12}],yaw:0,units:'ft'}),{yaw:null},'gm-review'],
+    'rainward-cavern':[JSON.stringify({layout:{sluices:['one','two'],floors:[{id:'rock',x:0,z:0,y:0,w:20,d:14,thickness:.5}],
+      channels:[{samples:[{x:0,z:-6,y:.08,width:2},{x:0,z:6,y:.08,width:2}],rise:{one:.24,two:.15}}]},
+      sluices:{one:0,two:0},point:{level:'rock',x:0,z:0,eye:1.55}}),{sluices:{}},'gm-review'],
     'rainward-measured-floors':[JSON.stringify(shallowHall()),{measured:null},'author-review'],
     'settlement-styles':[port,{version:0},'preview-copy'],
     'surface-library':[port,{version:0},'preview-copy'],
@@ -66,6 +77,8 @@ test('every registered capability recognizes an example and rejects a near miss'
     examples['table-presentation'] = [JSON.stringify({
       id: 'inn', version: edition, features, profile: 'inn', view: 'scene', sheets: [{ key: 'inn', title: 'Inn' }]
     }), { sheets: [] }, 'gm-review']
+    examples['rainward-player']=[JSON.stringify({map:JSON.parse(examples['table-presentation'][0]),
+      reviewedSheet:'inn',maskReviewed:true,dedicatedCanvas:true}),{maskReviewed:false},'gm-review']
     examples['field-styles']=[JSON.stringify({map:JSON.parse(examples['table-presentation'][0]),reviewedHost:true}),
       {reviewedHost:false},'gm-review']
   }

@@ -58,7 +58,7 @@ def tour(b,url,short=False):
         assert engraved!=winter
         p.click('#boot')
         boots=p.evaluate(image)
-        assert '1 pass' in p.inner_text('#tracks') and boots!=engraved
+        assert '1 pass ·' in p.inner_text('#tracks') and boots!=engraved
         p.click('#cut')
         assert p.evaluate(image)!=boots
         p.click('#erase')

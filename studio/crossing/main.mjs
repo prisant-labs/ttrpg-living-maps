@@ -477,7 +477,8 @@ function survey(preserve=false){
   snow=next.tracks.record
   el('boot').disabled=el('cut').disabled=!next.route.ok
   el('erase').disabled=!next.tracks.count
-  text('tracks',next.tracks.count+' passes · '+next.tracks.marks.length+' marks on exposed snow. Survey changes clear tracks.')
+  const passes=next.tracks.count===1?'1 pass':next.tracks.count+' passes'
+  text('tracks',passes+' · '+next.tracks.marks.length+' marks on exposed snow. Survey changes clear tracks.')
  }
  text('levels',checked('contour')?(next.levels?'Dark lines every 5 m':'No contour at this interval'):'')
  el('clock').textContent=next.front?next.front.seconds.toFixed(1)+' s':'Off'

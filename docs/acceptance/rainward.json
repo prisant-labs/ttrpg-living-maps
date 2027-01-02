@@ -6,7 +6,7 @@
   "compatibility": "No default replacement, edition rewrite, automatic adoption, campaign storage access or change to released reader semantics.",
   "visual": "Compare the open and shut leaf, roof, low and baked forms, mapped stone, separate finish passes, reduced motion, dry valley and high water at identical poses.",
   "limit": "Synthetic guided crossing and surveyed centreline. Relief uses illustrative symbols. The player sink is a preview. The model is a third-party reconstruction.",
-  "winter": "One-metre contours and reversible snow overlays follow the active survey. A held route cannot be stamped. Switching the survey clears temporary tracks. Rehearse legacy upgrades on detached copies only.",
+  "winter": "One-metre contours and reversible snow overlays follow the active survey. A held route cannot be stamped. Switching the survey clears temporary tracks. Check legacy copies, roof edits, storms, landings, sills, lifts, caverns and reviewed player sheets independently.",
   "next": "Use a reference laptop, actual phone, projector and an independent blind preference review before changing defaults.",
   "covers": [
     "engine/settlements/",
@@ -23,6 +23,7 @@
     "Trindle Chalk"
   ],
   "tests": [
+    "tests/eligibility.test.mjs",
     "tests/contours.test.mjs",
     "tests/snow-tracks.test.mjs",
     "tests/port-rehearsal.test.mjs",

@@ -22,6 +22,22 @@ The measured pair must use one unit. Retain the generic reader for proposals, un
 
 ## Recovery and editing
 
+### Read each recommendation independently
+
+The [Rainward policies](../scripts/eligibility/rainward.mjs) use separate inputs. See [qualifying and rejected examples](../tests/eligibility.test.mjs) for each capability.
+
+| Input | What a positive check means |
+| --- | --- |
+| Survey | A contour, exposed winter path or moving front can be drawn on a preview copy. Each has its own test. |
+| World and site | The landing guide accepts this stair. Add a proposed `after` roof material to check edit and undo separately. |
+| World and aperture | A centred standing body can occupy this measured sill. Check both approaches and the rendered frame before use. |
+| Rail in feet with yaw | The sampler handles vertical travel. The GM still verifies the landings and rider. |
+| Layout, sluices and point | The cave reader can sample the named floor. Crossing and disclosure remain separate. |
+| Legacy port | The first revision can be converted on a copy and reversed. Keep the untouched input. |
+| Map, reviewed sheet and host confirmations | The sheet belongs to the descriptor. Confirmations are supplied by the host. Observe the final mask and blackout independently before any live use. |
+
+An input may qualify for several checks or none. A positive result never launches the viewer or changes a stored visit.
+
 Run `node scripts/check-map.mjs FILE` on a detached copy before opting in. The measured floor check takes a JSON object with `world` and `measured` as returned by [shallowHall](../examples/shallow-hall.mjs). It sends the named room through the atlas reader, including opening offsets, flight and furnishings. Author review is required. Discard a failed sheet and open the original atlas without the measured option. An inferred sheet alone carries no measured approval.
 
 The [contour reader](../engine/settlements/contours.mjs) uses the original terrain triangles. [Winter strokes](../engine/settlements/snow-tracks.mjs) hold the complete survey privately. Replay up to 16 strokes totalling 4,096 metres on the matching winter survey. The viewer stamps verified trips only. Terrain and overlays never change door permissions. Discard the overlay by changing season.

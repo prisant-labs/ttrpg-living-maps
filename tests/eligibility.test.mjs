@@ -5,6 +5,12 @@ import { execFileSync } from 'node:child_process'
 import { readRecords } from '../scripts/acceptance.mjs'
 import { preview } from '../engine/settlements/detail-edition.mjs'
 import { assess, policiesFor } from '../scripts/eligibility.mjs'
+import {angledHall} from '../examples/angled-hall.mjs'
+import {shallowHall} from '../examples/shallow-hall.mjs'
+import {legacyPorts} from '../examples/port-rehearsal.mjs'
+import {porchFixture} from '../engine/settlements/porch/fit.mjs'
+import {digest} from '../engine/settlements/guided-recovery.mjs'
+import {route} from '../engine/settlements/model.mjs'
 
 const records = readRecords()
 const policies = await policiesFor(records)
@@ -21,6 +27,17 @@ test('every registered capability recognizes an example and rejects a near miss'
   const study=preview(JSON.parse(port))
   study.props.push({kind:'well',x:0,y:0,z:0,angle:0})
   const examples = {
+    'rainward-port-copy':[JSON.stringify(legacyPorts()[0]),{formatVersion:2},'convert-copy'],
+    'rainward-roof':[JSON.stringify({world:angledHall(),site:'guild',after:'clay'}),{site:'missing'},'author-review'],
+    'rainward-front':[JSON.stringify(angledHall()),{version:0},'preview-copy'],
+    'rainward-landing':[JSON.stringify({world:angledHall(),site:'guild'}),{site:'missing'},'gm-review'],
+    'rainward-sill':[JSON.stringify({world:angledHall(),aperture:{site:'guild',id:'hall-south',width:2,height:2.3,units:'m'}}),
+      {aperture:{}},'gm-review'],
+    'rainward-lift':[JSON.stringify({rail:[{x:0,z:0,y:1},{x:0,z:0,y:12}],yaw:0,units:'ft'}),{yaw:null},'gm-review'],
+    'rainward-cavern':[JSON.stringify({layout:{sluices:['one','two'],floors:[{id:'rock',x:0,z:0,y:0,w:20,d:14,thickness:.5}],
+      channels:[{samples:[{x:0,z:-6,y:.08,width:2},{x:0,z:6,y:.08,width:2}],rise:{one:.24,two:.15}}]},
+      sluices:{one:0,two:0},point:{level:'rock',x:0,z:0,eye:1.55}}),{sluices:{}},'gm-review'],
+    'rainward-measured-floors':[JSON.stringify(shallowHall()),{measured:null},'author-review'],
     'settlement-styles':[port,{version:0},'preview-copy'],
     'surface-library':[port,{version:0},'preview-copy'],
     'study-edition':[JSON.stringify(study),{runtime:'unknown'},'preview-copy'],
@@ -43,11 +60,25 @@ test('every registered capability recognizes an example and rejects a near miss'
     bearing:90,to:'pier',target:'end',targetEdition:'pier-v1',reverse:'both',visibility:'arrival'}
   const b={...a,site:'pier',id:'end',edition:'pier-v1',targetEdition:'gate-v1',to:'gate',target:'hall'}
   examples['reciprocal-passage']=[JSON.stringify([a,b]),{},'gm-review']
+  const edition=source('examples/trindle-chalk.json'),survey=JSON.parse(edition)
+  for(const name of ['tracks','contours'])examples['rainward-'+name]=[edition,{version:0},'preview-copy']
+  const target=survey.targets[0]
+  const visit=JSON.stringify({format:'guided-visit/1',party:'red',edition:digest(edition),target,
+    metres:0,closed:[],path:route(survey,target).map(n=>n.id),known:[survey.start],blackout:true})
+  const ends=[a,b].map(p=>({portal:{...p,scale:'measured'},route:[[0,0,p.y],[8,0,p.y]],stair:null}))
+  examples['rainward-visit']=[JSON.stringify({edition,visit}),{visit:'{}'},'convert-copy']
+  examples['rainward-paired']=[JSON.stringify({version:1,id:'gate',ends}),{ends:[]},'gm-review']
+  examples['rainward-porch']=[JSON.stringify({survey,doorId:'loomDoor',dimensions:porchFixture()}),{dimensions:null},'author-review']
+  for(const key of ['survey','floors'])examples['rainward-'+key]=[edition,{version:0},'preview-copy']
+  for(const key of ['terrain','water','wet-routes','drainage','ecology','shelter'])
+    examples['rainward-'+key]=[JSON.stringify(angledHall()),{version:0},'preview-copy']
   if (records['docs/acceptance/presentation.json']) {
     const { edition, features } = await import('../engine/presentation/contract.mjs')
     examples['table-presentation'] = [JSON.stringify({
       id: 'inn', version: edition, features, profile: 'inn', view: 'scene', sheets: [{ key: 'inn', title: 'Inn' }]
     }), { sheets: [] }, 'gm-review']
+    examples['rainward-player']=[JSON.stringify({map:JSON.parse(examples['table-presentation'][0]),
+      reviewedSheet:'inn',maskReviewed:true,dedicatedCanvas:true}),{maskReviewed:false},'gm-review']
     examples['field-styles']=[JSON.stringify({map:JSON.parse(examples['table-presentation'][0]),reviewedHost:true}),
       {reviewedHost:false},'gm-review']
   }
@@ -74,6 +105,21 @@ test('an otherwise clear survey without a reachable destination cannot offer tra
     assert.equal(report.find(r=>r.id==='surface-library').eligible,true)
     for(const key of ['free-walk','working-doors','upper-room'])
       assert.equal(report.find(r=>r.id===key).eligible,false)
+  }
+})
+
+test('a printable inferred footprint cannot authorize a missing or inconsistent measured room',()=>{
+  const {world,measured}=shallowHall()
+  const key='rainward-measured-floors'
+  const evaluate=input=>assess(new Map([[key,policies.get(key)]]),JSON.stringify(input))[0]
+  assert.equal(evaluate({world,measured}).next,'author-review')
+  assert.equal(evaluate(world).next,'keep-original')
+  for(const patch of [{site:'missing'},{w:1},{openings:[]},{stair:{...measured.stair,steps:1}},
+   {furniture:[{...measured.furniture[0],x:500}]}]){
+    const answer=evaluate({world,measured:{...measured,...patch}})
+    assert.equal(answer.next,'keep-original')
+    assert.match(answer.reason,/door alignment/)
+    assert.match(answer.rollback,/original atlas/)
   }
 })
 

@@ -1,0 +1,32 @@
+{
+  "license": "CC0-1.0",
+  "evidence": "https://polyhaven.com/license",
+  "uses": ["web preview", "offline bundle", "source art", "redistribution"],
+  "iron": {
+    "source": "https://polyhaven.com/a/metal_plate_02",
+    "artist": "Rob Tuytel",
+    "base": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate_02/",
+    "sha256": {
+      "metal_plate_02_diff_1k.jpg": "6e80877d0e9d5973d96298c6091df7ace906b0a6760afc4f3592e4855f3f1d4c",
+      "metal_plate_02_nor_gl_1k.jpg": "58736fbb8aa4fc6690cf8152b174db65caf22a766375b625fb0087e1bc955bc7",
+      "metal_plate_02_rough_1k.jpg": "73a6bd6393f6de7be42058584c2d382f2a3e9148ceabc2d02e748e2c860e74d1",
+      "metal_plate_02_metal_1k.jpg": "fb1b120a2be5887dfeebed7a198a8151b292e963713d914b74ed7669434afb41"
+    }
+  },
+  "overcast": {
+    "source": "https://polyhaven.com/a/overcast_soil_puresky",
+    "artist": "Sergej Majboroda. Sky edits by Jarod Guest",
+    "base": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/",
+    "sha256": {
+      "overcast_soil_puresky_1k.hdr": "2dbbbbb1323a8e8989db2e8306bd13099b215539e5adba41b85738a250a7904e"
+    }
+  },
+  "low-sun": {
+    "source": "https://polyhaven.com/a/rocky_ridge_puresky",
+    "artist": "Greg Zaal. Sky edits by Jarod Guest",
+    "base": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/",
+    "sha256": {
+      "rocky_ridge_puresky_1k.hdr": "b6128baba7f9678597a10691dd27b8f1bd93c23dc94ddd89e4a0a6ed267a5d64"
+    }
+  }
+}

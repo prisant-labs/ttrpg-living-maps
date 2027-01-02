@@ -1,0 +1,16 @@
+{
+  "id": "moon-rock-01",
+  "revision": 1,
+  "source": "https://polyhaven.com/a/moon_rock_01",
+  "method": "https://blog.polyhaven.com/moon/",
+  "photography": ["Greg Zaal", "Rico Cilliers"],
+  "processing": ["Jenelle van Heerden", "Dario Barresi"],
+  "license": "CC0-1.0",
+  "evidence": "https://polyhaven.com/license",
+  "webPreview": true,
+  "offlineBundle": true,
+  "sourceArt": true,
+  "redistribution": true,
+  "originalCapture": false,
+  "geometry": "39985f7eb83871875d6ccf48d2ebed5fade6ca4ab7ecd5e2ecdd3918237807b4"
+}

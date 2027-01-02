@@ -2,6 +2,7 @@ import {waterStrips,wetRoad} from './water-strip.mjs'
 import {route, validate} from './model.mjs'
 import {frame} from './detail-walk-layout.mjs'
 import {rng} from '../generation/random.mjs'
+export {createLandscape,acceptsLandscape} from './landscape-model.mjs'
 
 const clamp=n=>Math.max(0,Math.min(1,n))
 const lerp=(a,b,t)=>a+(b-a)*t

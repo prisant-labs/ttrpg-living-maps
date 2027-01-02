@@ -9,8 +9,9 @@
   },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
+    "rainward": "node studio/crossing/build.mjs",
     "check": "npm test && npm run build",
-    "build": "node studio/build.mjs && node examples/riverlands.mjs && node studio/ravine-build.mjs && node examples/ravine.mjs && node studio/settlements-build.mjs && node scripts/presentation.mjs && node studio/study-build.mjs"
+    "build": "node studio/build.mjs && node examples/riverlands.mjs && node studio/ravine-build.mjs && node examples/ravine.mjs && node studio/settlements-build.mjs && node scripts/presentation.mjs && node studio/study-build.mjs && npm run rainward"
   },
   "devDependencies": {
     "@fontsource-variable/dm-sans": "5.3.1",

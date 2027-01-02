@@ -2,6 +2,8 @@
 
 [Field 1.3.0](FIELD-1.3.md) keeps the cave renderer, GM event state and audience drawing separate. Its pinned viewer leaves the shared Engine release unchanged.
 
+[Rainward integration](RAINWARD-ENGINE.md) connects optional doorway, terrain, route and copy readers in an isolated offline workshop.
+
 [Phandelver Field 1.2.0](FIELD-1.2.md) documents a separately pinned campaign viewer, its local coordinate frames and the approved player display.
 
 See the [style pipeline and release contract](ENGINE-RELEASES.md) for the separation between map data, engine version, rendering options and the player display.

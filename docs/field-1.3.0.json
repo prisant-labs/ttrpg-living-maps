@@ -1,0 +1,8 @@
+{
+  "edition": "1.3.0",
+  "storage": "phandelver:stream-cave:1.3:",
+  "files": {
+    "index.html": "dd37c13d7c30e28ce1928c78c22d89f547c036b82d945caf2c58fcfcbd62ad14",
+    "licenses.txt": "39f7e7b9036669cdf45b14f5d20f4e2dbace3c767077e60bfb85c1d1ab075989"
+  }
+}

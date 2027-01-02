@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [Field 1.3.0 · The stream cave](docs/FIELD-1.3.md)
+
+- Follow a discovered trail to an independently saved cave. Compare the bridge and stream, operate two reserves and stage a drawing for the player screen. Earlier viewers remain available.
+
 ## [Engine 0.5.0 preview](https://projects.prisantlabs.com/ttrpg-living-maps/releases/0.5.0/) · Doorway workshop
 
 - Compare original, modeled and baked entrances in a [walkable study](docs/DOORWAY.md). The turned hall adds a second approach. Local sample packs include two photographic skies, weathered iron and a licensed calcite scan.

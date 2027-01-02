@@ -65,7 +65,7 @@ details>div{padding:0 6px 4px 13px}li a{padding:.75rem}
 <body id="top">
 <header><div>
 <nav aria-label="Main"><a href="index.html">Living Maps</a><a href="showcase/">Showcase</a><a href="labs/">Labs</a><a href="handbook/">Handbook</a></nav>
-<div class="hero"><div><h1>Sitemap</h1><p>365 pages of places, walks, experiments and field notes.</p></div>
+<div class="hero"><div><h1>Sitemap</h1><p>366 pages of places, walks, experiments and field notes.</p></div>
 <svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor">
 <circle cx="60" cy="60" r="44"/><circle cx="60" cy="60" r="41" stroke-dasharray="1 4.36" stroke-width="3"/>
 <path d="M29 29l62 62M91 29L29 91M5 60h110M60 5v110" opacity=".7"/>
@@ -82,7 +82,8 @@ details>div{padding:0 6px 4px 13px}li a{padding:.75rem}
 <aside aria-label="Jump to section"><strong>Collections</strong><a href="#settlements">Shared engine</a><a href="#showcase">Showcase</a><a href="#labs">Labs &amp; map history</a><a href="#quench">Quench Cut</a><a href="#handbook">Illustrated handbook</a><a href="#experiments">Experiments</a><a href="#phandelver">Phandelver</a><a href="#print">Printable PDFs</a><a href="#site">Site navigation</a>
 <p>Section counts include links to individual chapters, views and printable files. The page total counts each HTML file once.</p></aside>
 <div id="tree">
-<details id="settlements" open><summary><span>Shared engine</span> <b>3</b></summary><div><ul><li><a data-page href="settlements/index.html"><span>Settlement studio</span><small>Explore a place on the map, from above and on foot</small></a></li>
+<details id="settlements" open><summary><span>Shared engine</span> <b>4</b></summary><div><ul><li><a data-page href="settlements/index.html"><span>Settlement studio</span><small>Explore a place on the map, from above and on foot</small></a></li>
+<li><a data-page href="settlements/three-comparison.html"><span>What does Living Maps add to Three.js?</span><small>Matched views, building rules and live rerouting</small></a></li>
 <li><a data-page href="settlements/guide.html"><span>Shared engine guide and change history</span></a></li>
 <li><a data-page href="settlements/atlas.html"><span>Capability atlas</span></a></li>
 </ul>
@@ -641,7 +642,7 @@ function filter(){
   b.hidden=!n;b.querySelector('summary b').textContent=n;
   b.open=words.length?n>0:initial[i];
  });
- byId('status').textContent=total?(words.length?total+' matching '+(total===1?'link':'links'):'365 pages · '+document.querySelectorAll('[data-view]').length+' chapter and wave shortcuts · '+document.querySelectorAll('[data-pdf]').length+' PDFs'):'No matches. Try a place name or clear the search.';
+ byId('status').textContent=total?(words.length?total+' matching '+(total===1?'link':'links'):'366 pages · '+document.querySelectorAll('[data-view]').length+' chapter and wave shortcuts · '+document.querySelectorAll('[data-pdf]').length+' PDFs'):'No matches. Try a place name or clear the search.';
 }
 function jump(){
  const b=byId(location.hash.slice(1));

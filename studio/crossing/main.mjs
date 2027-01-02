@@ -3,18 +3,28 @@ import {openingState,roofCover,continuity,advanceLeaf,sweepOccupied} from '../..
 import {studyPassage} from '../../engine/settlements/study-crossing.mjs'
 import {edition,proposeRoof,applyRoof,undoRoof} from '../../engine/settlements/edition-changes.mjs'
 import {createMaskedPlayer} from '../../engine/presentation/masked-player.mjs'
+import {stoneCourses} from '../../engine/settlements/masonry.mjs'
+import {windowSight} from '../../engine/settlements/window-sight.mjs'
 const el=id=>document.getElementById(id),worlds=WORLDS, view=el('walk'), sheet=el('sheet'), motion=matchMedia('(prefers-reduced-motion: reduce)')
 const player=createMaskedPlayer(el('audience')), black=()=>{player.blackout();status()}
 let crossing,copy,edits,snow
+let courses=[],stock=[],stoneLayer,playing=false,previous=0
 let gen=0, w, width, door, phase, hold, inside, swing, progress, last, hour=18.8,weather='rain',z,trip,limit,hood,angle,paused=false
 let optics,renderer,scene,cam,leaf,weatherLine,lights,gate,building
 try{renderer=new T.WebGLRenderer({canvas:view,antialias:true});renderer.outputColorSpace=T.SRGBColorSpace}catch{}
 import {landingGuide} from '../../engine/settlements/landing-guide.mjs'
 let guide,pose
+let sight
 const H=2.45
 const fmt=n=>n.toFixed(2)
 function init(){
  resetAttachments()
+ play(false)
+ el('courses').value=''
+ el('look').value=0;el('profiles').checked=false
+ el('flow').checked=el('dam').checked=el('collect').checked=el('bypass').checked=el('alternate').checked=false
+ el('seekFlow').value=0;el('capacity').value=200;el('eventSize').value=3
+ courses=[];stock=[];text('blocks','')
  stop();black()
  el('distance').value='street'
  w={...worlds[el('world').selectedIndex]};width=2;inside=false;z=4.8;phase=0;hold='';swing=null
@@ -31,7 +41,7 @@ function init(){
  refresh()
 }
 function construct(){
- scene?.traverse(o=>{o.geometry?.dispose();o.material?.dispose()})
+ scene?.traverse(o=>{if(o.isInstancedMesh)o.dispose();o.geometry?.dispose();o.material?.dispose()})
  scene=new T.Scene();cam=new T.PerspectiveCamera(60,1,.04,85)
  building=new T.Group();scene.add(building);building.rotation.y=-angle
  building.position.set(w.anchor.x,w.anchor.y,w.anchor.z)
@@ -80,7 +90,7 @@ function construct(){
  const wall=(a,b)=>box((a+b)/2*s,1.75,0,b-a,3.5,.24,plaster)
  box(s*(half+.135),1.75,-.175,.27,3.5,.1,plaster)
  wall(half+.27,windowX-ww/2);wall(windowX+ww/2,W/2)
- for(let i=0;i<5;i++)box(s*(half+.49+i*.44),.27,.16,.43,.53,.23,0x736b5d+i*0x020202)
+ for(let i=0;i<5;i++)stock.push(box(s*(half+.49+i*.44),.27,.16,.43,.53,.23,0x736b5d+i*0x020202))
  box(s*windowX,.52,0,ww,1.04,.25,plaster);box(s*windowX,3,0,ww,1,.25,plaster)
  for(const dx of [-.7,0,.7])box(s*windowX+dx,1.76,0,.085,1.58,.34,beam)
  for(const y of [1,1.78,2.5])box(s*windowX,y,0,1.54,.09,.36,beam)
@@ -225,6 +235,7 @@ function render(t){
  const turn=trip?Math.min(1,Math.max(0,(progress-.71)/.29)):0
  cam.position.copy(building.localToWorld(new T.Vector3(0,1.54,z)))
  cam.rotation.order='YXZ';cam.rotation.y=-angle+Math.PI*(inside?1-turn:turn);cam.rotation.x=-.057
+ if(sight){cam.rotation.y=-angle+sight.yaw;cam.rotation.x=sight.pitch}
  if(pose){
   cam.position.copy(building.localToWorld(new T.Vector3(pose.x,pose.y+1.54,pose.z)))
   cam.rotation.y=-angle+pose.yaw;cam.rotation.x=pose.floor==='Stair'?.16:-.17
@@ -263,6 +274,9 @@ function plan(canvas,playerOnly=false){
  rect(-w.approachWidth/2,0,w.approachWidth,16,'#bbad8f')
  rect(-hood.width/2,0,hood.width,hood.depth,'#85ada0')
  rect(-16,-.22,16-width/2,.44,'#284141');rect(width/2,-.22,16-width/2,.44,'#284141')
+ if(!playerOnly)for(const stone of courses)if(stone.row===0){
+  rect(stone.x-stone.w/2,.12,stone.w,.18,'#'+stone.color.toString(16).padStart(6,'0'))
+ }
  for(let s of [-1,1]){
  if(!installed)rect(s*(width/2+.65)-.09,1.27,.18,.18,'#273836')
  rect(s*(width/2+1.64)-.64,-.09,1.28,.18,'#b8cfca')
@@ -270,6 +284,12 @@ function plan(canvas,playerOnly=false){
  c.strokeStyle='#685842';c.lineWidth=.04;c.beginPath();c.arc(door.pivot.x,0,width,-Math.PI/2,0);c.stroke()
  c.beginPath();c.moveTo(door.pivot.x,0);c.lineTo(door.tip.x,door.tip.z);c.lineWidth=.16;c.strokeStyle='#863e26';c.stroke()
  if(door.blocked)rect(-width/2,.18,width,.15,'#ae4c28')
+ if(sight&&!playerOnly){
+  const {from,to}=sight
+  c.beginPath();c.moveTo(from.x,from.z);c.lineTo(to.x,to.z)
+  c.strokeStyle='#125466';c.lineWidth=.11;c.stroke()
+  c.beginPath();c.arc(to.x,to.z,.15,0,Math.PI*2);c.fillStyle='#f8cb78';c.fill();c.stroke()
+ }
  if(!playerOnly){c.fillStyle='#085b5b';c.beginPath();c.arc(0,z,.29,0,7);c.fill();c.lineWidth=.07;c.strokeStyle='#fcf5da';c.stroke()}
  c.restore();c.fillStyle='#413a2e';c.font='bold 16px system-ui'
  c.fillText('HALL',16,25);c.fillText('STREET',435,280)
@@ -288,11 +308,18 @@ function snap(){
  return {from:w.door.id+(inside?'.hall.0':'.street.0'),to:w.door.id+(inside?'.street.0':'.hall.0'),party:'demo',sourceRevision:'first',targetRevision:'first',source:door,target:door,pose:{x:0,y:0,z:inside?-4:4.8,yaw:inside?180:0}}
 }
 function stop(){
+ play(false)
  if(trip){const out=crossing.cancel(trip.ticket);z=out.restore.z;hold='Walk cancelled. Back at the last safe position.';trip=null;black()}
  if(swing){door=swing.start;swing=null;hold='Door movement cancelled.'}
  if(w)refresh()
 }
 function refresh(){
+ const turn=+el('look').value/100
+ sight=turn&&inside&&!trip&&!pose&&!swing?windowSight(w.world,w.door.id,door).sample(turn):null
+ el('views').hidden=!!pose
+ el('look').disabled=!!swing
+ text('sightline',sight?(sight.clear?(turn<0?'Left window':'Right window'):'Turning'):'Facing door')
+ el('center').disabled=!turn
  const sheltered=z<0||roofCover({x:0,y:1.54,z},hood)
  el('place').textContent=(z<0?'Hall':sheltered?'Under cover':'Street')+'  ·  '+(hour>17?'Dusk':'Noon')+'  ·  '+(weather==='rain'?'Rain':'Clear')
  if(mode!=='entrance')el('place').textContent=w.name+' · '+el('season').value+(region?.route.ok?' · verified path':' · route held')
@@ -314,8 +341,11 @@ function refresh(){
  }
  plan(sheet);status()
 }
+el('look').oninput=refresh
+el('center').onclick=()=>{el('look').value=0;refresh()}
 el('climb').oninput=()=>{
  if(!inside||trip)return
+ el('look').value=0
  black()
  pose=+el('climb').value?guide.sample(+el('climb').value/1000):null
  refresh()
@@ -323,6 +353,7 @@ el('climb').oninput=()=>{
 el('down').onclick=()=>{el('climb').value=0;el('climb').oninput()}
 el('cross').onclick=()=>{
  if(pose)return
+ el('look').value=0
  el('distance').value='street'
  const a=crossing.begin(snap())
  if(!a.ok){hold=a.reason;refresh();return}
@@ -330,6 +361,7 @@ el('cross').onclick=()=>{
 }
 el('leaf').onclick=()=>{
  if(trip||swing||sweepOccupied({x:0,z,radius:.29},door))return
+ el('look').value=0
  swing={start:door,t:performance.now()};hold='';refresh()
 }
 el('block').onclick=()=>{const interrupted=!!trip;stop();door=openingState({...door,blocked:!door.blocked});hold=interrupted?'Blocked mid-walk. Returned safely.':'';survey();refresh()}
@@ -347,6 +379,17 @@ document.addEventListener('visibilitychange',()=>{stop();black()})
 view.addEventListener('webglcontextlost',e=>{e.preventDefault();paused=true;stop();black()})
 view.addEventListener('webglcontextrestored',()=>{paused=false;render(phase)})
 function animate(t){
+ if(playing){
+  if(motion.matches||document.hidden||mode==='entrance'||!region.study.river)play(false)
+  else if(t-previous>=32){
+   const slider=el('seekFlow')
+   slider.value=Math.min(1000,+slider.value+Math.max(1,Math.round((t-previous)/12)))
+   previous=t
+   const frame=seekWater()
+   follow()
+   if(frame.blocked||+slider.value>=1000)play(false)
+  }
+ }
  if(swing){
  const u=motion.matches?1:Math.min(1,(t-swing.t)/620)
  door=advanceLeaf(swing.start,!swing.start.open,Math.max(0,u))
@@ -389,6 +432,13 @@ function resetAttachments(){
  requestId++;abort?.abort();retire();optics?.dispose();optics=null
 }
 function setupStudio(){
+ stoneLayer=new T.InstancedMesh(new T.BoxGeometry(1,1,1),new T.MeshStandardMaterial({roughness:.94}),1024)
+ stoneLayer.count=0
+ stoneLayer.visible=false
+ stoneLayer.frustumCulled=false
+ stoneLayer.userData.surface='stone'
+ stoneLayer.userData.exterior=true
+ building.add(stoneLayer)
  optics=createStudyOptics(renderer,scene,cam,{surface:'study'})
  fit()
 }
@@ -442,9 +492,52 @@ function updateCopy(undo){
  survey(true);refresh()
 }
 el('roof').onchange=()=>updateCopy(false)
+el('courses').onchange=()=>{
+ const choice=el('courses').value
+ courses=choice?stoneCourses(w.world,w.door.id,Number(choice)):[]
+ if(renderer){
+  const matrix=new T.Matrix4()
+  for(const [i,p] of courses.entries()){
+   stoneLayer.setMatrixAt(i,matrix.makeScale(p.w,p.h,p.d).setPosition(p.x,p.y,p.z))
+   stoneLayer.setColorAt(i,new T.Color(p.color))
+  }
+  stoneLayer.count=courses.length;stoneLayer.visible=!!courses.length
+  stoneLayer.instanceMatrix.needsUpdate=true
+  if(stoneLayer.instanceColor)stoneLayer.instanceColor.needsUpdate=true
+  for(const block of stock)block.visible=!courses.length
+ }
+ text('blocks',choice?courses.length+' stones · same door and windows':'')
+ refresh()
+}
+function play(enabled){
+ playing=enabled
+ previous=performance.now()
+ text('runFlow',enabled?'Pause':'Play')
+}
+function seekWater(){
+ const frame=region.study.seek(+el('seekFlow').value/1000)
+ el('waterNote').hidden=!frame
+ if(frame)text('waterNote',frame.head.metres.toFixed(1)+' m · '+frame.seconds.toFixed(1)+' s · '+
+  (frame.blocked?'Stopped at marker':frame.stop?'Stop set at 55%':'Downstream')+' · illustrative speed')
+ return frame
+}
+el('runFlow').onclick=()=>{
+ if(playing){play(false);return}
+ if(+el('seekFlow').value>=1000||seekWater()?.blocked){el('seekFlow').value=0;seekWater();follow()}
+ play(true)
+}
+el('seekFlow').oninput=()=>{play(false);seekWater();follow()}
+for(const id of ['flow','dam','collect','alternate','bypass','eventSize','capacity']){
+ el(id).onchange=()=>{play(false);survey(true);refresh()}
+}
+motion.addEventListener('change',()=>{
+ play(false);el('runFlow').disabled=motion.matches||!region.study.river
+})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)play(false)})
 el('undoRoof').onclick=()=>updateCopy(true)
 el('storm').onchange=()=>{snow=null;survey(true);refresh()}
 el('contour').onchange=()=>{survey(true);refresh()}
+el('profiles').onchange=()=>{survey(true);refresh()}
 for(const id of ['boot','cut','erase'])el(id).onclick=()=>{
  const {tracks,route}=region
  if(!tracks||(!route.ok&&id!=='erase'))return
@@ -468,10 +561,24 @@ function survey(preserve=false){
  el('flood').disabled=!wet
  el('avoid').disabled=!wet
  const next=valley(w.world,w.target,el('atlasPlan'),{season:el('season').value,rain:weather==='rain',
-  engraved:checked('contour'),snow,
+  water:{flow:wet&&checked('flow'),dam:checked('dam'),
+   catchment:checked('collect')?{site:w.site.id,options:{capacity:+el('capacity').value,
+    progress:+el('eventSize').value/100,bypass:checked('bypass'),alternate:checked('alternate')}}:null},
+  engraved:checked('contour'),profiles:checked('profiles'),snow,
   front:wet&&checked('storm')?Number(el('front').value)/100:undefined,
   closed:door.canCross?[]:[w.entry],tide:wet&&checked('flood')?4:0,avoid:wet&&checked('avoid')?['low']:[]})
  region?.dispose();region=next
+ const {barrel,river}=region.study
+ el('flowGroup').hidden=!wet
+ el('dam').disabled=el('seekFlow').disabled=!river
+ el('runFlow').disabled=!river||motion.matches
+ el('capacity').disabled=el('eventSize').disabled=el('barrelTools').hidden=!checked('collect')
+ el('vessel').value=barrel?.fill??0
+ text('budget',barrel?[
+  el('eventSize').value+'% event',barrel.input.toFixed(1)+' L in',
+  barrel.stored.toFixed(1)+' L stored',barrel.outflow.toFixed(1)+' L to '+barrel.outlet
+ ].join(' · '):'No surveyed mounting point. Switch eave or survey.')
+ seekWater()
  el('snowTools').hidden=!next.tracks
  if(next.tracks){
   snow=next.tracks.record
@@ -494,10 +601,11 @@ function survey(preserve=false){
   '   ·   '+land.plants.length+' plants   ·   '+land.drains.length+' drains')
 }
 function switchMode(to){
+ if(to==='entrance'||paused)play(false)
  stop();black()
  mode=renderer&&!paused?to:'country'
  for(const id of ['entrance','aerial','country'])el(id).setAttribute('aria-pressed',String(mode===id))
- for(const id of ['tools','walking','state','report'])el(id).hidden=mode!=='entrance'
+ for(const id of ['tools','walking','state','report','stonework'])el(id).hidden=mode!=='entrance'
  el('terrain').hidden=mode==='entrance'
  el('atlasPlan').hidden=mode!=='country';view.hidden=mode==='country'
  refresh()

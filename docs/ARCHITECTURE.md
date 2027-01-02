@@ -4,6 +4,8 @@
 
 [Rainward integration](RAINWARD-ENGINE.md) connects optional doorway, terrain, route and copy readers in an isolated offline workshop.
 
+The [Riverwalk readers](RAINWARD-ENGINE.md#riverwalk-readers) share survey coordinates across drawings, relief and the doorway. All five studies are read-only. A trace marker never becomes a map barrier. A window sightline never becomes a player reveal.
+
 [Phandelver Field 1.2.0](FIELD-1.2.md) documents a separately pinned campaign viewer, its local coordinate frames and the approved player display.
 
 See the [style pipeline and release contract](ENGINE-RELEASES.md) for the separation between map data, engine version, rendering options and the player display.

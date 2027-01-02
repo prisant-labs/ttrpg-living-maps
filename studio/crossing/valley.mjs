@@ -8,13 +8,19 @@ import {landscape,footprint} from '../../engine/settlements/scene-ground.mjs'
 import {weatherFront} from '../../engine/settlements/weather-front.mjs'
 import {contours} from '../../engine/settlements/contours.mjs'
 import {snowTracks} from '../../engine/settlements/snow-tracks.mjs'
+import {waterStudy} from './water-study.mjs'
+import {roofForms} from '../../engine/settlements/roof-form.mjs'
+import {drawRoof,buildRoof} from './roof-form.mjs'
 
-export function valley(world,target,canvas,{season,tide,rain,avoid,closed,front:progress,engraved=false,snow=null}){
+export function valley(world,target,canvas,{season,tide,rain,avoid,closed,front:progress,engraved=false,snow=null,water={},profiles=false}){
+ const roofs=profiles?roofForms(world,31):null
  const moving=progress!==undefined&&world.water.length>0
  const land=createLandscape(world,{enabled:true,season,rain:progress===undefined?rain:false,tide,seed:17,melt:season==='spring'?.72:0,
   ...(moving?{wind:{x:.84,z:.52}}:{})})
  const front=weatherFront(world,land,progress)
- const display=front?.display??land
+ const study=waterStudy(world,land,{...water,front:progress})
+ const original=front?.display??land
+ const display=study.barrel?{...original,drains:original.drains.filter(d=>d.site!==study.barrel.site)}:original
  const route=inspectRoute(world,target,{land,avoid,closed})
  const path=route.ok?route.path:[]
  const canvas2d=canvas.getContext('2d')
@@ -76,6 +82,7 @@ export function valley(world,target,canvas,{season,tide,rain,avoid,closed,front:
   c.save();c.translate(X(s.x),Z(s.z));c.rotate((s.angle||0)*Math.PI/180)
   const w=scale*s.w,d=scale*s.d
   c.fillStyle='#20232655';c.fillRect(-w/2+5,-d/2+6,w,d)
+  if(roofs?.has(s.id)){drawRoof(c,roofs.get(s.id),scale);c.restore();continue}
   c.fillStyle=colors[s.roof];c.fillRect(-w/2,-d/2,w,d)
   c.strokeStyle='#233e3d';c.lineWidth=2;c.strokeRect(-w/2,-d/2,w,d)
   c.fillStyle='#ffffff40';c.fillRect(-w/2,-d/2,w,d/2);c.restore()
@@ -91,6 +98,7 @@ export function valley(world,target,canvas,{season,tide,rain,avoid,closed,front:
   const n=nodes.get(id),x=X(n.x),z=Z(n.z)
   c.fillStyle='#102e35';c.beginPath();c.arc(x,z,8,0,Math.PI*2);c.fill()
   c.fillStyle='#ffdc91';c.beginPath();c.arc(x,z,4,0,Math.PI*2);c.fill()
+  if(study.barrel&&id===target)continue
   c.font='bold 18px system-ui';c.lineWidth=5;c.strokeStyle='#102e35'
   c.textAlign=x<W/2?'left':'right'
   c.strokeText(n.name,x,z-16);c.fillText(n.name,x,z-16)
@@ -133,6 +141,7 @@ export function valley(world,target,canvas,{season,tide,rain,avoid,closed,front:
     g.box(0x374249,side*s.w/2,3.35*floor+1.88,0,.18,1.55,s.d*.29)
    }
   }
+  if(roofs?.has(s.id)){buildRoof(g,roofs.get(s.id));continue}
   g.box(0x5f3929,0,h,0,s.w+1,.42,s.d+1)
   g.box(0x633d2a,0,h+2.86,0,s.w*.72,.37,.48)
   g.box(0x886350,-s.w*.24,h+2.7,-s.d*.19,1.14,3.4,1.12)
@@ -147,6 +156,7 @@ export function valley(world,target,canvas,{season,tide,rain,avoid,closed,front:
  g.finish()
  // A moving shower must not reframe the terrain.
  const extents=new T.Box3().setFromObject(group)
+ group.add(study.layer)
  for(const {points,major} of ink){
   const geo=new T.BufferGeometry()
   geo.setAttribute('position',new T.Float32BufferAttribute(points,3))
@@ -187,6 +197,18 @@ export function valley(world,target,canvas,{season,tide,rain,avoid,closed,front:
  const pin=new T.Mesh(new T.SphereGeometry(1.72,12,8),new T.MeshBasicMaterial({color:0xffde58,depthTest:false}))
  pin.renderOrder=100;pin.visible=!!total;scene.add(pin)
  function follow(f){
+  c.drawImage(chart,0,0)
+  study.paint(c,X,Z,scale)
+  if(study.barrel){
+   const n=nodes.get(target),x=X(n.x)
+   const b=study.barrel
+   const z=Math.max(Z(n.z),Z(b.cask.z),Z(b.origin.z))+35
+   c.save()
+   c.font='bold 18px system-ui';c.lineWidth=5;c.strokeStyle='#102e35'
+   c.fillStyle='#ffdc91';c.textAlign=x<W/2?'left':'right'
+   c.strokeText(n.name,x,z);c.fillText(n.name,x,z)
+   c.restore()
+  }
   if(!total)return 'No verified route'
   let d=total*f,i=1
   while(d>lengths[i]&&i<path.length-1){d-=lengths[i];i++}
@@ -194,14 +216,14 @@ export function valley(world,target,canvas,{season,tide,rain,avoid,closed,front:
   const at=k=>a[k]+(b[k]-a[k])*t
   const x=at('x'),z=at('z')
   pin.position.set(x,at('y')+1.7,z)
-  c.drawImage(chart,0,0);c.beginPath();c.arc(X(x),Z(z),9,0,Math.PI*2)
+  c.beginPath();c.arc(X(x),Z(z),9,0,Math.PI*2)
   c.fillStyle='#edb340';c.fill();c.strokeStyle='#15353a';c.lineWidth=3;c.stroke()
   return (total*f).toFixed(1)+' / '+total.toFixed(1)+' m · '+b.name
  }
  const {cx,cz,y,span}=box
  camera.position.set(cx+span*.48,y+span*1.2,cz+span*1.6)
  camera.lookAt(cx,y,cz);camera.near=.1;camera.far=span*6
- return {land,front,route,tracks,levels:strokes.length,follow,draw(renderer,aspect){
+ return {land,front,route,tracks,study,levels:strokes.length,follow,draw(renderer,aspect){
   camera.updateMatrixWorld()
   const b=extents.clone().applyMatrix4(camera.matrixWorldInverse)
   const h=1.05*Math.max(-b.min.y,b.max.y,-b.min.x/aspect,b.max.x/aspect)

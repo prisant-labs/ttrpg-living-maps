@@ -15,6 +15,9 @@ def tour(b,url,short=False):
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert p.is_visible('#rich') != short
         if p.is_visible('#walk'):
+            p.select_option('#courses','31')
+            assert 'stones' in p.inner_text('#blocks')
+            p.select_option('#courses','81')
             p.click('#leaf')
             p.wait_for_function("leaf.innerText.startsWith('Open')")
             assert p.is_disabled('#cross')
@@ -22,6 +25,11 @@ def tour(b,url,short=False):
             p.wait_for_function("!cross.disabled")
             p.click('#cross')
             p.wait_for_function("cross.innerText.includes('outside')")
+            p.locator('#look').press('Home')
+            assert 'Left window' in p.inner_text('#sightline')
+            p.locator('#look').press('End')
+            assert 'Right window' in p.inner_text('#sightline')
+            p.click('#center')
             p.locator('#climb').press('End')
             assert 'Landing' in p.inner_text('#state') and p.is_disabled('#cross')
             p.click('#down')
@@ -36,6 +44,27 @@ def tour(b,url,short=False):
         endpoint=p.inner_text('#mileText')
         image='atlasPlan.toDataURL()'
         original=p.evaluate(image)
+        p.check('#profiles')
+        assert p.evaluate(image)!=original
+        p.uncheck('#profiles')
+        assert p.evaluate(image)==original
+        p.check('#flow')
+        assert p.is_disabled('#runFlow')
+        p.locator('#seekFlow').press('End')
+        assert 'Downstream' in p.inner_text('#waterNote') and p.evaluate(image)!=original
+        p.check('#dam')
+        assert 'Stopped at marker' in p.inner_text('#waterNote')
+        p.uncheck('#flow')
+        assert p.evaluate(image)==original
+        p.check('#collect')
+        assert '118.8 L stored' in p.inner_text('#budget')
+        p.check('#alternate')
+        p.locator('#eventSize').press('End')
+        assert '200.0 L stored' in p.inner_text('#budget')
+        p.check('#bypass')
+        assert '· 0.0 L stored' in p.inner_text('#budget')
+        p.uncheck('#collect')
+        assert p.evaluate(image)==original and p.inner_text('#mileText')==endpoint
         p.select_option('#roof','clay')
         assert 'revision 2' in p.inner_text('#revision') and p.evaluate(image)!=original
         p.click('#undoRoof')
@@ -68,6 +97,9 @@ def tour(b,url,short=False):
         p.uncheck('#contour')
         assert p.evaluate(image)==winter
         p.select_option('#world',index=1)
+        assert not p.is_visible('#flow') and not p.is_checked('#collect')
+        p.check('#collect')
+        assert '39.6 L stored' in p.inner_text('#budget')
         assert not p.is_visible('#storm')
         assert p.is_disabled('#flood') and 'Dry survey' in p.inner_text('#journey')
         p.click('#send')

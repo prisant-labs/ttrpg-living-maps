@@ -2,7 +2,7 @@
 
 [Phandelver Field 1.3.0](docs/FIELD-1.3.md) · Follow the stream under the bridge and operate two independent flood reserves.
 
-[Rainward workshop](docs/RAINWARD.md) · Rehearse a rotated doorway, inspect the flood detour and compare local rendering options in two original settlements.
+[Rainward workshop](docs/RAINWARD.md) · Step through a stone doorway, look out both windows, trace the current and divert roof runoff in two original settlements.
 
 [Phandelver Field 1.2.0](docs/FIELD-1.2.md) · Walk through the west door and send a living map to the table.
 

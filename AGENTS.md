@@ -50,6 +50,8 @@ Follow [the release procedure](docs/ENGINE-RELEASES.md). Keep engine tags, map r
 
 ## Checks
 
+For the [Riverwalk controls](docs/RAINWARD.md#follow-the-water), compare the plan and relief at the same seek position. Test a blocked trace, the alternate eave, dry Trindle and both jambs with and without stone. Verify that an interior look never rotates an approved player image. Preserve the original wall and roof options.
+
 For [Rainward](docs/RAINWARD-ENGINE.md), keep optional assets isolated, verify the procedural path and the blocked GM printout and never use a GM canvas as the player source. Work on detached survey or visit copies. Read the [walkthrough](docs/RAINWARD.md) before a visual review.
 
 Use Node.js 22. Run `npm ci` on a fresh checkout and `npm run check` before committing. The checks cover the repository and example data. Document any additional manual or visual verification with the change.

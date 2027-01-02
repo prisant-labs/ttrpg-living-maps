@@ -2,6 +2,8 @@
 
 [Visitor exercise](SETTLEMENTS.md) · [Agent handoff](../AGENTS.md) · [Acceptance](acceptance/settlements.json) · [Architecture](ARCHITECTURE.md)
 
+[Compare with plain Three.js](https://projects.prisantlabs.com/ttrpg-living-maps/settlements/three-comparison.html) · [How to reproduce the comparison](three-comparison/README.md)
+
 ## What is shared
 
 | Responsibility | Implementation and boundary |

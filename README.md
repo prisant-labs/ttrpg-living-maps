@@ -6,6 +6,8 @@ Living Maps is a tabletop mapmaking project. The goal is to turn a written brief
 
 ## Get started
 
+**[What does Living Maps add to Three.js?](https://projects.prisantlabs.com/ttrpg-living-maps/settlements/three-comparison.html)** Compare matched views, reroute a walk and inspect the engine boundaries. The [self-contained comparison](docs/three-comparison.html) also works offline.
+
 **[Open Settlement studio](https://projects.prisantlabs.com/ttrpg-living-maps/settlements/)**. Follow the same survey in plan, from above and at eye level. Start in Vesperreach, close the low bridge in Ashbell Vale or try a dry hillside in Hearth Tor. [Try the edit and restore exercise](docs/SETTLEMENTS.md). The offline build is `_output/settlements/index.html`.
 
 **[Explore Quench Cut](https://projects.prisantlabs.com/ttrpg-living-maps/quench-cut/)**. Trace the ramp on the illustrated map, enter the copper shop and climb to the upper lane. [Try the awning at the bench](https://projects.prisantlabs.com/ttrpg-living-maps/quench-cut/?wave=13&view=bench&lock=1) and watch the shadow cross the copper sample. The [Quench Cut guide](docs/QUENCH-CUT.md) covers all three studies, local editing and reopening older towns.

@@ -4,6 +4,8 @@
 
 ### January 1, 2027 · Shared settlements preview
 
+- Added an [interactive comparison with plain Three.js](docs/three-comparison.html) using paired camera captures, a live bridge exercise and the [reproduction procedure](docs/three-comparison/README.md).
+
 - [Walk three settlements](docs/SETTLEMENTS.md) using one map, one distance slider and the same drawing and 3D engine. Compare an inland detour with a port stair and a dry hill loop.
 - Edit a roof or architectural tradition, undo and reopen a saved map. Switch between direct lighting and the shared glow and grading pass. An illustrated plan remains available without WebGL.
 - Open [Trindle Chalk](examples/trindle-chalk.json) as a fourth, independently authored survey in the same viewer.

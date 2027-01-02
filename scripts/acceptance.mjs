@@ -4,6 +4,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { isDeepStrictEqual } from 'node:util'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { policiesFor } from './eligibility.mjs'
 
 const check = (value, why) => { if (!value) throw new Error(why) }
 const recordPath = /^docs\/acceptance\/[a-z0-9-]+\.json$/
@@ -54,6 +55,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const git = (...args) => execFileSync('git', args, {encoding:'utf8'})
   const records = readRecords()
   Object.values(records).forEach(r => validateRecord(r))
+  const policies = await policiesFor(records)
+  console.log('Checked', policies.size, 'upgrade eligibility policies')
   const files = [...new Set([
     ...git('diff','--no-renames','--name-only','-z',base,'--').split('\0'),
     ...git('ls-files','--others','--exclude-standard','-z').split('\0')

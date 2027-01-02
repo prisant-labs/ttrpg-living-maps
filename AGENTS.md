@@ -20,6 +20,10 @@ Use the [definition of done](docs/DEFINITION-OF-DONE.md) and [technical procedur
 4. **Checkpoint.** At launch, evidence, blocker, handoff, integration, publication and closure, update the affected card and timestamp, render and check the board. Record the exact source and CI run. Keep session, main, publication and acceptance separate. Never infer human acceptance from scripted tests.
 5. **Close.** Compare the brief to the actual result, obtain independent review and resolve holds. Update user, developer and agent guidance or document why each is unchanged. Choose promote, continue experimenting or preserve as history. Give unfinished work a next owner. Verify the originating wrap before archival, retain evidence, and record only confirmed archive actions. No automatic scheduling, merging or publication follows from this procedure.
 
+## Existing maps
+
+Require [automatic eligibility](docs/ORCHESTRATION.md#automatic-eligibility) for every new capability, including additions to an existing feature. Add a named read-only check, its input requirements, explicit adoption path, recovery instructions and positive and negative examples. Reuse engine readers. Preserve saved editions, visits and player copies. Never treat eligibility as permission to activate, migrate or publish.
+
 ## Settlement changes
 
 Read the [shared model](docs/SETTLEMENT-ENGINE.md) and [visitor exercise](docs/SETTLEMENTS.md). Keep source-specific layouts at the adapter boundary. Preserve the input, preview on a copy and report omissions. Never silently upgrade an older town, campaign or library record. Test a port, a forked valley, a dry loop and an obstruction. Run `python scripts/settlement-smoke.py` in the same Playwright environment as the existing viewer check. Inspect plan, overhead, walk and room captures. Update [the settlement record](docs/acceptance/settlements.json) with behavioral changes.

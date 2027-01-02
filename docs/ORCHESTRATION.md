@@ -18,6 +18,27 @@ Use a stable, identified engine revision for new visual work. Consolidation foll
 
 Each visual assignment returns a playable place and a candidate for reuse. The candidate can be a small rule. For example, the required opening height belongs to the site. Share the measured clearance and rejection behavior. Test a 7.75-foot gap with an eight-foot requirement, a second layout, two levels at identical map coordinates, a moved landing, fixed doors, undo and reopen. Record the actual shortfall and prove a refused edit preserves the last accepted state.
 
+## Automatic eligibility
+
+Run from the repository root with Node 22. The command checks one local JSON file against all registered capabilities and prints a report. It never writes a map. A successful command means the report ran. Read each `eligible` and `next` value separately.
+
+```sh
+node scripts/check-map.mjs examples/port-settlement.json
+node scripts/check-map.mjs tests/fixtures/ravine/high-tide.json
+node --test tests/eligibility.test.mjs
+```
+
+The port qualifies for a survey preview. The flood save stays with Riverlands. A district projection is approximate and needs author review. These results establish input compatibility only. They do not establish visual parity, campaign safety or approval to switch editions.
+
+### Adding a capability
+
+1. Add or update its [acceptance record](acceptance/). Use the same filename stem for a module in [scripts/eligibility](../scripts/eligibility/). The [settlement example](../scripts/eligibility/settlements.mjs) shows two distinct checks under one record. Give each independently adoptable feature its own stable `id`, even when the source prefix already has coverage.
+2. Declare `requires` with supported inputs and version constraints, `blocked` with recovery guidance for missing data, `rollback` with a way back to the retained edition and `test` pointing to a compatibility test listed in the record. Implement synchronous `accepts(text)` with the engine reader. Only literal true qualifies. Reject unknown versions and missing data. Do not write files, access a network, disclose source content or mutate a running session.
+3. Choose `adoption` by consequence. Use `preview-copy` for compatible viewer or visual options, `convert-copy` for deterministic conversion with a loss report, `author-review` for proposed content and `gm-review` for changes to play or disclosure. Keep originals pinned. Never activate a feature from a check result.
+4. Add a qualifying example and a near miss to the [registry tests](../tests/eligibility.test.mjs). Exercise an earlier save, verify unchanged input and demonstrate recovery. For changed visuals compare the same camera in plan, overhead and walk. For a rules change replay the visit before offering a switch.
+
+The acceptance command validates registration and evidence links. CI runs every example and rejection. Reviewers check that the new behavior has its own policy where needed, that the failure reason helps the mapmaker and that rollback actually works. CI cannot infer an undeclared feature inside an existing subsystem. A reader failure holds the original. Investigate unexpected holds with the linked tests.
+
 ## Verification
 
 Use Node 22. Start from a clean checkout. On a development branch use the actual base commit instead of HEAD when comparing already committed work. Use a Python virtual environment for browser checks. CI pairs Ubuntu 24.04 with Playwright 1.60.0. Before updating either, confirm the bundled Chromium shell installs on the target image and runs both editions.

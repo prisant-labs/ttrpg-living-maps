@@ -6,6 +6,16 @@ That is evidence for one workshop. Before we call the rule reusable, a different
 
 [Try the bench](https://projects.prisantlabs.com/ttrpg-living-maps/quench-cut/?wave=13&view=bench&lock=1) · [Engineering procedure](ORCHESTRATION.md) · [Agent instructions](../AGENTS.md)
 
+## What happens to maps I already have?
+
+**Check eligibility automatically. Activate changes only by choice.** Every new engine capability must explain which existing maps can use it, what data it needs, how it was tested and how to return to the original. When a map is assessed, every registered check runs. Missing or unsupported data must leave the map alone and explain what is needed.
+
+For example, an older district drawing can qualify for a preview of building shapes. Its outlines tell us nothing about safe walking routes. The author reviews the approximation on a copy. The original drawing, notes and active game stay where they were.
+
+Visual options start off for older maps. Conversions produce a separate edition. Authors review inferred content. If sight lines, movement or player knowledge could change, the GM reviews the change before play. Saving, switching a group and distributing a player copy are separate decisions.
+
+[Check one saved map locally](ORCHESTRATION.md#automatic-eligibility). This covers registered input formats. Previously exported viewers stay as distributed. Library-wide scanning and migration are future work.
+
 ## Read a progress card in 30 seconds
 
 1. **Read the result and Next.** These say what changed and which check matters next. The owner is responsible for that check. “Queued” means nobody has been assigned to execute it yet.

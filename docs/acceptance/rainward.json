@@ -23,6 +23,11 @@
     "Trindle Chalk"
   ],
   "tests": [
+    "tests/window-sight.test.mjs",
+    "tests/roof-form.test.mjs",
+    "tests/current.test.mjs",
+    "tests/cistern.test.mjs",
+    "tests/masonry.test.mjs",
     "tests/eligibility.test.mjs",
     "tests/contours.test.mjs",
     "tests/snow-tracks.test.mjs",
@@ -48,6 +53,7 @@
     "tests/cavern.test.mjs",
     "tests/rainward.test.mjs"
   ],
+  "riverwalk": "Replay the current and its stop without editing the trip. Compare bypass, alternate eave and overflow at identical rain. Compare both stone bonds around clear openings. Dry surveys keep their watercourse controls hidden.",
   "user": "docs/RAINWARD.md",
   "technical": "docs/RAINWARD-ENGINE.md",
   "agent": "AGENTS.md"

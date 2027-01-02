@@ -7,16 +7,31 @@
 @media print{.tabs,header,.bar,#tools{display:none!important}}
 @media screen and (min-width:900px){body{padding:1vw 2vw}h1{margin:0}header{padding-bottom:6px}.tabs{margin-top:8px}#walk,#atlasPlan{max-height:65vh}#atlasPlan{object-fit:contain;background:#16373c}}
 input{accent-color:#edbb72}#mile{width:min(320px,80vw)}#mileText{font-variant-numeric:tabular-nums}
+.study{padding:0 14px;background:#182d30;border:1px solid #385054;border-radius:8px;margin:.65rem 0}.study output{display:block;color:#ffdaa2;font-variant-numeric:tabular-nums;padding-bottom:.7rem}.study input[type=range]{width:min(190px,57vw)}.study .bar{margin:.35rem 0}.study b{font-size:.9rem;color:#ace1df}.study label{display:inline-block}#vessel{display:inline-block;accent-color:#55e1db;max-width:110px}input:focus-visible{outline:2px solid white;outline-offset:3px}
 </style>
 <header><div><small>Living Maps &nbsp; / &nbsp; Engine workshop</small><h1>Rainward</h1></div><div class=bar><select id=world aria-label=Settlement><option>Ashbell Vale</option><option>Trindle Chalk</option></select><button id=hour>Noon</button><button id=sky>Clear sky</button></div></header>
 <div class="bar tabs"><button id="entrance" aria-pressed="true">Doorway</button><button id="country" aria-pressed="false">Valley plan</button><button id="aerial" aria-pressed="false">Relief model</button><button id="atlas">GM atlas ↗</button><button id="rich">Try full detail</button><button id="restore">Reset view</button></div>
 <main><section><figure><canvas id=walk aria-label="Walk through the doorway"></canvas><canvas id=atlasPlan width=1100 height=680 hidden aria-label="Settlement route"></canvas><figcaption id=place></figcaption></figure>
 <div id="walking" class=bar><button class=primary id=cross>Walk inside</button><button id=leaf>Close door</button><button id=block>Block passage</button><button id=cancel disabled>Cancel walk</button></div>
-<div id=loft hidden><div class=bar><label>Hall to landing <input style="width:min(300px,70vw)" type=range id=climb min=0 max=1000 value=0></label><button id=down>Back to door</button></div></div>
+<div id=loft hidden>
+<div class=bar id=views><label>Look left or right <input style="width:min(235px,59vw)" type=range id=look min=-100 max=100 value=0></label><button id=center>Face door</button><output id=sightline></output></div>
+<div class=bar><label>Hall to landing <input style="width:min(300px,70vw)" type=range id=climb min=0 max=1000 value=0></label><button id=down>Back to door</button></div></div>
 <div id="terrain"  hidden><div class=bar>
 <label>Season <select id=season><option value=summer>Summer</option><option value=autumn>Autumn</option><option value=winter>Winter</option><option value=spring>Spring thaw</option></select></label>
 <label><input type=checkbox id=flood> High water</label><label><input type=checkbox id=avoid> Try high bridge</label></div>
-<div class=bar><label><input type=checkbox id=contour> Contours · 1 m</label><span id=levels></span></div>
+<div class=study>
+<div id=flowGroup><div class=bar>
+<label><input type=checkbox id=flow> <b>Trace the current</b></label>
+<button id=runFlow disabled>Play</button><label>Travel <input id=seekFlow type=range min=0 max=1000 value=0 disabled></label>
+<label><input type=checkbox id=dam disabled> Stop at marker</label></div>
+<output id=waterNote hidden></output></div>
+<div class=bar><label><input type=checkbox id=collect> <b>Collect rain</b></label>
+<label>Cask <select id=capacity disabled><option value=200>200 L</option><option value=1000>1,000 L</option></select></label>
+<label>Rain event <input type=range id=eventSize min=0 max=100 value=3 disabled></label></div>
+<div id=barrelTools hidden><div class=bar><progress id=vessel max=1 value=0 aria-label="Cask fill"></progress>
+<label><input id=bypass type=checkbox> Bypass</label><label><input id=alternate type=checkbox> Switch eave</label></div>
+<output id=budget></output></div></div>
+<div class=bar><label><input type=checkbox id=profiles> Detailed roofs</label><label><input type=checkbox id=contour> Contours · 1 m</label><span id=levels></span></div>
 <div id=snowTools hidden><div class=bar><button id=boot>Leave tracks</button><button id=cut>Cut path</button><button id=erase>Undo tracks</button></div>
 <output id=tracks aria-live=polite></output></div>
 <div class=bar id=stormTools><label><input type=checkbox id=storm> Moving rain</label>
@@ -24,7 +39,9 @@ input{accent-color:#edbb72}#mile{width:min(320px,80vw)}#mileText{font-variant-nu
 <div class=bar><label>Roof on this copy <select id=roof><option value=clay>Clay</option><option value=slate>Slate</option><option value=verdigris>Verdigris</option></select></label>
 <button id=undoRoof>Undo roof</button><output id=revision></output></div>
 <div class=bar><label>Follow route <input id=mile type=range min=0 max=1000 value=0></label><span id=mileText></span></div><p id=journey></p><div id=body></div></div>
-<div id=report role=status></div><div id=state></div><div id=tools><hr><b>Materials and form</b>
+<div id=report role=status></div><div id=state></div>
+<div id=stonework class=bar><label>Street wall <select id=courses><option value="">Original finish</option><option value="31">Stone · bond A</option><option value="81">Stone · bond B</option></select></label><output id=blocks></output></div>
+<div id=tools><hr><b>Materials and form</b>
 <div class=bar>
 <select id=kit aria-label="Frame"><option value="">Original frame</option><option value=high>Carved timber</option><option value=low>Plain low mesh</option><option value=baked>Baked relief</option></select>
 <select id=stone aria-label="Stone"><option value=authored>Hand shaped</option><option value=scan>Scanned rock</option><option value=none>No stone</option></select>

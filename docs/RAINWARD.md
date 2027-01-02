@@ -1,5 +1,17 @@
 # Walk the rain line
 
+## Follow the water
+
+These optional studies work in the full workshop and Lite. Run `npm ci` and `npm run rainward` with Node 22, then open [Rainward](../_output/rainward/index.html). Reset view clears the studies.
+
+1. Under **Street wall**, compare both stone bonds. Walk into the hall. Drag **Look left or right** to the end in either direction. The small plan shows where the view meets the wall or reaches the street. Select **Face door** to look forward again. Try the same view with the door closed.
+2. Choose **Valley plan** and **Detailed roofs**. Switch the roof material, look for the ridge and dormers in **Relief model**, then undo the edit. An unsupported lot keeps its simple roof.
+3. In Ashbell, select **Trace the current**. Drag **Travel** or press **Play**. The turquoise marker follows the water. **Stop at marker** holds it 55% of the way down the channel. This marker has no effect on the flood level or the gold walking route. Reduced motion keeps the slider available and disables playback. Escape pauses playback and blacks out the player.
+4. Select **Collect rain**. Try both cask sizes, switch eaves and increase the rain event until the cask fills. A ring shows the stored fraction. The diamond above the eave locates the cask in relief. **Bypass** sends the whole event down the drainage path. With moving rain, the event uses the selected instant of the front.
+5. Try Trindle Chalk. Its roof drains to a basin. There is no river, so the channel trace is absent. The player preview stays on the last explicit send. The window view, drainage lines and wall experiments belong to the GM.
+
+## More controls
+
 For a smaller download, [Rainward Lite](../_output/rainward/lite.html) keeps the same navigation and printable sheets with a procedural doorway and direct light. Only the full version offers the optional rendering controls.
 
 **Explore the survey**

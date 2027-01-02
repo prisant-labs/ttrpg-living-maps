@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Added [shared DM presentation and scene motion](docs/PRESENTATION.md) for participating maps, including an offline renderer bundle, player-window checks, safe camera transitions and a [compatible-copy upgrader](docs/PRESENTATION-ENGINE.md).
+
 ### January 1, 2027 · Shared settlements preview
 
 - Added an [interactive comparison with plain Three.js](docs/three-comparison.html) using paired camera captures, a live bridge exercise and the [reproduction procedure](docs/three-comparison/README.md).

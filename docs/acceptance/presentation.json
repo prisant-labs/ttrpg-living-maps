@@ -1,0 +1,26 @@
+{
+  "name": "Shared table presentation and scene motion",
+  "owner": "Living Maps engine maintainers",
+  "claim": "Opted-in scenes stage drawings and a separate opaque player window, animate accepted camera moves, and use a shared presentation clock.",
+  "counterexample": "Opening a window and painting or typing a private cue must leave the audience black. Reject missing adapters, incomplete features, stale drawings and incompatible copies.",
+  "compatibility": "Only upgrade into a fresh sibling directory after checking the old contract. Original map and visit readers retain their own data.",
+  "visual": "Inspect DM and player windows, narrow layout, plan, overhead, walk and motion-off states. Compare black, sent, edited and blacked-out frames.",
+  "limit": "A reviewed static plate is required. No unattended automatic map migration, live map mirroring, general collision or physical screen acceptance.",
+  "next": "Observe a first-time DM using a second monitor and test hardware-specific performance.",
+  "covers": [
+    "engine/presentation/"
+  ],
+  "examples": [
+    "River crossing",
+    "Inn room"
+  ],
+  "tests": [
+    "tests/display.test.mjs",
+    "tests/motion.test.mjs",
+    "tests/walk.test.mjs",
+    "tests/presentation.test.mjs"
+  ],
+  "user": "docs/PRESENTATION.md",
+  "technical": "docs/PRESENTATION-ENGINE.md",
+  "agent": "AGENTS.md"
+}

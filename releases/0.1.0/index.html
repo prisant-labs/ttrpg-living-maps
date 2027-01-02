@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Engine 0.1.0 preview · Living Maps</title>
+<link rel="stylesheet" href="../../releases/preview.css"></head>
+<body><header><nav aria-label="Library">
+<a href="../../releases/index.html"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="18" cy="18" r="14"/><path d="M18 0l4 14 14 4-14 4-4 14-4-14L0 18l14-4zM7 7l22 22M7 29L29 7"/><circle cx="18" cy="18" r="4" fill="currentColor"/></svg>Living Maps</a>
+<a href="../../releases/0.1.0/phandalin/index.html">Walk Phandalin</a>
+<a href="../../quest-styles/styles.html">Quest maps</a>
+<a href="../../sitemap.html">Sitemap</a></nav></header>
+<main><div class="intro"><span class="kicker">Engine 0.1.0 &nbsp; / &nbsp; Preview &nbsp; / &nbsp; January 1, 2027</span>
+<h1>One street, three ways to see it</h1>
+<p>Stop at the door of Stonehill Inn. Compare the original model with an ink drawing, a painted miniature or weathered timber and stone. The camera stays put.</p></div>
+<section class="split">
+<figure><div class="compare" id="frame">
+<img id="now" src="full.jpg" alt="The detailed inn with exposed oak framing, cobbles and a sun sign">
+<img id="old" src="miniature.jpg" alt="Original simple building model from the same spot">
+<b>Before · Original</b><b id="result">After · Realistic</b>
+</div>
+<input type="range" min="0" max="100" value="41" aria-label="Percentage showing original model" id="position">
+<figcaption id="caption">Drag or use the arrow keys to compare. Walk view, 22.5 m along the route to the inn, daylight.</figcaption></figure>
+<div><span class="kicker">After</span>
+<div role="group" class="switch" aria-label="Choose a style" id="mode"><button data-key="illustrated" aria-pressed="false">Illustrated</button><button data-key="painted" aria-pressed="false">Miniature</button><button data-key="full" aria-pressed="true">Realistic</button></div>
+<p aria-live="polite" id="detail">Look at the grain in the beams and the gaps between cobbles. Surface textures and environmental light give the entrance depth.</p>
+<div role="group" class="switch" aria-label="Choose a camera" id="view"><button data-key="walk" aria-pressed="true">Street</button><button data-key="air" aria-pressed="false">Bird’s-eye</button></div>
+<div class="actions"><a id="try" class="btn primary" href="phandalin/index.html?view=walk&amp;profile=full&amp;metres=22.5">Open this view ↗</a></div>
+<p class="muted">The baseline is the original settlement renderer using the same survey. The earlier <a href="../../settlements/phandalin/compare.html">six-treatment study</a> already included Realistic. This preview adds Illustrated and Miniature alongside it.</p></div></section>
+<section class="rule"><span class="kicker">The walk</span><h2>From the map to the landing</h2>
+<p>Choose Explore to move with WASD. Press E near a door. At the inn, use Stairs and walk forward. Switch styles upstairs, check your marker on the plan and resume on the same floor.</p>
+<div class="grid"><article><a href="phandalin/index.html?view=plan&amp;metres=22.5"><img src="plan.jpg" loading="lazy" alt="Follow one route in the Phandalin study"></a><h3>Follow one route</h3><p>The plan keeps the route and labels readable in every style.</p></article>
+<article><a href="phandalin/index.html?view=walk&amp;profile=full&amp;metres=22.5&amp;dusk=1"><img src="rain.jpg" loading="lazy" alt="Try rain at dusk in the Phandalin study"></a><h3>Try rain at dusk</h3><p>Compare against clear daylight. Wet surfaces and rain belong to the environment treatment.</p></article>
+<article><a href="phandalin/index.html?view=roam&amp;profile=full&amp;metres=22.5"><img src="upper.jpg" loading="lazy" alt="Go upstairs in the Phandalin study"></a><h3>Go upstairs</h3><p>The survey supports one upper floor where the stairs fit. Rooms are illustrative.</p></article></div></section>
+<section class="rule"><span class="kicker">The quest companion</span><h2>Inside the inn, in the campaign viewer</h2><p>Compare the same entrance from the GM’s side of the table. This is an existing quest scene. The art and player handouts remain separate from the visitor study above.</p>
+<div class="spread"><figure><img loading="lazy" src="field.jpg" alt="Stonehill taproom, original Field treatment"><figcaption>Before · Field lighting at the west door</figcaption></figure>
+<figure><img loading="lazy" src="ink.jpg" alt="The same taproom in ink contours and warm paper tones"><figcaption>After · Illustrated, with edges drawn along the beams</figcaption></figure></div>
+<p>Thirteen maps can adjust lights and compatible materials. The campaign town, regional relief and Wyvern Tor apply a finish to the image only. Visit data stays in a separate preview. Reopen your original edition to resume an existing game.</p>
+<div class="actions"><a class="btn primary" href="../../quest-styles/styles.html">All 16 maps</a><a class="btn" href="../../quest-styles/sites/stonehill/index.html?style=illustrated#walk">Enter the inn</a><a href="../../phandelver/index.html">Return to Field 1.1.0</a></div></section>
+<section class="rule split"><div><span class="kicker">Release record</span><h2>What ships in this preview</h2>
+<details open><summary>Scope and compatibility</summary><p>This first numbered engine preview gathers existing settlement tools, staged player presentation and eligibility checks. It adds three-style controls and an isolated quest adapter. The survey remains version 1, study format 1.0.0 and presentation contract 1.1.0. No saves migrate automatically. This is a browser kit. An installable agent plug-in is still future work.</p></details>
+<details><summary>How we checked it</summary><p>188 automated tests, matched captures, an offline ZIP and separate player windows. The images above come from Chromium using software WebGL. The 16 quest scenes were compared with motion reduced. A small region of the scene was checked for changed pixels and restoration after switching back.</p><p>During testing the campaign town sometimes lost its graphics context and returned to its plan. Reload to retry. Hardware frame rates, physical projector use and first-time GM usability remain open.</p></details>
+<details><summary>Engineering record and recovery</summary><p>Close the preview and reopen the previous viewer with its own data. The Field button resets the visual treatment within a preview. It does not switch save stores.</p>
+<a href="https://github.com/prisant-labs/ttrpg-living-maps/commit/b196f969448538540ab673f7e611210f50633575">Source revision</a> · <a href="https://github.com/prisant-labs/ttrpg-living-maps/actions/runs/53253159458">CI checks</a> · <a href="https://github.com/prisant-labs/ttrpg-living-maps/blob/engine-v0.1.0/docs/ENGINE-RELEASES.md">Release contract</a> · <a href="https://github.com/prisant-labs/ttrpg-living-maps/blob/engine-v0.1.0/CHANGELOG.md">Change log</a></details></div>
+<aside><h3>Take four towns offline</h3><p>Unzip and open <code>index.html</code>. Includes Ashbell Vale, Hearth Tor, Trindle Chalk and Vesperreach. The Phandalin fan study is hosted separately.</p><div class="actions"><a class="btn primary" href="https://github.com/prisant-labs/ttrpg-living-maps/releases/download/engine-v0.1.0/living-maps-engine-0.1.0-preview.zip">Download ZIP · 1.19 MB</a><a href="https://github.com/prisant-labs/ttrpg-living-maps/releases/tag/engine-v0.1.0">GitHub preview</a></div><p class="muted">SHA-256<br><code>a69c78ca0f799d4f2f509974d0d9c9cb9d20a8ecc3e4203c15728494979a62f9</code></p></aside></section>
+<script>
+const el=id=>document.getElementById(id)
+let mode='full',view='walk'
+const copy={
+ full:el('detail').textContent,
+ painted:'Look at the rooftops and the edges of the frame. Painted colors and a shallow band of focus give the buildings the scale of a tabletop model.',
+ illustrated:'Follow the edges of the eaves and doorway. Broken ink contours and fine hatching on warm paper separate one plane from the next.'}
+function display(){
+ const prefix=view==='walk'?'':'air-'
+ for(const b of document.querySelectorAll('[data-key]'))b.setAttribute('aria-pressed',String([mode,view].includes(b.dataset.key)))
+ const name=el('mode').querySelector('[aria-pressed=true]').textContent
+ el('now').src=prefix+mode+'.jpg'
+ el('old').src=prefix+'miniature.jpg'
+ el('now').alt=name+' view of Stonehill Inn '+(prefix?'from above':'from the street')
+ el('result').textContent='After · '+name
+ el('detail').textContent=copy[mode]
+ el('caption').textContent='Drag or use the arrow keys to compare. '+(prefix?'Bird’s-eye':'Walk')+' view, 22.5 m along the route to the inn, daylight.'
+ el('try').href='phandalin/index.html?view='+view+'&profile='+mode+'&metres=22.5'
+}
+for(const b of document.querySelectorAll('[data-key]'))b.onclick=()=>{if(b.parentNode.id==='mode')mode=b.dataset.key;else view=b.dataset.key;display()}
+el('position').oninput=()=>el('frame').style.setProperty('--cut',el('position').value+'%')
+</script></main>
+<footer><a href="../../releases/index.html">Release history</a> &nbsp; · &nbsp; <a href="../../settlements/guide.html">Engine guide</a> &nbsp; · &nbsp; <a href="../../phandelver/index.html">Original campaign</a><p>Phandalin and Phandelver are unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.</p></footer></body></html>

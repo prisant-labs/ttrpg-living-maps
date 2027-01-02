@@ -1,0 +1,378 @@
+{
+  "engine": "e40edf5bc3b1053662e4bd32ef595d2119ac19da9526509ce227628c2ca79974",
+  "maps": [
+    {
+      "id": "phandalin",
+      "profile": "outdoor",
+      "view": "scene",
+      "sheets": [
+        {
+          "key": "phandalin",
+          "title": "Phandalin"
+        }
+      ],
+      "version": "1.1.0",
+      "features": [
+        "player-window",
+        "staged-reveal",
+        "ink",
+        "blackout",
+        "ambient",
+        "pause",
+        "guided-motion"
+      ],
+      "art": "30f565fa48235bbdb9f1895526cab90369d46e5786dc768040afd86c5e8df010"
+    },
+    {
+      "id": "stonehill",
+      "profile": "inn",
+      "view": "scene",
+      "sheets": [
+        {
+          "key": "stonehill",
+          "title": "Stonehill Inn · Ground floor"
+        },
+        {
+          "key": "upper",
+          "title": "Stonehill Inn · Upper floor"
+        }
+      ],
+      "version": "1.1.0",
+      "features": [
+        "player-window",
+        "staged-reveal",
+        "ink",
+        "blackout",
+        "ambient",
+        "pause",
+        "guided-motion"
+      ],
+      "art": "2273e55eacecb9c144cf7377b5efc692db8934083ae5ce9ba0dfba15d362ee4f"
+    },
+    {
+      "id": "atlas",
+      "profile": "atlas",
+      "view": "relief",
+      "sheets": [
+        {
+          "key": "atlas",
+          "title": "Sword Coast region"
+        }
+      ],
+      "version": "1.1.0",
+      "features": [
+        "player-window",
+        "staged-reveal",
+        "ink",
+        "blackout",
+        "ambient",
+        "pause",
+        "guided-motion"
+      ],
+      "art": "e6f992c95757beddc80dc9c28285af84a562a3eed2566b99ef2d7ac16c6f7927"
+    },
+    {
+      "id": "neverwinter",
+      "profile": "river",
+      "view": "scene",
+      "sheets": [
+        {
+          "key": "neverwinter",
+          "title": "Neverwinter departure"
+        }
+      ],
+      "version": "1.1.0",
+      "features": [
+        "player-window",
+        "staged-reveal",
+        "ink",
+        "blackout",
+        "ambient",
+        "pause",
+        "guided-motion"
+      ],
+      "art": "a8487239f789806608f110ad2efe5c3e429f132f9ea2840493be8b06b1c354dc"
+    },
+    {
+      "id": "wilds",
+      "profile": "outdoor",
+      "view": "scene",
+      "sheets": [
+        {
+          "key": "wilds",
+          "title": "Triboar Trail wilderness"
+        }
+      ],
+      "version": "1.1.0",
+      "features": [
+        "player-window",
+        "staged-reveal",
+        "ink",
+        "blackout",
+        "ambient",
+        "pause",
+        "guided-motion"
+      ],
+      "art": "d98db5bccfd2039d50dc96845561d9a8feece6698eef85e19b5f0f16a3a2a98d"
+    },
+    {
+      "id": "ambush",
+      "profile": "woodland",
+      "view": "scene",
+      "sheets": [
+        {
+          "key": "ambush",
+          "title": "Goblin Ambush"
+        }
+      ],
+      "version": "1.1.0",
+      "features": [
+        "player-window",
+        "staged-reveal",
+        "ink",
+        "blackout",
+        "ambient",
+        "pause",
+        "guided-motion"
+      ],
+      "art": "169a0cddcc5e2591865a0d770793fac43dbee52f32aeded8db25f95478c4c6e9"
+    },
+    {
+      "id": "goblin-trail",
+      "profile": "woodland",
+      "view": "scene",
+      "sheets": [
+        {
+          "key": "goblin-trail",
+          "title": "Goblin Trail"
+        }
+      ],
+      "version": "1.1.0",
+      "features": [
+        "player-window",
+        "staged-reveal",
+        "ink",
+        "blackout",
+        "ambient",
+        "pause",
+        "guided-motion"
+      ],
+      "art": "941d7e03c0b3230a6860c9f7388bb6536ba8ffbffc26bf281cd0c35b358cdcb8"
+    },
+    {
+      "id": "hideout",
+      "profile": "cave",
+      "view": "scene",
+      "sheets": [
+        {
+          "key": "hideout",
+          "title": "Cragmaw Hideout"
+        }
+      ],
+      "version": "1.1.0",
+      "features": [
+        "player-window",
+        "staged-reveal",
+        "ink",
+        "blackout",
+        "ambient",
+        "pause",
+        "guided-motion"
+      ],
+      "art": "123fa3d7bbf59c2e577154ca902f17a251a33ac295dc85d37e4befbff5e4edd2"
+    },
+    {
+      "id": "redbrand",
+      "profile": "cave",
+      "view": "scene",
+      "sheets": [
+        {
+          "key": "redbrand",
+          "title": "Redbrand Hideout"
+        }
+      ],
+      "version": "1.1.0",
+      "features": [
+        "player-window",
+        "staged-reveal",
+        "ink",
+        "blackout",
+        "ambient",
+        "pause",
+        "guided-motion"
+      ],
+      "art": "91ef433936ec9ef61266a18ca6a1de233a98728cb7bca0a7ef3934dab56eee51"
+    },
+    {
+      "id": "conyberry",
+      "profile": "woodland",
+      "view": "scene",
+      "sheets": [
+        {
+          "key": "conyberry",
+          "title": "Conyberry"
+        }
+      ],
+      "version": "1.1.0",
+      "features": [
+        "player-window",
+        "staged-reveal",
+        "ink",
+        "blackout",
+        "ambient",
+        "pause",
+        "guided-motion"
+      ],
+      "art": "678413ca4b75bbef2ef96ddf5953e7523139fd2bdff41117c2bb897ccc0fb39e"
+    },
+    {
+      "id": "agatha",
+      "profile": "woodland",
+      "view": "scene",
+      "sheets": [
+        {
+          "key": "agatha",
+          "title": "Agatha’s Lair"
+        }
+      ],
+      "version": "1.1.0",
+      "features": [
+        "player-window",
+        "staged-reveal",
+        "ink",
+        "blackout",
+        "ambient",
+        "pause",
+        "guided-motion"
+      ],
+      "art": "2287ab2ae088f39888b5579539d61611d1b2762fb54313ea0f6b8c93f6192349"
+    },
+    {
+      "id": "owl",
+      "profile": "outdoor",
+      "view": "scene",
+      "sheets": [
+        {
+          "key": "owl",
+          "title": "Old Owl Well"
+        }
+      ],
+      "version": "1.1.0",
+      "features": [
+        "player-window",
+        "staged-reveal",
+        "ink",
+        "blackout",
+        "ambient",
+        "pause",
+        "guided-motion"
+      ],
+      "art": "ef6e113b1f7fa8c65fdc0acc9600ae0dd8c62a85c15e01632ca1584c6b27a689"
+    },
+    {
+      "id": "thundertree",
+      "profile": "woodland",
+      "view": "scene",
+      "sheets": [
+        {
+          "key": "thundertree",
+          "title": "Ruins of Thundertree"
+        }
+      ],
+      "version": "1.1.0",
+      "features": [
+        "player-window",
+        "staged-reveal",
+        "ink",
+        "blackout",
+        "ambient",
+        "pause",
+        "guided-motion"
+      ],
+      "art": "c5d22e3a8aa1dc97e5485a5875ec4b4fa50e8ac6ff3a2003f2d64e87eb0daa7a"
+    },
+    {
+      "id": "tor",
+      "profile": "outdoor",
+      "view": "software",
+      "sheets": [
+        {
+          "key": "tor",
+          "title": "Wyvern Tor"
+        }
+      ],
+      "version": "1.1.0",
+      "features": [
+        "player-window",
+        "staged-reveal",
+        "ink",
+        "blackout",
+        "ambient",
+        "pause",
+        "guided-motion"
+      ],
+      "art": "1447a6f93861c912f8742c2aa78dafc4c9c20ebc075b87e8e27443e9f75cbe57"
+    },
+    {
+      "id": "castle",
+      "profile": "cave",
+      "view": "scene",
+      "sheets": [
+        {
+          "key": "castle",
+          "title": "Cragmaw Castle"
+        }
+      ],
+      "version": "1.1.0",
+      "features": [
+        "player-window",
+        "staged-reveal",
+        "ink",
+        "blackout",
+        "ambient",
+        "pause",
+        "guided-motion"
+      ],
+      "art": "e6cdd5df094e4d51f9fea756846a12aa29c00a16c2b7a87ba93a665c2505ee01"
+    },
+    {
+      "id": "wave",
+      "profile": "cave",
+      "view": "scene",
+      "sheets": [
+        {
+          "key": "wave",
+          "title": "Wave Echo Cave"
+        }
+      ],
+      "version": "1.1.0",
+      "features": [
+        "player-window",
+        "staged-reveal",
+        "ink",
+        "blackout",
+        "ambient",
+        "pause",
+        "guided-motion"
+      ],
+      "art": "4a59c5c574a93523c2413a4de1a385134ab5e3da8331912e23b91ce580ac2412"
+    }
+  ],
+  "assets": {
+    "start.js": "3b45843bc2118a8088ed32a45f8da501af87bead34f6879f1a5adc6d42edb348",
+    "state.js": "bd94e2971f11d660e73170fc205d912cad363c2c5dcee838f4e88c1859da4498",
+    "light.js": "92614283c249727e01894bbdf0cc34e265a1ace53ccad70d7d2208a70013fb4a",
+    "viewer.js": "ca0e41a96f47e6ef9d2aeb6fdc6bf7efedc8cfb78bfd68c331b455130a84aab3",
+    "field.js": "e9ade606896871ae3c00af7bc70818c170122bcdc6e903cf74424a541193e245",
+    "sites/owl/ground.js": "40e70bb82fefd894595fc3a07b2fb6dfe827af2dd8955c53d15b499406830dfc",
+    "sites/owl/landscape.js": "b3b2fab3f73486105d1d9a6a316496861e2f829277e97a195c92b4dc152ce14b",
+    "sites/owl/plate.js": "5c4ff1f75c0c23a88528d86e9a03d22ed8904116cfc910c758c77ff2b4d80cbe",
+    "sites/owl/visit.js": "b49172d0b676b4bf46a98214252ef195f48d62224c003b7df2fe43d745927ce8",
+    "sites/thundertree/village.js": "1ae9a535ba69a12bfd734baf4c8f4241315555ea7458533d2ee4a6aec123c191",
+    "sites/tor/chart.js": "2b986801dd5bfa47723b61d649dc3ce4af576263407a207fdf21b235d8ffc3d8",
+    "sites/tor/ground.js": "259718f75ce1158079bb0b267883a04f8df30fc962a0636429237df4913cc4ca",
+    "sites/tor/relief.js": "87c5d97f2a38ba0fe2b9358e748fb8647760af4a9110d114fca916834d8ba60d",
+    "sites/tor/visit.js": "3380d9642f4fcfa4878ce9eb20c6a8155ab5f28264415b21f7ae256256c35113",
+    "gallery.js": "8276a3789ee2992f7e47442ab2573719e5e1d99ec54bdb70322c39c54474f7bf"
+  }
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "coast",
+    "site": "conyberry",
+    "edition": "conyberry-1",
+    "floor": "ground",
+    "x": 8,
+    "y": 66,
+    "bearing": 82,
+    "units": "ft",
+    "scale": "proposal",
+    "visibility": "arrival",
+    "to": "coast",
+    "target": "conyberry",
+    "targetEdition": "coast-1",
+    "reverse": "both"
+  },
+  {
+    "id": "path",
+    "site": "conyberry",
+    "edition": "conyberry-1",
+    "floor": "ground",
+    "x": 32,
+    "y": 14,
+    "bearing": 135,
+    "units": "ft",
+    "scale": "proposal",
+    "visibility": "discovered",
+    "to": "agatha",
+    "target": "path",
+    "targetEdition": "agatha-1",
+    "reverse": "both"
+  }
+]

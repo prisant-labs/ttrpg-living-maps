@@ -1,0 +1,170 @@
+[
+  {
+    "version": "Field edition 1.1.0",
+    "date": "2027-01-01",
+    "place": "Phandalin",
+    "url": "sites/phandalin/index.html",
+    "sha256": "794f425e4a756005486dc381dc5f161d8954839a8b762e7652a3af7acb320de5"
+  },
+  {
+    "version": "Field edition 1.1.0",
+    "date": "2027-01-01",
+    "place": "Stonehill Inn",
+    "url": "sites/stonehill/index.html",
+    "sha256": "6bc5da799bccc4a14fc7921dee88ea8ceb31b19a655e8621de4c148f5c36e47f"
+  },
+  {
+    "version": "Field edition 1.1.0",
+    "date": "2027-01-01",
+    "place": "Sword Coast region",
+    "url": "atlas/index.html",
+    "sha256": "1ef4c66e09b210b33ad3954347ea44e37af51831fe6010a81c47f9313214994b"
+  },
+  {
+    "version": "Field edition 1.1.0",
+    "date": "2027-01-01",
+    "place": "Neverwinter departure",
+    "url": "road/neverwinter/index.html",
+    "sha256": "f5a98b8ee0ccd816a55f7074f67ba95782079b2d9f9ecf30eebe1b6172c20490"
+  },
+  {
+    "version": "Field edition 1.1.0",
+    "date": "2027-01-01",
+    "place": "Triboar Trail wilderness",
+    "url": "road/wilds/index.html",
+    "sha256": "570ce1b3f82b679f27af17290898546618d23d6b3e73796a81a9072cfbaad76e"
+  },
+  {
+    "version": "Field edition 1.1.0",
+    "date": "2027-01-01",
+    "place": "Goblin Ambush",
+    "url": "road/ambush/index.html",
+    "sha256": "b1362a7813a3b678c0f210c4e55487a1657dd7081169948b0a914991a327fc0e"
+  },
+  {
+    "version": "Field edition 1.1.0",
+    "date": "2027-01-01",
+    "place": "Goblin Trail",
+    "url": "road/goblin-trail/index.html",
+    "sha256": "c1f55dfa0e32cfffdf4793d8d32b5fd9b4fe8a495b9415b43ea8ab83dfefdb57"
+  },
+  {
+    "version": "Field edition 1.1.0",
+    "date": "2027-01-01",
+    "place": "Cragmaw Hideout",
+    "url": "sites/hideout/index.html",
+    "sha256": "1878658379879924de16a8bb4eb5afd509502b21b90d391742951a81d9cf314f"
+  },
+  {
+    "version": "Field edition 1.1.0",
+    "date": "2027-01-01",
+    "place": "Redbrand Hideout",
+    "url": "sites/redbrand/index.html",
+    "sha256": "41010ec69ce57188c86f74248ce33234c13e635441656a32f88da0481dce1c7a"
+  },
+  {
+    "version": "Field edition 1.1.0",
+    "date": "2027-01-01",
+    "place": "Conyberry",
+    "url": "sites/conyberry/index.html",
+    "sha256": "3b45ae4c81b685d9f1bd4cf7c4a9823fe83426871f6cde2f1e153f6d0c96851e"
+  },
+  {
+    "version": "Field edition 1.1.0",
+    "date": "2027-01-01",
+    "place": "Agatha’s Lair",
+    "url": "sites/agatha/index.html",
+    "sha256": "42d5a6ce7f726768f57742c474b9dcc926224ff38648c128c20450240382d3a6"
+  },
+  {
+    "version": "Field edition 1.1.0",
+    "date": "2027-01-01",
+    "place": "Old Owl Well",
+    "url": "sites/owl/index.html",
+    "sha256": "2df82d42a859a1dd6603abef4d757c80914b5e511a6fd284ea259d847b80aab1"
+  },
+  {
+    "version": "Field edition 1.1.0",
+    "date": "2027-01-01",
+    "place": "Ruins of Thundertree",
+    "url": "sites/thundertree/index.html",
+    "sha256": "e71323f497a9f91e2c27711cb44fbcdf67431d5446f4f64c9a2d2cc7187da90f"
+  },
+  {
+    "version": "Field edition 1.1.0",
+    "date": "2027-01-01",
+    "place": "Wyvern Tor",
+    "url": "sites/tor/index.html",
+    "sha256": "8f7df3642fe4d225bd647a1b7218d6f0614bcc47657943ddd10d3c5bbbb4c826"
+  },
+  {
+    "version": "Field edition 1.1.0",
+    "date": "2027-01-01",
+    "place": "Cragmaw Castle",
+    "url": "sites/castle/index.html",
+    "sha256": "8988c8d89484bef094efa75897881cdec53c2aa443d45f5e0bcb5d7f377af57f"
+  },
+  {
+    "version": "Field edition 1.1.0",
+    "date": "2027-01-01",
+    "place": "Wave Echo Cave",
+    "url": "sites/wave/index.html",
+    "sha256": "353306f5dceaae47e4d4fa5f238eb129000a1cebc969729e48eb9adfa9edd67e"
+  },
+  {
+    "version": "District preview",
+    "date": "2026-12-21",
+    "place": "Phandalin",
+    "url": "phandalin.html",
+    "sha256": "0f5f9371c7598ae56727fabb398f203a05c3a353cdf2df3f423452d296c48fe8"
+  },
+  {
+    "version": "Cinder",
+    "date": "2026-12-22",
+    "place": "Thundertree",
+    "url": "thundertree.html",
+    "sha256": "374e3da0eabfaf95e6e05faa1dbff3cbed80717914a3b1b2022c23a3f49432e5"
+  },
+  {
+    "version": "Cinder",
+    "date": "2026-12-22",
+    "place": "Cragmaw Castle",
+    "url": "cragmaw-castle.html",
+    "sha256": "51afe2fcd26ad9003cba148104c1780e01f415f4d654edba124219ab235b7019"
+  },
+  {
+    "version": "Cinder",
+    "date": "2026-12-22",
+    "place": "Old Owl Well",
+    "url": "old-owl-well.html",
+    "sha256": "0cfb2e60ee36d599e5f65506b0c5f8f472e294b41b25be067f69e169f0570596"
+  },
+  {
+    "version": "Cinder",
+    "date": "2026-12-22",
+    "place": "Conyberry",
+    "url": "conyberry.html",
+    "sha256": "c51b9d8ba0edaba9f3a209354465d2231a8edc8381ce740a2240b83bf644f198"
+  },
+  {
+    "version": "Cinder · first survey",
+    "date": "2026-12-22",
+    "place": "Cragmaw Castle",
+    "url": "cragmaw-castle-first.html",
+    "sha256": "ebc03cb2a228fec949f8804008d04f24c19d964006029f2b3d5cb5d201baaf2b"
+  },
+  {
+    "version": "Cinder · second survey",
+    "date": "2026-12-22",
+    "place": "Cragmaw Castle",
+    "url": "cragmaw-castle-second.html",
+    "sha256": "afaad2df674cbb404263a01ea9dff85821792cede5ecbb0cc7222a1d3f65f30c"
+  },
+  {
+    "version": "Cinder · first survey",
+    "date": "2026-12-22",
+    "place": "Old Owl Well",
+    "url": "old-owl-well-first.html",
+    "sha256": "9fe531068e3999e60196d5f78d278a5e840fd3c232fe384e771a8cf3b64242d3"
+  }
+]

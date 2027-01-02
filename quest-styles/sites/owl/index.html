@@ -1,0 +1,73 @@
+<!doctype html>
+<html data-map="owl" lang="en"><head>
+<meta charset="utf-8"><meta name="robots" content="noindex"><script src="../../light.js"></script><script src="../../state.js"></script><script src="../../presentation.js"></script><script src="player-art.js"></script><script src="../../start.js"></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Old Owl Well · GM survey</title>
+<link rel="stylesheet" href="ridge.css">
+<script defer src="ground.js"></script><script defer src="plate.js"></script><script defer src="landscape.js"></script><script defer src="visit.js"></script>
+</head><body>
+<header>
+<div><div class="cap">The Spider’s Web &nbsp; / &nbsp; GM trial</div><h1>Old Owl Well</h1></div>
+<nav><a href="../../index.html">Run index</a><a id="atlas" href="../../atlas/index.html?entry=owl&amp;party=A">↖ Coast</a>
+<label>Party <select id="party"><option>A</option><option>B</option></select></label>
+<button id="save">Save visit</button><button id="resume">Restore</button></nav></header>
+<main>
+<section class="sheet">
+<div class="band">
+<nav id="modes"><a href="#plan">Plan</a><a href="#aerial">Bird’s-eye</a><a href="#walk">Walk</a></nav>
+<div class="checks"><label><input id="grid" type="checkbox" checked>Grid</label><label><input type="checkbox" id="ink" checked>Names</label></div>
+</div>
+<div id="stage">
+<canvas id="map" tabindex="0" aria-label="North-up ground plan. Select a landmark or use the viewpoint buttons."></canvas>
+<canvas hidden tabindex="0" id="world" aria-label="Ridge perspective. Drag to turn, use arrows or the controls below."></canvas>
+</div>
+<div class="band foot"><span id="coords"></span><span id="scale">26 × 22 · 5 ft per square</span></div>
+<div id="moves" hidden><button data-key="ArrowLeft">↶ Left</button><button data-key="ArrowUp">Forward</button><button data-key="ArrowDown">Back</button><button data-key="ArrowRight">Right ↷</button><button data-key="q">Look up</button><button data-key="e">Look down</button></div>
+<p id="hint"></p>
+<p class="spec">Ground · NW origin · east and south in feet · proposed 130 × 110 ft. No surveyed local plate. Edition owl-1.</p>
+</section>
+<aside>
+<div id="feedback" role="status" aria-live="polite"></div>
+<div id="guard" role="alert"></div>
+<div class="cap">Viewpoints · preview only</div>
+<h2 id="place">Low ridge</h2>
+<div id="stops"></div>
+<p id="description"></p>
+<div class="tools"><button id="reverse">Face ridge</button><button id="crest">Return to crest</button></div>
+<hr>
+<h3>At the table</h3>
+<p id="situation" aria-live="polite"></p>
+<div class="tools"><button data-close="tent">Approach tent</button><button data-close="tower-shell">Approach tower</button>
+<button id="call">Call out</button><button id="loss">One falls</button></div>
+<details open><summary>Courtyard</summary>
+<label><input type="checkbox" id="scout">Leave a scout at the well</label>
+<label><input type="checkbox" id="water">Inspect water · clean</label>
+<label><input type="checkbox" id="odor">Notice decay · passive Perception 10</label>
+<label><input type="checkbox" id="inside">Entry resolved · lift canvas on GM plan</label>
+<p class="spec">After approaching either threshold, the GM can record entry separately. The cutaway shows the cot to the west, desk and chair to the north, stores and a closed chest to the east.</p>
+</details>
+<details><summary>Conversation &amp; report</summary>
+<p>Calling to Kost can interrupt combat. Confirm any deal on return. Recognizing the mark requires separate knowledge.</p>
+<label><input type="checkbox" id="mark">Recognized the wizard’s mark</label>
+<label>Wyvern Tor <select id="tor"><option value="unasked">Not discussed</option><option value="asked">Scouts requested</option><option value="done">Favor confirmed</option></select></label>
+<label>Agatha <select id="name"><option value="unasked">Not discussed</option><option value="asked">Builder requested</option><option value="spent">Question spent elsewhere</option><option value="done">Name delivered</option></select></label>
+<p>Only the individual builder’s name counts. The empire alone is insufficient. A negotiated clue grants no passage.</p>
+<label><input id="answer" type="checkbox">Confirmed mine lead after exchange</label>
+<label>Daran <select id="report"><option value="open">Report open</option><option value="witness">Witness report only</option><option value="purpose">Purpose reported</option></select></label>
+<label>Private visit notes<textarea id="note" maxlength="1500" rows="3" placeholder="Who learned what? Record any agreement here."></textarea></label>
+</details>
+<details><summary>Revise the plan</summary>
+<p>The draft is shared by both parties. Changes move all associated viewpoints and props. The approach, walls and tower stay fixed.</p>
+<div id="edits"></div>
+<div class="tools"><button id="apply">Apply draft</button><button id="cancel">Cancel draft</button></div>
+</details>
+<details><summary>Print &amp; player copies</summary>
+<p>Save the inspection and any layout changes before downloading. Print the GM plan fitted to landscape paper. Player copies are static. Review them locally before sharing.</p>
+<div class="tools"><button id="print">Print GM plan</button><button id="arrival">Arrival sheet</button><button id="court">Inspected court</button></div>
+<p>Arrival shows the crest view. After water inspection the north-up courtyard handout includes an empty grid. Print it on 26 × 22 inch stock at 100% for one inch per square. Disable headers and footers.</p>
+</details>
+<p class="spec"><a href="../../changelog.html#places-owl">Map guide</a></p>
+</aside></main>
+<div id="paper"><h2>Old Owl Well · GM only</h2><img alt="GM ground plan" id="printmap"><p>Ground · northwest origin · 26 × 22 five-foot cells · proposed layout</p></div>
+</body></html>
+<script>document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;let u=new URL(a.href,location.href);if(!u.pathname.endsWith('/index.html')||!(/^(\.\.\/){1,2}index\.html/.test(a.getAttribute('href'))))return;let p=new URLSearchParams(location.search).get('party');const sel=document.querySelector('select#party');if(sel&&['A','B'].includes(sel.value))p=sel.value;const b=document.querySelector('button#party');if(b&&/Party [AB]/.test(b.innerText))p=b.innerText.match(/Party ([AB])/)[1];if(['A','B'].includes(p)){u.searchParams.set('party',p);a.href=u.href}},true)</script><script src="../../field.js"></script>
+<script src="../../viewer.js"></script>

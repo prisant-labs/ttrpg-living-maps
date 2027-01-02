@@ -1,0 +1,3 @@
+[
+  {"id":"coast","site":"tor","edition":"tor-1","floor":"ground","x":0,"y":62.5,"bearing":90,"units":"relative","scale":"relative","visibility":"arrival","to":"coast","target":"tor","targetEdition":"coast-1","reverse":"both"}
+]

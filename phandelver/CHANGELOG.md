@@ -1,5 +1,25 @@
 # Phandelver changelog
 
+## Field edition 1.2.0 · 2 January 2027
+
+[Open the west door](west-door/index.html) · [Campaign](index.html)
+
+### Walk through the west door
+
+Start at the green in rainy dusk. Choose Find the sun and step up to the door. A moving sign, wet street and light under the gable mark the way. Try the latch and the blocked exit separately. Entering switches to the inn’s own floor plan. Keep the same tab for the return.
+
+### Visit the inn
+
+Find the hearth, climb the sixteen treads and visit one of six rooms. Save and restore on the stair. Rain stays outside the windows. A saved indoor light takes precedence. Print both floors at one scale and the stair section separately. Choose Sill view and To town to return.
+
+### Give the players a living map
+
+Open DM mode on the street or a settled floor. Place only the black player window on the second screen. Reveal a patch, draw and preview Still, Rain or Soft light. Show to players sends only the approved area. Later edits stay private. Freeze holds the last approved still. Blackout clears it. After a floor, party or display change, check again and send afresh. Presentation waits while on the stairs.
+
+### Keep older visits
+
+These two linked views start with separate browser saves. The original 16 maps, 8 earlier entries and their existing links stay available. Other campaign routes remain in those maps. Use Motion for pause or Lightweight. The optional sky preview stays local. Choose Plan if 3D is unavailable.
+
 ## Field edition 1.1.0 · January 1, 2027
 
 ### Show the map on another screen

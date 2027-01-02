@@ -6,6 +6,8 @@ Living Maps is a tabletop mapmaking project. The goal is to turn a written brief
 
 ## Get started
 
+**[Open Settlement studio](https://projects.prisantlabs.com/ttrpg-living-maps/settlements/)**. Follow the same survey in plan, from above and at eye level. Start in Vesperreach, close the low bridge in Ashbell Vale or try a dry hillside in Hearth Tor. [Try the edit and restore exercise](docs/SETTLEMENTS.md). The offline build is `_output/settlements/index.html`.
+
 **[Explore Quench Cut](https://projects.prisantlabs.com/ttrpg-living-maps/quench-cut/)**. Trace the ramp on the illustrated map, enter the copper shop and climb to the upper lane. [Try the awning at the bench](https://projects.prisantlabs.com/ttrpg-living-maps/quench-cut/?wave=13&view=bench&lock=1) and watch the shadow cross the copper sample. The [Quench Cut guide](docs/QUENCH-CUT.md) covers all three studies, local editing and reopening older towns.
 
 **[Explore Riverlands](https://projects.prisantlabs.com/ttrpg-living-maps/labs/waves/riverlands/?wave=10&world=port&view=high&tide=high&weather=rain)**. Lower the river at Tidevault, walk the quay and raise the water again. Compare the flooded route on the illustrated map. The [five experiments](docs/RIVERLANDS.md) add terrain-shaped streets, weathered surfaces, four architectural traditions, working lifts and a changing harbor. Each comes with an editable sample town.
@@ -25,7 +27,7 @@ npm ci
 npm run check
 ```
 
-The checks exercise the map, geometry, movement, animation and saved towns, then build both editors. Open `_output/ravine/index.html` for Quench Cut or `_output/crossings/index.html` for Three Crossings and Riverlands. Use a browser with WebGL 2 for 3D. Quench Cut also supports the illustrated plan without WebGL. Keep each viewer’s `notices.txt` and sample files beside it when sharing a build.
+The checks exercise the map, geometry, movement, animation and saved towns, then build the editors. Open `_output/ravine/index.html` for Quench Cut or `_output/crossings/index.html` for Three Crossings and Riverlands. Use a browser with WebGL 2 for 3D. Quench Cut also supports the illustrated plan without WebGL. Keep each viewer’s `notices.txt` and sample files beside it when sharing a build.
 
 See the [Definition of done](docs/DEFINITION-OF-DONE.md) for how we review experiments, track evidence and decide when a capability is ready for reuse.
 

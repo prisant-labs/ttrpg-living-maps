@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### January 1, 2027 · Shared settlements preview
+
+- [Walk three settlements](docs/SETTLEMENTS.md) using one map, one distance slider and the same drawing and 3D engine. Compare an inland detour with a port stair and a dry hill loop.
+- Edit a roof or architectural tradition, undo and reopen a saved map. Switch between direct lighting and the shared glow and grading pass. An illustrated plan remains available without WebGL.
+- Open [Trindle Chalk](examples/trindle-chalk.json) as a fourth, independently authored survey in the same viewer.
+- [Engineering notes](docs/SETTLEMENT-ENGINE.md) document the version 1 file, projection boundaries, route tests, rendering limits and older editors. The district projection copies building footprints only. Earlier saves stay in their original viewers.
+
 ### For mapmakers
 
 - Added the [Quench Cut editor](docs/QUENCH-CUT.md), its three sample districts and a way to reopen older towns. Compare the same workshop in an illustrated drawing, from above and on foot.

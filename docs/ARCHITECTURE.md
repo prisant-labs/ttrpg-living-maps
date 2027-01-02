@@ -14,6 +14,10 @@ The first milestone is a reusable map of a settlement and its surroundings. A sh
    Illustrated plan    Spatial scene
 ```
 
+## Shared settlement survey
+
+[Settlement studio](SETTLEMENT-ENGINE.md) applies a single versioned geography to unrelated port, valley and hill layouts. The plan and 3D camera share elevations and route sampling. A roof edit creates a copy. Visit state, including closed bridges, stays separate from world data. Importers own the source-specific assumptions. Previous editors continue to own their saves.
+
 ## First working implementation
 
 [Three Crossings](THREE-CROSSINGS.md) starts with a site profile, a seed and protected landmark edits. Its [survey](../engine/generation/world.mjs) contains plain data. The map, cutaway floor plans, scene, weather and [movement rules](../engine/geography/travel.mjs) use the same survey. An edit generates a new revision. A saved file includes the revision and the inputs needed to check it on import.

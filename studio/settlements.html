@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Living Maps · Settlement studio</title>
+<style>/*fonts*/
+/*styles*/</style></head>
+<body>
+<header><div class="brand"><span aria-hidden="true">✧</span> Living Maps <small>Settlement studio</small></div>
+<div class="actions"><button id="undo" disabled>Undo edit</button><button id="open">Open file</button><input id="file" type="file" hidden accept=".json"><button class="solid" id="save">Save map ↓</button><button id="help" aria-label="How to explore">?</button></div></header>
+<main>
+<section class="surface" id="surface" aria-label="Settlement views">
+<canvas id="scene" hidden aria-label="Spatial view"></canvas><canvas id="plan" aria-label="Illustrated plan"></canvas>
+<div class="views"><button id="paper" aria-pressed="true">Plan</button><button id="air">Bird’s-eye</button><button id="walk">Walk</button></div>
+<div class="tools"><button hidden id="turn" aria-label="Look back" title="Look back">↶</button><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset" aria-label="Reset camera">⌖</button></div>
+<div id="hint"></div>
+</section>
+<aside>
+<div class="title"><label for="place">Explore a settlement</label><select id="place"></select><p id="summary"></p></div>
+<section class="route"><div class="row"><label for="target">Route from <span id="from"></span></label><strong id="length"></strong></div>
+<select id="target"></select>
+<div class="row controls"><button id="play" aria-label="Play or pause walk">▶</button><input type="range" min="0" max="1000" value="0" id="distance" aria-label="Distance along route"><output id="readout"></output></div>
+<div id="crossings"></div>
+</section>
+<section><label for="site">Inspect a building</label><select id="site"></select>
+<div class="row"><div><label for="culture">Tradition</label><select id="culture"><option value="elven">Elven</option><option value="dwarven">Dwarven</option><option value="gnomish">Gnomish</option></select></div>
+<div><label for="roof">Roof</label><select id="roof"><option value="clay">Clay</option><option value="verdigris">Verdigris</option><option value="slate">Slate</option></select></div></div>
+<button id="locate">Frame building</button></section>
+<section class="last"><div class="row"><button id="grade" aria-pressed="true" title="Toggle 3D colour grading and glow">Glow</button><button id="dusk" aria-pressed="false">Dusk</button><button id="picture">Save PNG</button></div>
+<p role="status" id="status"></p></section>
+</aside>
+</main>
+<dialog id="tips"><form method="dialog"><button>Close ×</button></form><small>Field guide</small><h1>Follow the same line.</h1>
+<p>Choose the port, the valley or the dry district. The gold marker follows your position. Switch between the plan, the overhead scene and the guided walk at any distance. Drag the plan to pan, or drag the scene to turn. Use the wheel or zoom buttons to get closer. Reset with ⌖.</p>
+<p>In the valley, choose the mill and close the low bridge. Watch the route change. Close both crossings to isolate the far bank. The route is a survey line. It does not check body clearance.</p>
+<p>In 3D, toggle Glow to compare the original light with filtered highlights, warmer light and cooler shadows. Use ↶ to turn around inside a room.</p>
+<p>Pick a building on the plan. Change its roof or tradition and compare the same lot from above. Undo steps back through your edits. Switching examples starts a fresh copy. Save first to keep your changes.</p>
+<p>Save map writes the settlement, including building edits. Camera, light, bridge closures and your walk are temporary. Open file reads this studio’s version 1 maps. Earlier editors keep their own save formats.</p>
+<p>Original illustrated examples · Uses Three.js, DM Sans and EB Garamond. <a href="notices.txt">Notices</a> · <a href="https://github.com/prisant-labs/ttrpg-living-maps/blob/main/docs/SETTLEMENTS.md">Full guide</a></p></dialog>
+<script>/*script*/</script></body></html>

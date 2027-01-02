@@ -1,0 +1,649 @@
+{
+  "version": 1,
+  "id": "vesperreach",
+  "name": "Vesperreach",
+  "bounds": {
+    "west": -58,
+    "east": 58,
+    "north": -60,
+    "south": 42
+  },
+  "land": [
+    {
+      "x": -29.5,
+      "z": 9,
+      "y": 3,
+      "w": 49,
+      "d": 30
+    },
+    {
+      "x": 29.5,
+      "z": 9,
+      "y": 3,
+      "w": 49,
+      "d": 30
+    },
+    {
+      "x": -31.5,
+      "z": -19,
+      "y": 12,
+      "w": 53,
+      "d": 26
+    },
+    {
+      "x": 31.5,
+      "z": -19,
+      "y": 12,
+      "w": 53,
+      "d": 26
+    },
+    {
+      "x": 0,
+      "z": -46,
+      "y": 24,
+      "w": 114,
+      "d": 28
+    }
+  ],
+  "water": [
+    {
+      "x": 0,
+      "z": -32,
+      "y": 0,
+      "width": 10
+    },
+    {
+      "x": 0,
+      "z": 24,
+      "y": 0,
+      "width": 10
+    },
+    {
+      "x": 0,
+      "z": 25,
+      "y": 0,
+      "width": 116
+    },
+    {
+      "x": 0,
+      "z": 42,
+      "y": 0,
+      "width": 116
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "name": "Upper ward",
+      "x": -19,
+      "y": 12,
+      "z": -11
+    },
+    {
+      "id": "top",
+      "name": "The Nine Bells",
+      "x": -19,
+      "y": 12,
+      "z": -6
+    },
+    {
+      "id": "foot",
+      "name": "Lower landing",
+      "x": -19,
+      "y": 3,
+      "z": 6
+    },
+    {
+      "id": "west",
+      "name": "West quay",
+      "x": -19,
+      "y": 3,
+      "z": 18
+    },
+    {
+      "id": "near",
+      "name": "West bank",
+      "x": -6,
+      "y": 3,
+      "z": 18
+    },
+    {
+      "id": "far",
+      "name": "Toll Arch",
+      "x": 6,
+      "y": 3,
+      "z": 18
+    },
+    {
+      "id": "east",
+      "name": "East quay",
+      "x": 18,
+      "y": 3,
+      "z": 18
+    },
+    {
+      "id": "threshold",
+      "name": "Doorstep",
+      "x": 18,
+      "y": 3,
+      "z": 10
+    },
+    {
+      "id": "inside",
+      "name": "The Last Glass",
+      "x": 18,
+      "y": 3,
+      "z": 4
+    }
+  ],
+  "edges": [
+    {
+      "id": "start-top",
+      "a": "start",
+      "b": "top",
+      "width": 4,
+      "kind": "street"
+    },
+    {
+      "id": "top-foot",
+      "a": "top",
+      "b": "foot",
+      "width": 4,
+      "kind": "stair"
+    },
+    {
+      "id": "foot-west",
+      "a": "foot",
+      "b": "west",
+      "width": 4,
+      "kind": "street"
+    },
+    {
+      "id": "west-near",
+      "a": "west",
+      "b": "near",
+      "width": 4,
+      "kind": "street"
+    },
+    {
+      "id": "span",
+      "a": "near",
+      "b": "far",
+      "width": 5,
+      "kind": "bridge"
+    },
+    {
+      "id": "far-east",
+      "a": "far",
+      "b": "east",
+      "width": 4,
+      "kind": "street"
+    },
+    {
+      "id": "east-threshold",
+      "a": "east",
+      "b": "threshold",
+      "width": 4,
+      "kind": "street"
+    },
+    {
+      "id": "threshold-inside",
+      "a": "threshold",
+      "b": "inside",
+      "width": 2.6,
+      "kind": "room"
+    }
+  ],
+  "start": "start",
+  "targets": [
+    "inside",
+    "far",
+    "west"
+  ],
+  "sites": [
+    {
+      "id": "inn",
+      "name": "The Last Glass",
+      "x": 18,
+      "y": 3,
+      "z": 4,
+      "w": 14,
+      "d": 12,
+      "floors": 2,
+      "roof": "verdigris",
+      "doors": [
+        "threshold"
+      ],
+      "culture": "elven"
+    },
+    {
+      "id": "customs",
+      "name": "Salt House",
+      "x": -31,
+      "y": 3,
+      "z": 3,
+      "w": 13,
+      "d": 11,
+      "floors": 2,
+      "roof": "verdigris",
+      "doors": [],
+      "culture": "dwarven"
+    },
+    {
+      "id": "lamp",
+      "name": "Gull Light",
+      "x": 43,
+      "y": 3,
+      "z": 14,
+      "w": 7,
+      "d": 7,
+      "floors": 4,
+      "roof": "verdigris",
+      "doors": [],
+      "culture": "elven"
+    },
+    {
+      "id": "bell",
+      "name": "The Bell of Hours",
+      "x": -33,
+      "y": 12,
+      "z": -17,
+      "w": 10,
+      "d": 10,
+      "floors": 5,
+      "roof": "verdigris",
+      "doors": [],
+      "culture": "gnomish"
+    },
+    {
+      "id": "crown",
+      "name": "Windcourt",
+      "x": 12,
+      "y": 24,
+      "z": -42,
+      "w": 16,
+      "d": 12,
+      "floors": 4,
+      "roof": "verdigris",
+      "doors": [],
+      "culture": "elven"
+    },
+    {
+      "id": "parcel-5",
+      "name": null,
+      "x": -46,
+      "y": 3,
+      "z": 3,
+      "w": 9,
+      "d": 7,
+      "floors": 4,
+      "roof": "verdigris",
+      "doors": [],
+      "culture": "elven"
+    },
+    {
+      "id": "parcel-6",
+      "name": null,
+      "x": -9,
+      "y": 3,
+      "z": 3,
+      "w": 7,
+      "d": 7,
+      "floors": 2,
+      "roof": "verdigris",
+      "doors": [],
+      "culture": "elven"
+    },
+    {
+      "id": "parcel-7",
+      "name": null,
+      "x": 32,
+      "y": 3,
+      "z": 3,
+      "w": 8,
+      "d": 7,
+      "floors": 3,
+      "roof": "clay",
+      "doors": [],
+      "culture": "elven"
+    },
+    {
+      "id": "parcel-8",
+      "name": null,
+      "x": 45,
+      "y": 3,
+      "z": 3,
+      "w": 9,
+      "d": 7,
+      "floors": 4,
+      "roof": "verdigris",
+      "doors": [],
+      "culture": "elven"
+    },
+    {
+      "id": "parcel-9",
+      "name": null,
+      "x": -48,
+      "y": 12,
+      "z": -16,
+      "w": 7,
+      "d": 7,
+      "floors": 2,
+      "roof": "verdigris",
+      "doors": [],
+      "culture": "elven"
+    },
+    {
+      "id": "parcel-10",
+      "name": null,
+      "x": -9,
+      "y": 12,
+      "z": -16,
+      "w": 8,
+      "d": 7,
+      "floors": 3,
+      "roof": "verdigris",
+      "doors": [],
+      "culture": "elven"
+    },
+    {
+      "id": "parcel-11",
+      "name": null,
+      "x": 10,
+      "y": 12,
+      "z": -16,
+      "w": 9,
+      "d": 7,
+      "floors": 4,
+      "roof": "verdigris",
+      "doors": [],
+      "culture": "elven"
+    },
+    {
+      "id": "parcel-12",
+      "name": null,
+      "x": 24,
+      "y": 12,
+      "z": -16,
+      "w": 7,
+      "d": 7,
+      "floors": 2,
+      "roof": "verdigris",
+      "doors": [],
+      "culture": "elven"
+    },
+    {
+      "id": "parcel-13",
+      "name": null,
+      "x": 38,
+      "y": 12,
+      "z": -16,
+      "w": 8,
+      "d": 7,
+      "floors": 3,
+      "roof": "clay",
+      "doors": [],
+      "culture": "elven"
+    },
+    {
+      "id": "parcel-14",
+      "name": null,
+      "x": 50,
+      "y": 12,
+      "z": -16,
+      "w": 9,
+      "d": 7,
+      "floors": 4,
+      "roof": "verdigris",
+      "doors": [],
+      "culture": "elven"
+    },
+    {
+      "id": "parcel-15",
+      "name": null,
+      "x": -47,
+      "y": 12,
+      "z": -27,
+      "w": 7,
+      "d": 7,
+      "floors": 2,
+      "roof": "verdigris",
+      "doors": [],
+      "culture": "elven"
+    },
+    {
+      "id": "parcel-16",
+      "name": null,
+      "x": -35,
+      "y": 12,
+      "z": -27,
+      "w": 8,
+      "d": 7,
+      "floors": 3,
+      "roof": "verdigris",
+      "doors": [],
+      "culture": "elven"
+    },
+    {
+      "id": "parcel-17",
+      "name": null,
+      "x": -10,
+      "y": 12,
+      "z": -27,
+      "w": 9,
+      "d": 7,
+      "floors": 4,
+      "roof": "clay",
+      "doors": [],
+      "culture": "elven"
+    },
+    {
+      "id": "parcel-18",
+      "name": null,
+      "x": 11,
+      "y": 12,
+      "z": -27,
+      "w": 7,
+      "d": 7,
+      "floors": 2,
+      "roof": "verdigris",
+      "doors": [],
+      "culture": "elven"
+    },
+    {
+      "id": "parcel-19",
+      "name": null,
+      "x": 23,
+      "y": 12,
+      "z": -27,
+      "w": 8,
+      "d": 7,
+      "floors": 3,
+      "roof": "verdigris",
+      "doors": [],
+      "culture": "elven"
+    },
+    {
+      "id": "parcel-20",
+      "name": null,
+      "x": 36,
+      "y": 12,
+      "z": -27,
+      "w": 9,
+      "d": 7,
+      "floors": 4,
+      "roof": "clay",
+      "doors": [],
+      "culture": "elven"
+    },
+    {
+      "id": "parcel-21",
+      "name": null,
+      "x": 48,
+      "y": 12,
+      "z": -27,
+      "w": 7,
+      "d": 7,
+      "floors": 2,
+      "roof": "verdigris",
+      "doors": [],
+      "culture": "elven"
+    },
+    {
+      "id": "parcel-22",
+      "name": null,
+      "x": -43,
+      "y": 24,
+      "z": -40,
+      "w": 8,
+      "d": 7,
+      "floors": 3,
+      "roof": "verdigris",
+      "doors": [],
+      "culture": "elven"
+    },
+    {
+      "id": "parcel-23",
+      "name": null,
+      "x": -29,
+      "y": 24,
+      "z": -40,
+      "w": 9,
+      "d": 7,
+      "floors": 4,
+      "roof": "verdigris",
+      "doors": [],
+      "culture": "elven"
+    },
+    {
+      "id": "parcel-24",
+      "name": null,
+      "x": -14,
+      "y": 24,
+      "z": -40,
+      "w": 7,
+      "d": 7,
+      "floors": 2,
+      "roof": "clay",
+      "doors": [],
+      "culture": "elven"
+    },
+    {
+      "id": "parcel-25",
+      "name": null,
+      "x": 30,
+      "y": 24,
+      "z": -40,
+      "w": 8,
+      "d": 7,
+      "floors": 3,
+      "roof": "verdigris",
+      "doors": [],
+      "culture": "elven"
+    },
+    {
+      "id": "parcel-26",
+      "name": null,
+      "x": 44,
+      "y": 24,
+      "z": -40,
+      "w": 9,
+      "d": 7,
+      "floors": 4,
+      "roof": "verdigris",
+      "doors": [],
+      "culture": "elven"
+    },
+    {
+      "id": "parcel-27",
+      "name": null,
+      "x": -46,
+      "y": 24,
+      "z": -52,
+      "w": 7,
+      "d": 7,
+      "floors": 2,
+      "roof": "verdigris",
+      "doors": [],
+      "culture": "elven"
+    },
+    {
+      "id": "parcel-28",
+      "name": null,
+      "x": -33,
+      "y": 24,
+      "z": -52,
+      "w": 8,
+      "d": 7,
+      "floors": 3,
+      "roof": "clay",
+      "doors": [],
+      "culture": "elven"
+    },
+    {
+      "id": "parcel-29",
+      "name": null,
+      "x": -19,
+      "y": 24,
+      "z": -52,
+      "w": 9,
+      "d": 7,
+      "floors": 4,
+      "roof": "verdigris",
+      "doors": [],
+      "culture": "elven"
+    },
+    {
+      "id": "parcel-30",
+      "name": null,
+      "x": -8,
+      "y": 24,
+      "z": -52,
+      "w": 7,
+      "d": 7,
+      "floors": 2,
+      "roof": "verdigris",
+      "doors": [],
+      "culture": "elven"
+    },
+    {
+      "id": "parcel-31",
+      "name": null,
+      "x": 25,
+      "y": 24,
+      "z": -52,
+      "w": 8,
+      "d": 7,
+      "floors": 3,
+      "roof": "clay",
+      "doors": [],
+      "culture": "elven"
+    },
+    {
+      "id": "parcel-32",
+      "name": null,
+      "x": 39,
+      "y": 24,
+      "z": -52,
+      "w": 9,
+      "d": 7,
+      "floors": 4,
+      "roof": "verdigris",
+      "doors": [],
+      "culture": "elven"
+    },
+    {
+      "id": "parcel-33",
+      "name": null,
+      "x": 50,
+      "y": 24,
+      "z": -52,
+      "w": 7,
+      "d": 7,
+      "floors": 2,
+      "roof": "verdigris",
+      "doors": [],
+      "culture": "elven"
+    }
+  ]
+}

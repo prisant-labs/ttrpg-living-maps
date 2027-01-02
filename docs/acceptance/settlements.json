@@ -1,0 +1,28 @@
+{
+  "name": "Shared settlements and portable map copies",
+  "owner": "Living Maps engine and studio maintainers",
+  "claim": "A port, a branching valley and a dry hill town share one survey format, plan, overhead view, guided walk, lighting and reversible building edits.",
+  "counterexample": "Close both river crossings, obstruct a surveyed centre line, move a doorway, raise terrain into a room or supply an unknown version. A refused load must preserve the current survey.",
+  "compatibility": "Keep previous editors and readers. District projection is one-way and approximate. A settlement file is not a campaign visit.",
+  "visual": "Compare the port stair and door, inland detour, roof change, interior reverse view, day and dusk at desktop and narrow sizes. Inspect saved PNGs and the no-WebGL fallback.",
+  "limit": "Authored street layouts, surveyed walks and illustrative rooms. No general body collision, upper-floor navigation or visitor acceptance claim.",
+  "next": "Try an independently authored layout, measure clearance and observe a first-time visitor.",
+  "covers": [
+    "engine/settlements/",
+    "studio/settlements"
+  ],
+  "examples": [
+    "Vesperreach",
+    "Ashbell Vale",
+    "Hearth Tor"
+  ],
+  "tests": [
+    "tests/settlements.test.mjs",
+    "tests/settlement-district.test.mjs",
+    "tests/settlement-view.test.mjs",
+    "tests/settlement-scene.test.mjs"
+  ],
+  "user": "docs/SETTLEMENTS.md",
+  "technical": "docs/SETTLEMENT-ENGINE.md",
+  "agent": "AGENTS.md"
+}

@@ -37,6 +37,10 @@ python scripts/viewer-smoke.py
 - **Evidence boundaries.** Compare like devices, camera and renderer settings. For performance, include cold, idle, warmed and interaction controls, full run lengths and collection method. Separate JavaScript heap, resource counts, graphics-process memory and displayed frames. A warning warrants investigation. Preserve failing measurements as well as improvements. Test real phones, printed maps or unaided users before making those claims.
 - **Recovery.** If the accepted map changes on refusal, block the candidate. Preserve the failing input, revert to a known good revision in an isolated copy and repeat. If hosted checks disagree with local checks, retain the run URL and failing log, reproduce against the same source, fix and verify. An older green run cannot clear a new revision.
 
+### Settlement checks
+
+After the build, run `python scripts/settlement-smoke.py` with the Chromium environment used by the offline check. Inspect the desktop and portrait captures under `_output/settlement-check`. A private projected district file may be supplied as an additional local argument during an authorized compatibility test. Keep its captures out of public builds. Record the example, source revision, original file status, omissions and resulting evidence separately from general support.
+
 ## Working board
 
 The board is a private file built from a single register. The shared scripts and tests survive a new checkout. The coordinator retains the register and evidence in the original workspace. Workers send evidence back instead of writing a second board. Public CI cannot read private files or confirm activity, acceptance or archival.

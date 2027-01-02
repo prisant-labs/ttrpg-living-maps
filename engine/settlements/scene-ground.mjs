@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {waterRows} from './water-strip.mjs'
 import {rng,clamp,mix,noise} from '../generation/random.mjs'
 import {forge} from './scene-mesh.mjs'
 
@@ -81,7 +82,7 @@ function barrier(root,edge,a,b){
   return group
 }
 
-export function landscape(g,root,world,{bottom,span},planting=true) {
+export function landscape(g,root,world,{bottom,span},planting=true,seasonalClosures=[]) {
   const nodes=new Map(world.nodes.map(n=>[n.id,n]))
   const roads=world.edges.filter(e=>e.kind!=='room').map(e=>[e,nodes.get(e.a),nodes.get(e.b)])
   const clear=(x,z)=>!world.sites.some(s=>Math.hypot(x-s.x,z-s.z)<Math.hypot(s.w,s.d)/2+2.8)
@@ -140,7 +141,8 @@ export function landscape(g,root,world,{bottom,span},planting=true) {
   }
   for(const [edge,a,b] of roads) {
     road(g,edge,a,b,bottom)
-    if(edge.kind==='bridge') barriers.set(edge.id,barrier(root,edge,a,b))
+    if(edge.kind==='bridge'||seasonalClosures.includes(edge.id))
+      barriers.set(edge.id,barrier(root,edge,a,b))
   }
   frame(0,0,0)
   return barriers
@@ -152,11 +154,7 @@ export function water(g,samples) {
   if(!samples.length)return
   const {face,use,tint}=g
   use('water')
-  const rows=samples.map(({x,y,z,width},i)=>{
-    const a=samples[Math.max(0,i-1)],b=samples[Math.min(samples.length-1,i+1)]
-    const phi=Math.atan2(b.x-a.x,b.z-a.z)
-    return t=>[x+width*t*Math.cos(phi),y,z-width*t*Math.sin(phi)]
-  })
+  const rows=waterRows(samples)
   for(let i=1;i<rows.length;i++){
     const a=rows[i-1],b=rows[i]
     for(let j=-4;j<4;j++){

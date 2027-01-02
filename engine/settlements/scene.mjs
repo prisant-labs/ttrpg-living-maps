@@ -14,7 +14,7 @@ function build(scene,world,box,kit){
   if(complexity>550||world.edges.length>180)
     throw new RangeError('Survey exceeds the 3D preview budget. Use the chart.')
   const g=forge(scene)
-  const barriers=landscape(g,scene,world,box,kit.planting)
+  const barriers=landscape(g,scene,world,box,kit.planting,kit.seasonalClosures)
   water(g,world.water)
   const city=kit.city??buildings
   city(g,world,box.bottom)

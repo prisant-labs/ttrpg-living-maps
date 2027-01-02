@@ -13,6 +13,8 @@ Open the offline study after unzipping it. In a source checkout use Node 22, run
 
 ## Keep an existing map
 
+The guided line follows the survey graph. In Explore a placed object can obstruct the walker even if the line still reaches the room. Check stalls and doors after importing an edit. A room edge describes a route corridor. The illustrative surround, walking gap and floor drawing use a 2 m opening, including where a port approach is wider. Keep measured tactical clearances with the original map.
+
 The workshop affects this local preview. Closing it leaves the original edition and browser visits in place. A saved study retains the input survey and omits temporary ground, lighting, camera, door and player state. Keep the previous viewer and its files together. No campaign is included in the download. No player sheet is made by these tools.
 
 For earlier maps run the [assessment](STUDY-AUDIT.md) first. Inspect the [recovery exercise](RECOVERY.md) on synthetic visits. Changing passage, terrain or visibility for a group requires GM review.

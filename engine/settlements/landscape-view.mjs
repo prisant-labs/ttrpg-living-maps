@@ -96,6 +96,7 @@ function seasonColour(scene,season) {
 export function seasonalKit(kit,visit) {
   if(!visit||visit.season==='dry')return kit
   return {...kit,
+    seasonalClosures:visit.closed,
     dress(g,world){
       if(world!==visit.world)throw new TypeError('Rebuild the seasonal view from its visit')
       kit.dress?.(g,world)

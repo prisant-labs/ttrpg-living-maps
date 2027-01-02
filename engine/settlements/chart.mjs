@@ -1,3 +1,4 @@
+import {waterRows} from './water-strip.mjs'
 import {sample} from './walk.mjs'
 
 const roofs={clay:['#d78451','#944f3c'],slate:['#738491','#414f61'],verdigris:['#6aab9a','#337574']}
@@ -54,10 +55,13 @@ export function chart(canvas,world,{path,distance,zoom,pan,closed,site,mini,dusk
   }
   const nodes=new Map(world.nodes.map(n=>[n.id,n]))
   function points(a,b){return [[X(a.x),Z(a.z)],[X(b.x),Z(b.z)]]}
+  const rows=waterRows(world.water)
   for(let i=1;i<world.water.length;i++){
     const a=world.water[i-1],d=world.water[i]
-    const angle=Math.atan2(d.z-a.z,d.x-a.x)
-    const bank=(v,k)=>[X(v.x)+k*Math.sin(angle)*v.width*s/2,Z(v.z)-k*Math.cos(angle)*v.width*s/2]
+    const bank=(v,k)=>{
+      const [x,,z]=rows[v===a?i-1:i](k/2)
+      return [X(x),Z(z)]
+    }
     line([bank(a,1),bank(d,1),bank(d,-1),bank(a,-1)],'#77a9a3',.7,'#77a9a3')
     for(const k of [-.87,.87])line([bank(a,k),bank(d,k)],'#c4e4ce',1)
     if(Math.min(a.width,d.width)>2*Math.hypot(a.x-d.x,a.z-d.z)){

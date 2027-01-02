@@ -1,3 +1,4 @@
+import {waterStrips} from './water-strip.mjs'
 import {validate} from './model.mjs'
 import {frame,roomLayout} from './detail-walk-layout.mjs'
 
@@ -111,7 +112,7 @@ function supported(world,roads,a,b,grade) {
 }
 
 function ground(world,roads,closed,radius,height,grade) {
-  const water=world.water.slice(1).map((b,i)=>segment(world.water[i],b))
+  const water=waterStrips(world.water)
   return (x,z,prior)=>{
     const point={x,z}
     let soil=-Infinity,road=-Infinity,bridge=false,ceiling=Infinity
@@ -143,12 +144,10 @@ function ground(world,roads,closed,radius,height,grade) {
     // terrain. Follow the strip over the terrain and check the exit step.
     const y=bridge?road:Math.max(soil,road)
     if(!Number.isFinite(y)||Math.max(y,prior.y)+height>ceiling)return null
-    for(const {a,b,len,along,across} of water){
-      const t=Math.max(0,Math.min(1,((x-a.x)*along+(z-a.z)*across)/len))
-      const level=a.y+(b.y-a.y)*t
+    for(const strip of water){
+      const level=strip.level(strip.along(x,z))
       if(y>level+.15 || (bridge&&y>level))continue
-      const width=a.width+(b.width-a.width)*t
-      if(Math.hypot(x-a.x-t*(b.x-a.x),z-a.z-t*(b.z-a.z))<width/2+radius)return null
+      if(strip.bank(x,z)<=radius)return null
     }
     return {y,site:null,level:0}
   }

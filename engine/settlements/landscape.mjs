@@ -1,3 +1,4 @@
+import {waterStrips,wetRoad} from './water-strip.mjs'
 import {route, validate} from './model.mjs'
 import {frame} from './detail-walk-layout.mjs'
 import {rng} from '../generation/random.mjs'
@@ -33,49 +34,11 @@ function line(a,b){
   }}
 }
 
-// Clip the entire walk segment to the sloped water strip expanded by the
-// standing radius. Use both end discs as well, including on short bends.
-function clearance(road,river,deck) {
-  const {a,b,u,v,length}=river
-  const along=p=>(p.x-a.x)*u+(p.z-a.z)*v
-  const across=p=>(p.z-a.z)*u-(p.x-a.x)*v
-  const margin=deck?0:.15
-  const half=p=>lerp(a.width,b.width,along(p)/length)/2+.29
-  let lo=0,hi=1
-  for(const fn of [along,p=>length-along(p),p=>half(p)-across(p),p=>half(p)+across(p)]){
-    const x=fn(road.a),y=fn(road.b)
-    if(x<0&&y<0){lo=1;hi=0;break}
-    if(x<0)lo=Math.max(lo,x/(x-y))
-    if(y<0)hi=Math.min(hi,x/(x-y))
-  }
-  let gap=Infinity
-  if(lo<=hi)for(const t of [lo,hi]){
-    const d=lerp(along(road.a),along(road.b),t)
-    gap=Math.min(gap,lerp(road.a.y,road.b.y,t)-lerp(a.y,b.y,d/length)-margin)
-  }
-  for(const [p,sign] of [[a,1],[b,-1]]){
-    const x=p.x-road.a.x,z=p.z-road.a.z
-    const centre=x*road.u+z*road.v
-    const span2=(p.width/2+.29)**2-(x*road.v-z*road.u)**2
-    if(span2<0)continue
-    let low=Math.max(0,centre-Math.sqrt(span2)),high=Math.min(road.length,centre+Math.sqrt(span2))
-    // A disc covers only the portion beyond this end, never a rising bank.
-    const outward=q=>(sign===1?-along(q):along(q)-length)
-    const start=outward(road.a),end=outward(road.b)
-    if(start<0&&end<0)continue
-    if(start<0)low=Math.max(low,road.length*start/(start-end))
-    if(end<0)high=Math.min(high,road.length*start/(start-end))
-    if(low<=high)gap=Math.min(gap,lerp(road.a.y,road.b.y,(road.b.y>road.a.y?low:high)/road.length)-p.y-margin)
-  }
-  return gap
-}
-
 function waterAt(segments,x,z){
   let nearest=null
   for(const e of segments){
     const p=e.project(x,z)
-    const bank=p.distance-lerp(e.a.width,e.b.width,p.t)/2
-    if(!nearest||bank<nearest.bank)nearest={...p,bank}
+    if(!nearest||p.bank<nearest.bank)nearest=p
   }
   return nearest
 }
@@ -88,22 +51,29 @@ export function seasonalVisit(input,{season='dry'}={}) {
   const roads=world.edges.filter(e=>e.kind!=='room').map(e=>({
     ...line(nodes.get(e.a),nodes.get(e.b)),edge:e
   }))
-  const river=world.water.slice(1).map((p,i)=>line(world.water[i],p))
+  const river=waterStrips(world.water)
+  // Find the first stage that covers a deck. Keep the previous 5 m cap.
   let lowest=Infinity
-  const gaps=roads.map(road=>{
-    const deck=road.edge.kind==='bridge'
-    let gap=Infinity
-    for(const r of river)gap=Math.min(gap,clearance(road,r,deck))
-    if(deck)lowest=Math.min(lowest,gap)
-    return gap
-  })
+  if(season==='flood')for(const road of roads)if(road.edge.kind==='bridge'){
+    for(const strip of river){
+      if(!wetRoad(road,strip,Infinity,.29,0))continue
+      let low=0,high=5
+      for(let i=0;i<32;i++){
+        const mid=(low+high)/2
+        if(wetRoad(road,strip,mid,.29,0))high=mid
+        else low=mid
+      }
+      lowest=Math.min(lowest,Math.round(high*1e6)/1e6)
+    }
+  }
   // Illustrative high-water drill. It cannot authorize a campaign tide or
   // create a watercourse on a dry survey. Ice is never a walking surface.
   const rise=!river.length?0:season==='flood'?
     Math.min(5,Number.isFinite(lowest)?Math.max(.25,lowest+.10):.60):season==='thaw'?.12:0
   for(const p of world.water)p.y+=rise
   validate(world)
-  const closed=Object.freeze(roads.filter((r,i)=>gaps[i]<=rise+1e-8).map(r=>r.edge.id))
+  const closed=Object.freeze(roads.filter(r=>river.some(strip=>
+    wetRoad(r,strip,0,.29,r.edge.kind==='bridge'?0:.15))).map(r=>r.edge.id))
   const roofs=world.sites.map(site=>({site,local:frame(site)}))
   const banks=[],patches=new Map(),tufts=[]
   // Small, single-plane bank patches leave all approach strips and

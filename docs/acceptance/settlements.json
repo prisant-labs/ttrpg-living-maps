@@ -2,7 +2,7 @@
   "name": "Shared settlements and portable map copies",
   "owner": "Living Maps engine and studio maintainers",
   "claim": "A shared survey supports print, three visual styles, optional verified surrounds, baked relief, scanned and modeled props, exterior light, independent lens controls, seasonal crossings and standing clearance. A separate portal reader binds two local frames. Local copy recovery supports synthetic guided visits.",
-  "counterexample": "Try a submerged crossing, unsupported lot, low lintel, swapped eave, collapsed mesh, missing map, stale handoff, wrong party or interrupted copy. Keep the accepted file on refusal.",
+  "counterexample": "Try a submerged crossing, dry quay beside a widening mouth, unsupported lot, low lintel, swapped eave, collapsed mesh, missing map, stale handoff, wrong party or interrupted copy. Show every seasonal road closure in plan and scene. Keep the accepted file on refusal.",
   "compatibility": "Leave existing maps, visits and player sheets pinned. District projection is approximate and one-way. Rehearse recovery only on copies. Treat changes in passage, season and visibility as GM decisions.",
   "visual": "Compare the same walk pose across the three styles and the original model, stair, daylight, wet surfaces and dusk. Inspect plan, orbit, guided and free views, narrow controls and WebGL fallback.",
   "limit": "Authored streets, illustrative rooms, a standing walker and one accessible upper floor where stairs fit. No full campaign conversion, real device certification or visitor acceptance claim.",

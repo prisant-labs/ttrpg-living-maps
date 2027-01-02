@@ -6,6 +6,7 @@ import {route,save} from '../engine/settlements/model.mjs'
 import {freeWalk} from '../engine/settlements/detail-walk.mjs'
 import {seasonalVisit,surfaceBudget,bankHeight} from '../engine/settlements/landscape.mjs'
 import {seasonalKit,seasonMarks} from '../engine/settlements/landscape-view.mjs'
+import {waterStrips,wetRoad} from '../engine/settlements/water-strip.mjs'
 import {compose} from '../engine/settlements/scene.mjs'
 import {studyKit} from '../engine/settlements/detail-scene.mjs'
 import {preview} from '../engine/settlements/detail-edition.mjs'
@@ -13,6 +14,37 @@ import {preview} from '../engine/settlements/detail-edition.mjs'
 const read=name=>JSON.parse(readFileSync(new URL('../examples/'+name+'.json',import.meta.url)))
 const close=(a,b)=>assert(Math.abs(a-b)<1e-5,a+' and '+b)
 const valley=ashbell(),port=read('port-settlement'),chalk=read('trindle-chalk')
+
+test('a broad harbor does not put ice or a closure fourteen metres inland',()=>{
+  const quay=port.nodes.find(n=>n.id==='foot')
+  const frost=seasonalVisit(port,{season:'frost'})
+  assert(!frost.at(quay.x,quay.z).ice)
+  assert(frost.at(0,quay.z).ice)
+  assert(frost.at(quay.x,26).ice)
+  const flood=seasonalVisit(port,{season:'flood'})
+  assert.deepEqual(flood.closed,['span'])
+  close(flood.rise,3.1)
+  assert.deepEqual(flood.path('west'),route(port,'west'))
+  assert.deepEqual(flood.path('inside'),[])
+  close(freeWalk(flood.world,{start:quay,closed:flood.closed}).read().y,quay.y)
+  assert.deepEqual(seasonalVisit(port).path('inside'),route(port,'inside'))
+})
+
+test('wet roads use the whole segment, exact ends, standing radius and interpolated stage',()=>{
+  const [strip]=waterStrips([{x:0,z:0,y:2,width:2},{x:0,z:10,y:0,width:4}])
+  const wet=(a,b)=>wetRoad({a,b},strip,0,.29,0)
+  const cross=(z,y)=>wet({x:-5,z,y},{x:5,z,y})
+  assert(cross(-.28,2))
+  assert(!cross(-.30,2))
+  assert(cross(10.28,0))
+  assert(!cross(10.30,0))
+  assert(cross(5,1))
+  assert(!cross(5,1.01))
+  assert(!wet({x:1.26,z:-.26,y:0},{x:2,z:-.26,y:0}))
+  assert(wet({x:1.19,z:-.19,y:0},{x:2,z:-.19,y:0}))
+  assert(!wet({x:-7,z:5,y:0},{x:7,z:5,y:3}))
+  assert(wet({x:-7,z:5,y:0},{x:7,z:5,y:2}))
+})
 
 test('a flood closes the low crossing, retains its high alternative and can isolate a port',()=>{
   const before=save(valley), old=route(valley,'mill')

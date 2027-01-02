@@ -4,6 +4,10 @@
 
 For a numbered build, use [the engine release procedure](ENGINE-RELEASES.md). The orchestration record must allow another session to resume without replaying the conversation.
 
+## Release handoff
+
+Name one publisher per release line and record its candidate version, full source revision and approval basis. At handoff, check the [current authorization and reserved decisions](ENGINE-RELEASES.md#release-authority) again. Keep the review, publication and verification states distinct. A plan, a successful build or an earlier tag cannot authorize publication.
+
 ## Ownership and cadence
 
 Use a stable, identified engine revision for new visual work. Consolidation follows one wave behind. A reviewer can prepare failure cases while implementation proceeds. One person or agent owns each shared interface until it is handed back. Run timed graphics comparisons separately on the same device. The coordinator owns the working register, integration and the final review of external results.

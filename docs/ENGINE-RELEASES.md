@@ -29,6 +29,15 @@ node scripts/presentation.mjs --verify new-style-copy
 
 The adapter pins the source manifest, inventory and gallery, verifies dependencies and player drawings and gives the sibling a different storage prefix. The separate guide lists all active maps. A changed host requires review of its startup, frame lifecycle, storage, handouts and discovery rules before accepting new digests. Keep originals and historical plates out of the upgrade count. A raw descriptor cannot authorize installation.
 
+## Release authority
+
+Separate permission to publish from the evidence that a candidate is ready. A maintainer can delegate routine version selection, commits, pushes, merges, Pages, new tags, GitHub releases and downloadable kits through an explicit standing grant. Recheck the grant against the repository, release line, action and version each time. Honor any pause or revocation. Without matching authority, obtain the owner's approval before publication.
+
+- Keep the engine and each campaign on independent version lines. A patch or minor release within a delegated line can proceed on passing evidence. Publish pre-1.0 engine versions as previews.
+- Refer the first stable 1.0, subsequent major releases, destructive migrations, licensing and commercial distribution changes, purchases and irreversible changes to a published release to the owner. Never force-push or rewrite shared history. Use a new corrective version for a published defect.
+- Keep the usual merge checks and all their stop conditions. A successful merge does not establish tag authority. Recheck the exact integrated commit, CI, version and tag availability immediately before publishing. If the source changes, repeat the review against the new revision.
+- Record the decision basis, evidence, source and deployment revisions, release URL, artifact digests and rollback in the private handoff. Keep credentials, private approvals, operator paths and internal logs out of packages, public notes and source control here.
+
 ## Release review for a solo maintainer
 
 1. **Record a baseline.** Assign one integrator. Save the actual base, scope, eligible inputs, first failure case, open decisions, next action and evidence locations outside chat. Keep private inputs and session records off the public branches.

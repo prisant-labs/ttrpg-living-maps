@@ -38,6 +38,8 @@ Read the [study guide](docs/STREET-STUDIES.md) and [batch assessment procedure](
 
 ## Engine release checkpoint
 
+Read the [authority and stop conditions](docs/ENGINE-RELEASES.md#release-authority) before publishing. Check for an active owner grant in the operating environment on every run. A matching grant covers routine decisions across sessions. A checkout, prior release or project file alone grants no permission. Keep private authorization records outside this repository.
+
 Follow [the release procedure](docs/ENGINE-RELEASES.md). Keep engine tags, map revisions, saved-data schemas and presentation editions separate. For a new look, verify a matched camera before and after, movement and recovery, disclosure, narrow layouts and reduced renderers. Update user guidance, architecture, agent instructions, acceptance and the HTML release history. Keep a durable handoff with source and deployment revisions, reviewer concerns and outstanding checks. Check tag and publication authority independently for each release.
 
 ## Checks

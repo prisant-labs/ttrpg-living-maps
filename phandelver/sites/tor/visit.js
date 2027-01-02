@@ -124,8 +124,16 @@ function draw(){
   const big=landmark(),inset=atCamp(),[x,y,b]=pos
   const tokens=Tor.cast(g,s)
   if(!big&&mode==='plan'){
-    chart($('scene'),g,{zoom:inset,cut:inset,furnish:true,grid,labels,rays,pos,block:s.blocked,chest:inset&&!s.loot,tokens:tokens.filter(a=>inset||a[1]<170)})
-  }else relief($('scene'),g,{overview:big,pos,orbit,mode,zoom:inset,cast:tokens,block:s.blocked,chest:!s.loot})
+    window.livingWalk.reset($('scene'));chart($('scene'),g,{zoom:inset,cut:inset,furnish:true,grid,labels,rays,pos,block:s.blocked,chest:inset&&!s.loot,tokens:tokens.filter(a=>inset||a[1]<170)})
+  }else window.livingWalk.software($('scene'),pos,mode==='walk',big,(a,b)=>{
+    if(big)return true
+    const n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])*2))
+    for(let j=0;j<=n;j++){
+      const t=j/n
+      if(!Tor.passable(g,a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,s.blocked))return false
+    }
+    return true
+  },eye=>relief($('scene'),g,{overview:big,pos:eye,orbit,mode,zoom:inset,cast:tokens,block:s.blocked,chest:!s.loot}))
   $('name').textContent=names[stop]+(previewing?' · draft preview':'')
   $('units').textContent=big?'Landmark · relative only':mode==='plan'?(inset?'18 × 14 · NW (130, 25)':'44 × 24 · NW (0, 0)')+' · 5 ft per cell':'Ground · proposed feet'
   const here='x '+x.toFixed(1)+' · y '+y.toFixed(1)+' · '+(big?'relative':'z '+Tor.floor(x,y).toFixed(1)+' ft')+' · '+b+'°'

@@ -1,6 +1,6 @@
 <!doctype html>
 <html data-map="owl" lang="en"><head>
-<meta charset="utf-8"><meta name="robots" content="noindex"><script src="../../light.js"></script><script src="../../state.js"></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="robots" content="noindex"><script src="../../light.js"></script><script src="../../state.js"></script><script src="../../presentation.js"></script><script src="player-art.js"></script><script src="../../start.js"></script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Old Owl Well · GM survey</title>
 <link rel="stylesheet" href="ridge.css">
 <script defer src="ground.js"></script><script defer src="plate.js"></script><script defer src="landscape.js"></script><script defer src="visit.js"></script>
@@ -70,3 +70,4 @@
 <div id="paper"><h2>Old Owl Well · GM only</h2><img alt="GM ground plan" id="printmap"><p>Ground · northwest origin · 26 × 22 five-foot cells · proposed layout</p></div>
 </body></html>
 <script>document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;let u=new URL(a.href,location.href);if(!u.pathname.endsWith('/index.html')||!(/^(\.\.\/){1,2}index\.html/.test(a.getAttribute('href'))))return;let p=new URLSearchParams(location.search).get('party');const sel=document.querySelector('select#party');if(sel&&['A','B'].includes(sel.value))p=sel.value;const b=document.querySelector('button#party');if(b&&/Party [AB]/.test(b.innerText))p=b.innerText.match(/Party ([AB])/)[1];if(['A','B'].includes(p)){u.searchParams.set('party',p);a.href=u.href}},true)</script><script src="../../field.js"></script>
+<script src="../../viewer.js"></script>

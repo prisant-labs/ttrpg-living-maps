@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-map="atlas" lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><script src="../light.js"></script><script src="../state.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<html data-map="atlas" lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><script src="../light.js"></script><script src="../state.js"></script><script src="../presentation.js"></script><script src="player-art.js"></script><script src="../start.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Sword Coast · GM atlas</title>
 <style>*{box-sizing:border-box} [hidden]{display:none!important}
@@ -790,3 +790,4 @@ window.addEventListener('pageshow',e=>{if(e.persisted&&globalThis.phState.store.
 
 </script></body></html>
 <script>document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;let u=new URL(a.href,location.href);if(!u.pathname.endsWith('/index.html')||!(/^(\.\.\/){1,2}index\.html/.test(a.getAttribute('href'))))return;let p=new URLSearchParams(location.search).get('party');const sel=document.querySelector('select#party');if(sel&&['A','B'].includes(sel.value))p=sel.value;const b=document.querySelector('button#party');if(b&&/Party [AB]/.test(b.innerText))p=b.innerText.match(/Party ([AB])/)[1];if(['A','B'].includes(p)){u.searchParams.set('party',p);a.href=u.href}},true)</script><script src="../field.js"></script>
+<script src="../viewer.js"></script>

@@ -1,5 +1,29 @@
 # Phandelver changelog
 
+## Field edition 1.3.0 · 2 January 2027
+
+[Explore Cragmaw Hideout](stream-cave/index.html) · [Original cave](sites/hideout/index.html)
+
+### Enter from the trail
+
+Choose a party. Confirm the tracks, follow the trail and confirm arrival at the stream before entering. Or open a compatible copy of a journey ending at the cave entrance. Opening a link cannot establish discovery. The new visit keeps separate saves.
+
+### Read the crossing
+
+Use Plan to inspect eight areas and print the sections. Cut the span to see the channel. Compare Under span and On span in Walk. The same spot has two levels. Follow Travel for a ruled move. The traveler selector relocates the viewpoint for the GM. Distances are illustrative.
+
+### Release the water
+
+Signal one reserve, pull on the next round and release. Try the other first with a different party. Use Replay crest for the visual only. Decide consequences at the table. Save halfway and return with motion paused. Low detail reduces motion cost. Plan remains available without 3D.
+
+### Show only the bank
+
+Choose Dry bank, select Stream edge and open DM mode. Reveal and draw on a separate illustration. Send a still first. Preview a moving effect and send again to approve it. Freeze or black out the display before changing the scene. Keep the desk, print and backups private.
+
+### Resume an older visit
+
+The original cave, west door, previous maps and saved campaigns remain in place. A visit backup belongs to its own version and party. Close the new visit and open your previous map to continue an existing game.
+
 ## Field edition 1.2.0 · 2 January 2027
 
 [Open the west door](west-door/index.html) · [Campaign](index.html)

@@ -34,6 +34,15 @@ test('every registered capability recognizes an example and rejects a near miss'
     'settlement-survey': [port, { version: 999 }, 'preview-copy'],
     'district-footprints': [JSON.stringify(district), { units: 'feet' }, 'author-review']
   }
+  for(const id of ['verified-surround','baked-relief','scanned-stone'])examples[id]=[port,{version:0},'author-review']
+  for(const id of ['sky-reflections','hardware-surface','contact-shade','edge-smoothing','exposure-lift','lantern-glow'])
+    examples[id]=[port,{version:0},'preview-copy']
+  for(const id of ['standing-clearance','floor-sheets','seasonal-ground','rehearsal-recovery'])
+    examples[id]=[port,{version:0},'gm-review']
+  const a={site:'gate',id:'hall',edition:'gate-v1',floor:'ground',x:4,y:5,units:'m',scale:'reference',
+    bearing:90,to:'pier',target:'end',targetEdition:'pier-v1',reverse:'both',visibility:'arrival'}
+  const b={...a,site:'pier',id:'end',edition:'pier-v1',targetEdition:'gate-v1',to:'gate',target:'hall'}
+  examples['reciprocal-passage']=[JSON.stringify([a,b]),{},'gm-review']
   if (records['docs/acceptance/presentation.json']) {
     const { edition, features } = await import('../engine/presentation/contract.mjs')
     examples['table-presentation'] = [JSON.stringify({

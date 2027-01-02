@@ -1,0 +1,57 @@
+{
+  "fbx": {
+    "sha256": "eafd2013c4c65e5ff22c97e16b84d924583ae3f75b1d9912d1002e45caec9cfc",
+    "bytes": 459756
+  },
+  "geometry": {
+    "file": "stone.glb",
+    "sha256": "bac3bad1d4ee225d637957b3f4ddd2d908c659dfba1a1bbe56d1d2464414d5b4",
+    "bytes": 66420,
+    "bounds": [
+      [
+        -0.231837,
+        0.0,
+        -0.171318
+      ],
+      [
+        0.231837,
+        0.219482,
+        0.171318
+      ]
+    ],
+    "triangles": 640,
+    "slots": [
+      "stone"
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ]
+  },
+  "normal": {
+    "sha256": "3e95abcb20a88ac272d141a7c8aa2432e048722cedc4b66fd1d12aeb1c0fde61",
+    "bytes": 109522
+  },
+  "sourceBoundsBlenderXYZ": [
+    [
+      -0.3002387583255768,
+      -0.206412672996521,
+      0.0017461582319810987
+    ],
+    [
+      0.2674584984779358,
+      0.2123691439628601,
+      0.2663748860359192
+    ]
+  ],
+  "sourceTriangles": 10000,
+  "width": 0.463674,
+  "scale": 0.8167627982047544,
+  "lowCorrection": 1.0074123197942377,
+  "sourceToLowMaxM": 0.012294267304241657,
+  "sourceToLowP95M": 0.005306517705321312,
+  "manifold": true,
+  "origin": "https://www.sharetextures.com/models/nature/stone-5",
+  "license": "CC0"
+}

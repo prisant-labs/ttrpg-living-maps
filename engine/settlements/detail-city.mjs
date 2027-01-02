@@ -94,22 +94,24 @@ function signboard(g,x){
   }
 }
 
-function entrance(g,roof,wide){
+function entrance(g,roof,wide,modular){
   const {use,box,lathe,beam,face}=g
   use('timber')
-  box(umber,0,2.57,0,2.58,.24,.4)
+  if(!modular)box(umber,0,2.57,0,2.58,.24,.4)
   for(const sign of [-1,1]){
     const x=1.12*sign
-    use('timber')
-    box(oak,x,1.23,0,.24,2.46,.35)
-    box(umber,x,1.36,.181,.178,1.94,.047)
-    box(0xad723d,x,1.39,.212,.037,1.95,.025)
-    for(const y of [.59,.73,2.12,2.26])box(brass,x,y,.198,.217,.043,.083)
-    box(umber,x,2.34,0,.24,.22,.48)
-    use('masonry')
-    box(stone,x,.27,0,.24,.54,.45)
-    use('metal')
+    if(!modular){
+      use('timber')
+      box(oak,x,1.23,0,.24,2.46,.35)
+      box(umber,x,1.36,.181,.178,1.94,.047)
+      box(0xad723d,x,1.39,.212,.037,1.95,.025)
+      for(const y of [.59,.73,2.12,2.26])box(brass,x,y,.198,.217,.043,.083)
+      box(umber,x,2.34,0,.24,.22,.48)
+      use('masonry')
+      box(stone,x,.27,0,.24,.54,.45)
+    }
     const X=1.32*sign
+    use('hardware')
     box(iron,X,2.44,.34,.059,.064,.65)
     beam(iron,[X,2.17,.11],[X,2.44,.57],.047)
     lathe(iron,X,2.23,.61,.022,.022,.21,6)
@@ -117,16 +119,19 @@ function entrance(g,roof,wide){
     lathe(iron,X,1.83,.61,.115,.18,.06,6)
     use('glass')
     lathe(0xffc453,X,1.89,.61,.139,.14,.26,6)
-    use('metal')
+    use('hardware')
     for(let i=0;i<6;i++){
       const a=i*Math.PI/3
       box(iron,X+Math.sin(a)*.14,2.022,.61+Math.cos(a)*.14,.016,.285,.016)
     }
     if(!wide)continue
-    use('timber')
-    beam(umber,[x,2.72,.04],[x,2.72,.82],.14)
-    beam(oak,[x,2.02,.075],[x,2.72,.76],.114)
+    if(!modular){
+      use('timber')
+      beam(umber,[x,2.72,.04],[x,2.72,.82],.14)
+      beam(oak,[x,2.02,.075],[x,2.72,.76],.114)
+    }
     const end=1.72*sign
+    use('timber')
     beam(oak,[0,3.58,.93],[end,2.64,.93],.145)
     beam(umber,[0,2.65,.91],[end,2.65,.91],.136)
     use('roof')
@@ -173,7 +178,7 @@ function wallDressing(g,width,bays,culture){
   }
 }
 
-function wall(g,site,width,open,base,full,random){
+function wall(g,site,width,open,base,full,random,modular){
   const {box,use,tint,beam}=g
   const h=site.floors*level, block=site.culture==='dwarven'
   const pier=block?0x917969:umber
@@ -199,7 +204,7 @@ function wall(g,site,width,open,base,full,random){
     for(const sign of [-1,1])panel(sign*(1+span/2),span)
     use('plaster')
     box(base,0,(h+2.45)/2,-.04,2,h-2.45,.24)
-    entrance(g,tiles[site.roof],width>3.7)
+    entrance(g,tiles[site.roof],width>3.7,modular)
   }else panel(0,width)
   const bays=Math.min(8,Math.max(1,Math.floor(width/2.8)))
   const step=width/bays
@@ -344,7 +349,7 @@ function crown(g,site,base,full,random,lite){
   }
 }
 
-export function detailCity(g,world,bottom,{lite=false}={}){
+export function detailCity(g,world,bottom,{lite=false,modular=false}={}){
   if(world.sites.some(s=>s.doors.length&&Math.min(s.w,s.d)<2.6)){
     throw new RangeError('Detailed entrances require a footprint at least 2.6 m in each direction.')
   }
@@ -365,7 +370,8 @@ export function detailCity(g,world,bottom,{lite=false}={}){
     for(let side=0;side<4;side++){
       const a=theta+side*Math.PI/2,offset=(side%2?w:d)/2
       g.frame(x+Math.sin(a)*offset,y,z+Math.cos(a)*offset,a)
-      wall(g,site,side%2?d:w,layout.doors.some(door=>door.side===side),base,full,rng(site.id+'-'+side))
+      const width=side%2?d:w
+      wall(g,site,width,layout.doors.some(door=>door.side===side),base,full,rng(site.id+'-'+side),modular&&width>=4.25)
     }
     if(site.doors.length){
       g.frame(x,y,z,theta)

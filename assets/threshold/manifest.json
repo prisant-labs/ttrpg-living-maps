@@ -1,0 +1,547 @@
+{
+  "revision": 1,
+  "unit": "m",
+  "up": "+Y",
+  "exterior": "+Z",
+  "frames": [
+    {
+      "width": 2.0,
+      "height": 2.45,
+      "high": {
+        "file": "frame-200.glb",
+        "sha256": "8a228c29a5e2b50b74d2fd7135daaba641b59e29eea8a044337feb9bf1797b00",
+        "bytes": 219984,
+        "bounds": [
+          [
+            -1.29,
+            -0.09,
+            -0.225
+          ],
+          [
+            1.29,
+            2.7,
+            0.38
+          ]
+        ],
+        "triangles": 2908,
+        "slots": [
+          "stone",
+          "timber",
+          "iron"
+        ],
+        "pivot": [
+          0,
+          0,
+          0
+        ]
+      },
+      "low": {
+        "file": "frame-200-low.glb",
+        "sha256": "859db5a2ad45cb4367b4ed3bc55654dae2b19dd46b54ebe07b0e15ec9d4f7cd8",
+        "bytes": 8420,
+        "bounds": [
+          [
+            -1.29,
+            -0.09,
+            -0.212
+          ],
+          [
+            1.29,
+            2.7,
+            0.38
+          ]
+        ],
+        "triangles": 72,
+        "slots": [
+          "stone",
+          "timber"
+        ],
+        "pivot": [
+          0,
+          0,
+          0
+        ]
+      },
+      "eave": {
+        "file": "eave-200.glb",
+        "sha256": "51de9025b6c166e0186dbe21a504a0c608060a1e59f9bff1c915c8faf8a1c3ad",
+        "bytes": 172196,
+        "bounds": [
+          [
+            -1.485,
+            2.243339,
+            -0.047132
+          ],
+          [
+            1.485,
+            3.175772,
+            0.8975
+          ]
+        ],
+        "triangles": 2236,
+        "slots": [
+          "timber",
+          "slate",
+          "iron"
+        ],
+        "pivot": [
+          0,
+          0,
+          0
+        ]
+      },
+      "hinges": [
+        [
+          -1.0,
+          0,
+          0
+        ],
+        [
+          1.0,
+          0,
+          0
+        ]
+      ],
+      "plan": [
+        [
+          -1.1360000000000001,
+          0.015,
+          0.272,
+          0.48
+        ],
+        [
+          1.1360000000000001,
+          0.015,
+          0.272,
+          0.48
+        ]
+      ]
+    },
+    {
+      "width": 0.9,
+      "height": 2.2,
+      "high": {
+        "file": "frame-090.glb",
+        "sha256": "37d2213c56ab9ef0c6288992469a3f83e1f0bc05337c5d7c68cbfe45ccc405fd",
+        "bytes": 219984,
+        "bounds": [
+          [
+            -0.74,
+            -0.09,
+            -0.225
+          ],
+          [
+            0.74,
+            2.45,
+            0.38
+          ]
+        ],
+        "triangles": 2908,
+        "slots": [
+          "stone",
+          "timber",
+          "iron"
+        ],
+        "pivot": [
+          0,
+          0,
+          0
+        ]
+      },
+      "low": {
+        "file": "frame-090-low.glb",
+        "sha256": "d15a0b5bed71700d3d0d3b6234285521f42c82904f641bc5f08ea0e3a2c287fc",
+        "bytes": 8424,
+        "bounds": [
+          [
+            -0.74,
+            -0.09,
+            -0.212
+          ],
+          [
+            0.74,
+            2.45,
+            0.38
+          ]
+        ],
+        "triangles": 72,
+        "slots": [
+          "stone",
+          "timber"
+        ],
+        "pivot": [
+          0,
+          0,
+          0
+        ]
+      },
+      "eave": {
+        "file": "eave-090.glb",
+        "sha256": "d125861f2066ef0d497ec02ee6f10cd23034b6d700ae56d5960b63234e883096",
+        "bytes": 172196,
+        "bounds": [
+          [
+            -0.935,
+            1.993339,
+            -0.047132
+          ],
+          [
+            0.935,
+            2.925772,
+            0.8975
+          ]
+        ],
+        "triangles": 2236,
+        "slots": [
+          "timber",
+          "slate",
+          "iron"
+        ],
+        "pivot": [
+          0,
+          0,
+          0
+        ]
+      },
+      "hinges": [
+        [
+          -0.45,
+          0,
+          0
+        ],
+        [
+          0.45,
+          0,
+          0
+        ]
+      ],
+      "plan": [
+        [
+          -0.5860000000000001,
+          0.015,
+          0.272,
+          0.48
+        ],
+        [
+          0.5860000000000001,
+          0.015,
+          0.272,
+          0.48
+        ]
+      ]
+    },
+    {
+      "width": 1.2,
+      "height": 2.2,
+      "high": {
+        "file": "frame-120.glb",
+        "sha256": "6c32fb4dd1966c667ffe05d62a7f79e1cf486dab2a61fb8051d5f8e05d6f43dc",
+        "bytes": 219984,
+        "bounds": [
+          [
+            -0.89,
+            -0.09,
+            -0.225
+          ],
+          [
+            0.89,
+            2.45,
+            0.38
+          ]
+        ],
+        "triangles": 2908,
+        "slots": [
+          "stone",
+          "timber",
+          "iron"
+        ],
+        "pivot": [
+          0,
+          0,
+          0
+        ]
+      },
+      "low": {
+        "file": "frame-120-low.glb",
+        "sha256": "74d92813d12137cfe2778a43b3f8e8e0e3d55b27a44ae2506d54974739b5d2bd",
+        "bytes": 8424,
+        "bounds": [
+          [
+            -0.89,
+            -0.09,
+            -0.212
+          ],
+          [
+            0.89,
+            2.45,
+            0.38
+          ]
+        ],
+        "triangles": 72,
+        "slots": [
+          "stone",
+          "timber"
+        ],
+        "pivot": [
+          0,
+          0,
+          0
+        ]
+      },
+      "eave": {
+        "file": "eave-120.glb",
+        "sha256": "22ba7b43006cd2e4fb1f2c2fb90138068319bbfe7d68c7e7d62031c401ad4bf8",
+        "bytes": 172196,
+        "bounds": [
+          [
+            -1.085,
+            1.993339,
+            -0.047132
+          ],
+          [
+            1.085,
+            2.925772,
+            0.8975
+          ]
+        ],
+        "triangles": 2236,
+        "slots": [
+          "timber",
+          "slate",
+          "iron"
+        ],
+        "pivot": [
+          0,
+          0,
+          0
+        ]
+      },
+      "hinges": [
+        [
+          -0.6,
+          0,
+          0
+        ],
+        [
+          0.6,
+          0,
+          0
+        ]
+      ],
+      "plan": [
+        [
+          -0.736,
+          0.015,
+          0.272,
+          0.48
+        ],
+        [
+          0.736,
+          0.015,
+          0.272,
+          0.48
+        ]
+      ]
+    },
+    {
+      "width": 1.8,
+      "height": 2.2,
+      "high": {
+        "file": "frame-180.glb",
+        "sha256": "3b656b4876e97ea274c590af9c108b50270a5921e6a65c2a7b098ed44969f48f",
+        "bytes": 219984,
+        "bounds": [
+          [
+            -1.19,
+            -0.09,
+            -0.225
+          ],
+          [
+            1.19,
+            2.45,
+            0.38
+          ]
+        ],
+        "triangles": 2908,
+        "slots": [
+          "stone",
+          "timber",
+          "iron"
+        ],
+        "pivot": [
+          0,
+          0,
+          0
+        ]
+      },
+      "low": {
+        "file": "frame-180-low.glb",
+        "sha256": "a6939acb7fb250de9bfb14827eabc7acedef4400f98cec988f634b29a1b5e493",
+        "bytes": 8424,
+        "bounds": [
+          [
+            -1.19,
+            -0.09,
+            -0.212
+          ],
+          [
+            1.19,
+            2.45,
+            0.38
+          ]
+        ],
+        "triangles": 72,
+        "slots": [
+          "stone",
+          "timber"
+        ],
+        "pivot": [
+          0,
+          0,
+          0
+        ]
+      },
+      "eave": {
+        "file": "eave-180.glb",
+        "sha256": "b326db2a83c6fe092234d8f5dfbe8811e7e899d5c0584327827dc75dc770ac19",
+        "bytes": 172196,
+        "bounds": [
+          [
+            -1.385,
+            1.993339,
+            -0.047132
+          ],
+          [
+            1.385,
+            2.925772,
+            0.8975
+          ]
+        ],
+        "triangles": 2236,
+        "slots": [
+          "timber",
+          "slate",
+          "iron"
+        ],
+        "pivot": [
+          0,
+          0,
+          0
+        ]
+      },
+      "hinges": [
+        [
+          -0.9,
+          0,
+          0
+        ],
+        [
+          0.9,
+          0,
+          0
+        ]
+      ],
+      "plan": [
+        [
+          -1.036,
+          0.015,
+          0.272,
+          0.48
+        ],
+        [
+          1.036,
+          0.015,
+          0.272,
+          0.48
+        ]
+      ]
+    }
+  ],
+  "stone": {
+    "file": "stone.glb",
+    "sha256": "f261b213ab28b559277fbcaf0bb13aaa1882c5527f7fcc9c6023eda9a64d0f5c",
+    "bytes": 8660,
+    "bounds": [
+      [
+        -0.235316,
+        0.0,
+        -0.187723
+      ],
+      [
+        0.228358,
+        0.196,
+        0.189563
+      ]
+    ],
+    "triangles": 104,
+    "slots": [
+      "stone"
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ]
+  },
+  "leaf": {
+    "file": "leaf.glb",
+    "sha256": "f22790fa520840924db048b6330f146d5d1b85b17b062ac7eabb7c9b18e80adf",
+    "bytes": 98952,
+    "bounds": [
+      [
+        -0.023469,
+        0.0145,
+        -0.08
+      ],
+      [
+        0.894,
+        2.1915,
+        0.089
+      ]
+    ],
+    "triangles": 1312,
+    "slots": [
+      "timber",
+      "iron"
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ]
+  },
+  "blender": "5.1.2",
+  "rights": {
+    "creator": "Living Maps project with Codex",
+    "source": "build.py",
+    "evidence": "README.md",
+    "webPreview": true,
+    "offlineBundle": true,
+    "sourceArt": true,
+    "redistribution": true
+  },
+  "recovery": "Use the retained procedural frame and existing door.",
+  "bake": {
+    "frame": "frame-200-low.glb",
+    "uv": 0,
+    "resolution": 512,
+    "samples": 16,
+    "space": "tangent +Y",
+    "extrusion": 0.058,
+    "maximumRay": 0.125,
+    "aoDistance": 0.081,
+    "marginPixels": 4
+  },
+  "maps": {
+    "normal": {
+      "file": "frame-200-normal.png",
+      "sha256": "af3e0690abda0fdb956d69c2a2e7fa402ca5bbc5dc028a57b957602488eac72e",
+      "bytes": 19553
+    },
+    "ao": {
+      "file": "frame-200-ao.png",
+      "sha256": "dbd45a8f4dce3dfc54ddaf9ddf8f5b3679c892c5c0d6be0fa84c1edcb4aa8952",
+      "bytes": 54070
+    }
+  }
+}

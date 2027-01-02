@@ -9,7 +9,7 @@ export function viewport(bounds,width,height,zoom,pan) {
   return {scale,X:x=>width/2+pan.x+(x-cx)*scale,Z:z=>height/2+pan.z+(z-cz)*scale}
 }
 
-export function chart(canvas,world,{path,distance,zoom,pan,closed,site,mini,dusk,props=[],roads=[],plots=[],bearing,position}) {
+export function chart(canvas,world,{path,distance,zoom,pan,closed,site,mini,dusk,props=[],roads=[],plots=[],bearing,position,marks}) {
   const c=canvas.getContext('2d')
   const W=canvas.clientWidth,H=canvas.clientHeight,r=Math.min(devicePixelRatio,2)
   const header=mini?0:56, footer=mini?0:50
@@ -68,6 +68,7 @@ export function chart(canvas,world,{path,distance,zoom,pan,closed,site,mini,dusk
       }
     }
   }
+  marks?.(c,X,Z,s)
   let seed=771
   function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
   if(!mini){

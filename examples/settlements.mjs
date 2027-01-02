@@ -23,6 +23,15 @@ export function fromPort(raw) {
         route[4][0] < c.east && c.east < bridge.east && bridge.east <= route[5][0])) {
     throw new TypeError('Expected a surveyed port crossing')
   }
+  // This reader projects axis-aligned lots. Touching a bank is legal, but
+  // a centre point alone cannot prove that every corner has support.
+  for (const {x,y,z,w,d} of sites) {
+    const west=x-w/2, east=x+w/2, north=z-d/2, south=z+d/2
+    const supported=terraces.some(t=>t.y===y && west>=t.west && east<=t.east &&
+      north>=t.north && south<=t.south)
+    if (!supported || (west<c.east && east>c.west && north<c.mouth && south>c.head))
+      throw new TypeError('Port lot needs a dry foundation on one terrace')
+  }
   const bounds = {
     west: Math.min(...terraces.map(t => t.west)), east: Math.max(...terraces.map(t => t.east)),
     north: Math.min(...terraces.map(t => t.north)), south: c.mouth + 18

@@ -26,6 +26,20 @@ const port = open(readFileSync(new URL('../examples/port-settlement.json',import
 const vale = ashbell()
 const hill = dry()
 
+test('port projection requires complete dry foundations, allowing exact bank contact', () => {
+  for (const side of [-1,1]) {
+    const lot={...small.sites[0],id:'shed',type:'home',x:side*7,z:0,w:4,d:4}
+    const place=change=>({...small,sites:[...small.sites,{...lot,...change}]})
+    assert.equal(fromPort(place({})).sites.length,2)
+    for (const bad of [{x:side*6.99},{x:0},{y:12},{z:-5},{x:side*31}]) {
+      const raw=place(bad), before=structuredClone(raw)
+      assert.throws(()=>fromPort(raw), /dry foundation/)
+      assert.deepEqual(raw,before)
+    }
+    assert.equal(fromPort(place({})).sites.length,2)
+  }
+})
+
 test('project a port without rewriting its survey or changing the stair distance', () => {
   const before = structuredClone(small)
   const projected = fromPort(small)

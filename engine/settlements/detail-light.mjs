@@ -138,7 +138,7 @@ export function detailLight(scene, world, { materials = false, environment = fal
       mat.roughness = lite ? .88 : 1
       mat.needsUpdate = true
     }
-    if (materials && mesh.name === 'metal') {
+    if (materials && (mesh.name === 'metal'||mesh.name==='hardware')) {
       mat.metalness = .52
       mat.roughness = .34
     }

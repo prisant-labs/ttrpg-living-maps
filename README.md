@@ -1,6 +1,8 @@
 # Living Maps
 
-**Engine 0.1.0 preview** · [Visual release notes](https://projects.prisantlabs.com/ttrpg-living-maps/releases/0.1.0/) · [Offline kit](https://github.com/prisant-labs/ttrpg-living-maps/releases/tag/engine-v0.1.0) · [Use three styles](docs/STREET-STUDIES.md) · [Compatibility and release procedure](docs/ENGINE-RELEASES.md)
+**Doorway workshop** · [Walk the turned guild hall](docs/DOORWAY.md) · [Print the final room and test a flood](docs/DOORWAY.md#a-five-minute-walk) · [Recover a copy](docs/RECOVERY.md). Build locally with Node 22. Older editions keep their own maps and visits.
+
+**Engine 0.5.0 preview** · [Visual release notes](https://projects.prisantlabs.com/ttrpg-living-maps/releases/0.5.0/) · [Offline kit](https://github.com/prisant-labs/ttrpg-living-maps/releases/tag/engine-v0.5.0) · [Use three styles](docs/STREET-STUDIES.md) · [Compatibility and release procedure](docs/ENGINE-RELEASES.md)
 
 Living Maps is a tabletop mapmaking project. The goal is to turn a written brief or a drawing into an illustrated 2D map and a 3D scene you can explore. Move a bridge once and both views should follow.
 

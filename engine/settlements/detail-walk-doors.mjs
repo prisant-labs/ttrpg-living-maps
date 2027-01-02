@@ -24,11 +24,14 @@ export function detailDoors(scene,world) {
         for(let i=0;i<5;i++)box([0x8a5133,0x70432a,0x80482d][i%3],.2*(i-2),1.225,0,.198,2.44,.108)
         for(const face of [-1,1]){
           const z=.067*face
+          use('hardware')
           for(const y of [.27,2.15]){
             box(0x322d2b,0,y,z,.96,.096,.025)
             for(const x of [-.39,-.13,.13,.39])box(0xce995b,x,y,.083*face,.024,.025,.012)
           }
+          use('timber')
           beam(0x5a3622,[-.43*half,.33,z],[.43*half,2.09,z],.11,.034)
+          use('hardware')
           box(0x312a24,-.33*half,1.06,z,.14,.28,.043)
           lathe(0xe8ae59,-.33*half,1.01,.115*face,.059,.067,.105,8)
         }

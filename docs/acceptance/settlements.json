@@ -1,16 +1,18 @@
 {
   "name": "Shared settlements and portable map copies",
   "owner": "Living Maps engine and studio maintainers",
-  "claim": "The port, branching valley, dry hill and chalk town share a survey reader, plan, orbit and guided route. An opt-in study uses that survey for three styles and five diagnostic treatments, free movement, door controls and stairs on compatible lots.",
-  "counterexample": "Obstruct both crossings, disconnect a target, enter a closed door, close one on a walker, corrupt a study or change its runtime. Keep the accepted file on refusal.",
-  "compatibility": "Keep previous editors and visits. District projection is approximate and one-way. Assess files and dependencies before creating separate versioned copies. Test restoration from the original.",
+  "claim": "A shared survey supports print, three visual styles, optional verified surrounds, baked relief, scanned and modeled props, exterior light, independent lens controls, seasonal crossings and standing clearance. A separate portal reader binds two local frames. Local copy recovery supports synthetic guided visits.",
+  "counterexample": "Try a submerged crossing, unsupported lot, low lintel, swapped eave, collapsed mesh, missing map, stale handoff, wrong party or interrupted copy. Keep the accepted file on refusal.",
+  "compatibility": "Leave existing maps, visits and player sheets pinned. District projection is approximate and one-way. Rehearse recovery only on copies. Treat changes in passage, season and visibility as GM decisions.",
   "visual": "Compare the same walk pose across the three styles and the original model, stair, daylight, wet surfaces and dusk. Inspect plan, orbit, guided and free views, narrow controls and WebGL fallback.",
   "limit": "Authored streets, illustrative rooms, a standing walker and one accessible upper floor where stairs fit. No full campaign conversion, real device certification or visitor acceptance claim.",
-  "next": "Check overhead clearance, imported layout extremes and first-time exploration on real devices.",
+  "next": "Compare the measured opening, adverse weather, transferred visits and handouts on physical devices with a GM.",
   "covers": [
     "engine/settlements/",
     "studio/settlements",
-    "studio/study"
+    "studio/study",
+    "plugins/codex/recovery.mjs",
+    "plugins/claude-code/recovery.mjs"
   ],
   "examples": [
     "Vesperreach",
@@ -28,7 +30,13 @@
     "tests/study-audit.test.mjs",
     "tests/settlement-district.test.mjs",
     "tests/settlement-view.test.mjs",
-    "tests/settlement-scene.test.mjs"
+    "tests/settlement-scene.test.mjs",
+    "tests/detail-threshold.test.mjs",
+    "tests/threshold-art.test.mjs",
+    "tests/threshold-modules.test.mjs",
+    "tests/passage.test.mjs",
+    "tests/landscape.test.mjs",
+    "tests/recovery.test.mjs"
   ],
   "user": "docs/STREET-STUDIES.md",
   "technical": "docs/SETTLEMENT-ENGINE.md",

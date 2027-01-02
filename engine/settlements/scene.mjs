@@ -118,11 +118,14 @@ export function compose(world,kit={}){
   return {scene,camera,aim,after:effects?.after,dispose(){effects?.dispose();release(scene)}}
 }
 
-export function createScene(canvas,world,kit={}){
+// A study rebuilds scenes on one canvas. Keep the renderer's GL defaults
+// alive across rebuilds and let its owner close it when the canvas retires.
+export function createScene(canvas,world,kit={},owner){
   const view=compose(world,kit)
   let renderer
   try{
-    renderer=new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true})
+    renderer=owner?.renderer??new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true})
+    if(owner)owner.renderer=renderer
     renderer.shadowMap.enabled=true
     renderer.shadowMap.type=T.PCFShadowMap
     renderer.shadowMap.autoUpdate=false
@@ -134,7 +137,7 @@ export function createScene(canvas,world,kit={}){
     throw error
   }
   const finish=makeFinish(renderer,view.scene,view.camera)
-  let previousLight
+  let previousLight,lens,lensFailed=false
   return {
     draw(state){
       const width=Math.max(1,canvas.clientWidth),height=Math.max(1,canvas.clientHeight)
@@ -144,12 +147,30 @@ export function createScene(canvas,world,kit={}){
       view.aim(state,width/height)
       const light=JSON.stringify([state.dusk,state.closed,state.open])
       renderer.shadowMap.needsUpdate=light!==previousLight
-      if(state.grade)finish.render(width<700)
-      else renderer.render(view.scene,view.camera)
-      view.after?.(renderer)
+      renderer.info.autoReset=false
+      renderer.info.reset()
+      let applied=false
+      if(kit.lens&&state.lens&&!lensFailed){
+        try{
+          lens??=kit.lens(renderer,view.scene,view.camera)
+          applied=lens.draw(state.lens)
+          if(!applied)lensFailed=true
+        }catch{lens?.dispose();lens=null;lensFailed=true}
+      }
+      if(!applied){
+        if(state.grade)finish.render(width<700)
+        else renderer.render(view.scene,view.camera)
+        view.after?.(renderer)
+      }
       previousLight=light
-      return {calls:renderer.info.render.calls,triangles:renderer.info.render.triangles}
+      return {applied,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,
+        textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries,
+        camera:[...view.camera.position.toArray(),...view.camera.quaternion.toArray(),view.camera.fov]}
     },
-    dispose(){finish.dispose();view.dispose();renderer.dispose()}
+    dispose(){
+      lens?.dispose();finish.dispose();view.dispose()
+      if(owner)renderer.renderLists.dispose()
+      else renderer.dispose()
+    }
   }
 }

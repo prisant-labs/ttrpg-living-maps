@@ -4,6 +4,8 @@
 
 ## What the number promises
 
+Engine 0.5.0 preview adds the [doorway workshop](DOORWAY.md) with five sample surveys, a rotated building, seasonal routes and printable rooms. Its optional graphics share a single renderer per study canvas across changes of scenery. The [recovery tools](RECOVERY.md) exercise separate editions in source. The survey, study and presentation versions below stay the same. Use the [earlier kit](https://projects.prisantlabs.com/ttrpg-living-maps/releases/0.1.0/) for a previous session.
+
 Engine 0.1.0 is a pre-1.0 preview, tagged `engine-v0.1.0`. The four-survey download demonstrates one feature group. The source tag contains the editors, engine, tools and test suite. The viewer bundles its scripts, fonts and textures for offline use. No npm package is published. The separately hosted map companion contains no changes to the campaign's recorded version.
 
 | Boundary | Compatibility rule |

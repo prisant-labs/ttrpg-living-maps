@@ -3,5 +3,6 @@
 *.jpg binary
 *.webp binary
 *.glb binary
+*.bin binary
 *.woff2 binary
 *.zip binary

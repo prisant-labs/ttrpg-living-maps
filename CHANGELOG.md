@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [Engine 0.5.0 preview](https://projects.prisantlabs.com/ttrpg-living-maps/releases/0.5.0/) · Doorway workshop
+
+- Compare original, modeled and baked entrances in a [walkable study](docs/DOORWAY.md). The turned hall adds a second approach. Local sample packs include two photographic skies, weathered iron and a licensed calcite scan.
+- Rehearse a flood, inspect frozen banks and print both levels at one scale. The walker checks body size, overhead solids, decks, piers and narrow gaps. The port reader now refuses foundations extending into a channel.
+- [Keep and restore a rehearsal](docs/RECOVERY.md) with a retained source, explicit selection and separately versioned synthetic visits. Shared passage tickets verify reciprocal frames, party and revisions. A host must consume the ticket once and protect disclosure. The existing Field edition and its saves stay in place.
+
 ## [Engine 0.1.0 preview](https://projects.prisantlabs.com/ttrpg-living-maps/releases/0.1.0/) · January 1, 2027
 
 [Download and source](https://github.com/prisant-labs/ttrpg-living-maps/releases/tag/engine-v0.1.0) · [Compatibility](docs/ENGINE-RELEASES.md)

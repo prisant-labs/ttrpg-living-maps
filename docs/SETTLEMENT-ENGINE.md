@@ -1,5 +1,15 @@
 # Shared settlement engine
 
+## Doorway integration
+
+The [study workshop](DOORWAY.md) derives door sockets from the surveyed wall normals. The [asset gate](../engine/settlements/modules.mjs) checks a trusted digest and a deliberately narrow, static GLB layout before the [loader](../engine/settlements/threshold.mjs) parses it. Only 2 × 2.45 m openings on faces at least 4.25 m wide use this hood. Preserve the original sliding leaves, gable, room layout and collision model. Other widths are authoring fixtures. The shared mesh belongs to a single installed kit. Retired views detach instances and release their GPU allocations. A later completion cannot install into a superseding selection.
+
+The [lens](../engine/settlements/threshold-finish.mjs) draws linear scene colour and depth into one optional target. Its four controls precede tone mapping and display conversion. It operates on the Realistic scene only. No plan, player sheet or user interface enters the pass. A missing float target leaves the base treatment. Environment maps light opaque surfaces outdoors without replacing the sky. The [artist recipe](../assets/threshold/README.md) keeps metric UVs separate from the low model's bake atlas.
+
+[Seasonal visits](../engine/settlements/landscape.mjs) compute a separate proposal from the accepted survey. Use its closed edges for the plan, walk and routing and its grade for footing. A flood stage is illustrative. Neither ice nor an elevated water channel is a walking surface. [Floor sheets](../engine/settlements/floor-atlas.mjs) resolve the final room link and use the same rotated local frame as the walker.
+
+[Portal records](../engine/settlements/passage.mjs) carry two explicit destination frames. Only a validated frozen pair may issue a ticket. The host owns storage, nonce consumption, retained editions and blackout on discontinuity. No automatic alignment, gameplay events or save conversion. [Recovery](RECOVERY.md) runs only in Node on explicitly chosen files.
+
 [Visitor exercise](SETTLEMENTS.md) · [Agent handoff](../AGENTS.md) · [Acceptance](acceptance/settlements.json) · [Architecture](ARCHITECTURE.md)
 
 [Compare with plain Three.js](https://projects.prisantlabs.com/ttrpg-living-maps/settlements/three-comparison.html) · [How to reproduce the comparison](three-comparison/README.md)

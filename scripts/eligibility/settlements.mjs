@@ -4,6 +4,12 @@ import { fromDistrict } from '../../engine/settlements/district.mjs'
 import {checkStudy,preview,obstacles,fitsStudy} from '../../engine/settlements/detail-edition.mjs'
 import {freeWalk} from '../../engine/settlements/detail-walk.mjs'
 import {roomLayout} from '../../engine/settlements/detail-walk-layout.mjs'
+import {sockets} from '../../engine/settlements/threshold.mjs'
+import {seasonalVisit} from '../../engine/settlements/landscape.mjs'
+import {readPassage} from '../../engine/settlements/passage.mjs'
+import {inspectRecovery} from '../../engine/settlements/recovery.mjs'
+import {destinationSite} from '../../engine/settlements/floor-atlas.mjs'
+import {approach} from '../../engine/settlements/detail-edition.mjs'
 
 function feature(id, requires, test, accepts=()=>true, adoption='preview-copy'){
   return {id,requires:'Validated v1 survey or compatible pinned study within the 3D budget. '+requires,
@@ -29,6 +35,31 @@ function walkable({world,props},need='start'){
     (need==='door'||roomLayout(b,world.nodes).stair))
 }
 export default [
+  ...['verified-surround','baked-relief','scanned-stone'].map(id=>feature(id,
+    'Needs a matching 2 × 2.45 m study opening and a 4.25 m facade. Confirm art and clearance on a copy.',
+    'threshold',s=>sockets(s.world).length>0&&walkable(s,'door'),'author-review')),
+  ...['hardware-surface','sky-reflections','contact-shade','edge-smoothing','exposure-lift','lantern-glow'].map(id=>
+    feature(id,'Use Realistic mode. Verify GPU support and compare on a copy.','threshold',
+      s=>id!=='hardware-surface'||s.world.sites.some(site=>site.doors.length>0))),
+  feature('floor-sheets','Needs an accessible study room. GM sheets include illustrative interiors.','threshold',
+    s=>walkable(s,'door')&&s.world.targets.some(t=>destinationSite(s.world,approach(s.world,t))),'gm-review'),
+  feature('standing-clearance','Rehearse the standing route and check declared overhead solids.','walk',walkable,'gm-review'),
+  {
+    ...feature('seasonal-ground','Check water, grade, shelter and closures.','walk',s=>{
+      const v=seasonalVisit(s.world,{season:'frost'})
+      return s.world.land.length>0&&v.world!==s.world
+    },'gm-review'),test:'tests/landscape.test.mjs'
+  },
+  {id:'reciprocal-passage',test:'tests/passage.test.mjs',adoption:'gm-review',
+    requires:'An array of two reciprocal, versioned ground or floor arrival records with units and bearings.',
+    blocked:'Check both portal identities, references and units. Stay in the source edition.',
+    rollback:'Discard the trial and resume the retained visit with its own viewer.',
+    accepts(text){const pair=JSON.parse(text);return Array.isArray(pair)&&pair.length===2&&readPassage(...pair).length===2}},
+  {id:'rehearsal-recovery',test:'tests/recovery.test.mjs',adoption:'gm-review',
+    requires:'A supported local survey, study or relative drawing. Review projection omissions before a rehearsal.',
+    blocked:'Keep the original. Resolve unsupported source fields and versions first.',
+    rollback:'Select the retained original checkpoint in the rehearsal store. Leave the source untouched.',
+    accepts(text){return inspectRecovery(text).schema==='recovery/1'}},
   feature('settlement-styles','Check contours, focus, realistic textures and player legibility.','edition'),
   feature('surface-library','Check colour and material scale.','light'),
   feature('weather-light','Review visibility at dusk and in rain.','light',undefined,'gm-review'),

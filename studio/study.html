@@ -22,6 +22,24 @@
   <button id="motion">Animate</button>
   </div>
   <div class="side"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset" aria-label="Reset camera">↺</button><button id="stairs" hidden title="Jump to the foot of the stairs">Stairs</button></div>
+  <details id="craft">
+    <summary>Doorway workshop</summary>
+    <label>Ground <select id="season"><option value="">Survey</option><option value="flood">Flood</option><option value="frost">Frost</option><option value="thaw">Thaw</option></select></label>
+    <small id="conditions" role="status"></small>
+    <label>Surround <select id="form"><option value="">Original</option><option value="high">Carved oak</option><option value="low">Block model</option><option value="baked">Baked relief</option></select></label>
+    <label>Stone <select id="prop"><option value="">None</option><option value="crafted">Hand shaped</option><option value="scan">Scanned calcite</option></select></label>
+    <div class="pairs">
+      <label><input type="checkbox" id="iron"> Aged iron</label>
+      <label><input type="checkbox" id="photo"> Sky reflections</label>
+      <label><input type="checkbox" id="contact"> Contact shade</label>
+      <label><input type="checkbox" id="smooth"> Soft edges</label>
+      <label><input type="checkbox" id="exposure"> Lift shadows</label>
+      <label><input type="checkbox" id="glow"> Lantern glow</label>
+    </div>
+    <button id="approach">At the door</button> <button id="control">Original</button>
+    <button id="atlas">Floor sheets</button>
+    <small id="material" role="status"></small>
+  </details>
   <div id="pad" hidden><button data-key="a" aria-label="Left">←</button><button data-key="w" aria-label="Forward">↑</button><button data-key="s" aria-label="Back">↓</button><button data-key="d" aria-label="Right">→</button><button id="door">Open</button></div>
   <div id="message" role="status" hidden></div>
 </main>
@@ -40,4 +58,11 @@
 <h2>Keep the original</h2><p>Changes here affect this preview only. Import a settlement, earlier relative drawing or saved study. A footprint drawing has no guided walk. Download a separate study and keep the original viewer and file.</p>
 <button id="load">Open JSON</button> <input id="file" type="file" accept=".json" hidden><button id="save">Save study</button> <a href="notices.txt">Credits</a>
 <p id="result" role="status"></p><small>Surface photography by Rob Tuytel via Poly Haven · CC0. This experimental viewer does not load visits or send a player view.</small>
+</dialog>
+<dialog id="sheets">
+  <form method="dialog"><button>Close</button></form>
+  <button id="print">Print sheets</button>
+  <article><small>STREET STUDY &nbsp; / &nbsp; GM REFERENCE</small><h2></h2><p></p><div id="plate"></div>
+    <p>The dashed line follows the last guided leg. Solid marks show doorways. Arrows follow stairs. Brown blocks mark furniture. The plan is oriented to the building. These rooms are illustrative. Check a clear route in Explore before play.</p>
+  </article>
 </dialog><script>/*script*/</script></body></html>

@@ -123,3 +123,105 @@ test('walk port, valley and dry town paths including bridges, outdoor stairs and
   const closed=freeWalk(port,{closed:['span'],start:port.nodes.find(n=>n.id==='west')})
   assert.ok(closed.move(35,0).x < -6)
 })
+
+test('Two standing sizes approach both Guild hall doors after the Ashbell climb',()=>{
+  const world=ashbell(), original=structuredClone(world)
+  for(const body of [{radius:.24,height:1.6},{radius:.34,height:2.04}]){
+    const walker=freeWalk(world,{body,open:['hall-west','hall-south']})
+    for(const node of route(world,'hall').slice(1)){
+      const {x,z}=walker.read()
+      const p=walker.move(node.x-x,node.z-z)
+      assert.equal(p.blocked,false,node.name)
+      close(p.y,node.y)
+    }
+    const south=walker.move(0,9.9)
+    assert.equal(south.blocked,false)
+    assert.equal(south.site,null)
+    assert.equal(walker.toggle().blocked,false)
+    assert.equal(walker.move(0,-5).blocked,true)
+    assert.equal(walker.toggle().blocked,false)
+    assert.equal(walker.move(0,-2).site,'guild')
+  }
+  assert.deepEqual(world,original)
+})
+
+test('Doorway, ceiling, crossbeam and substep corner sweeps retain the last supported position',()=>{
+  const {world,point,offset,site}=inn(37)
+  const body={radius:.27,height:2.46}
+  const walk=freeWalk(world,{body,open:['entry']})
+  assert.equal(walk.move(...offset(0,-2.2)).blocked,true)
+  assert.equal(walk.read().site,null)
+  assert.ok(freeWalk(world,{body,start:walk.read(),open:['entry']}).read())
+  const inside=point(0,site.d/2-.85)
+  assert.throws(()=>freeWalk(world,{body:{height:3.16},start:inside}),/Blocked/)
+  const tall=freeWalk(world,{body:{height:2.9},start:inside})
+  assert.equal(tall.move(...offset(0,-2)).blocked,true)
+  // A bevel corner touches the body for less than 1 cm between samples.
+  const blade={x:-8,z:-5.848,w:.02,d:.02,angle:45,bottom:1.73,top:1.81}
+  const start={x:-8.04,z:-6,y:0}
+  const small={height:1.73,radius:.1}
+  assert.equal(freeWalk(world,{start,body:small,obstacles:[blade]}).move(.08,0).blocked,false)
+  const blocked=freeWalk(world,{start,body:{...small,height:1.74},obstacles:[blade]})
+  assert.equal(blocked.move(.08,0).blocked,true)
+  close(blocked.read().x,start.x)
+  assert.throws(()=>freeWalk(world,{body:{height:NaN}}),/Invalid standing/)
+  assert.throws(()=>freeWalk(world,{body:{radius:-1}}),/Invalid standing/)
+  assert.throws(()=>freeWalk(world,{obstacles:[{...blade,top:1}]}),/Invalid obstacle/)
+})
+
+test('Rotated stair climbs, blocked landing, overhead beam and retreat for two sizes',()=>{
+  const {world,site,point,offset}=inn(31)
+  const {stair}=roomLayout(site,world.nodes)
+  const start=point(stair.x,stair.d/2+.56)
+  for(const body of [{radius:.24,height:1.65},{radius:.34,height:2.06}]){
+    const landing={...point(stair.x,-stair.d/2-.55),angle:site.angle,w:1.42,d:.16,bottom:3.35,top:4.8}
+    const beam={...point(stair.x,0),angle:site.angle,w:1.3,d:.04,bottom:3.14,top:3.32}
+    const clear=freeWalk(world,{start,body})
+    assert.equal(clear.move(...offset(0,-6)).level,1)
+    assert.equal(clear.move(...offset(0,6)).blocked,false)
+    for(const obstacle of [landing,beam]){
+      const walker=freeWalk(world,{start,body,obstacles:[obstacle]})
+      const p=walker.move(...offset(0,-6))
+      assert.equal(p.blocked,true)
+      assert.ok(p.y>0)
+      const resumed=freeWalk(world,{start:p,body,obstacles:[obstacle]})
+      const home=resumed.move(start.x-p.x,start.z-p.z)
+      close(home.y,0)
+      assert.equal(home.blocked,false)
+    }
+  }
+})
+
+test('A deck and lower road share coordinates, with piers, rail, and blocked low clearance',()=>{
+  const {world}=inn(0)
+  function crossing(y){
+    const copy=structuredClone(world)
+    copy.nodes.push({id:'west',name:'Bank',x:-24,y,z:-11},{id:'east',name:'Bank',x:-4,y,z:-11})
+    copy.edges.push({id:'over',kind:'bridge',a:'west',b:'east',width:3})
+    return validate(copy)
+  }
+  const start={x:-14,z:-16,y:0}
+  const high=crossing(3),low=crossing(2.39)
+  const lower=freeWalk(high,{start,closed:['over']})
+  close(lower.move(0,10).z,-6)
+  const short=freeWalk(low,{start,body:{radius:.22,height:1.68}})
+  close(short.move(0,10).z,-6)
+  const tall=freeWalk(low,{start,body:{radius:.3,height:1.9}})
+  assert.equal(tall.move(0,10).blocked,true)
+  assert.ok(tall.read().z<-12.5)
+  const top=freeWalk(high,{start:{x:-14,y:3,z:-11}})
+  assert.equal(top.move(0,4).blocked,true)
+  close(top.read().y,3)
+  const pier=freeWalk(high,{start:{...start,x:-24+20*3/7}})
+  assert.equal(pier.move(0,10).blocked,true)
+})
+
+test('A two-centimetre gap in the terrace stops motion between foot samples',()=>{
+  const {world}=inn(0)
+  world.land=[{x:-20.005,y:0,z:0,w:19.99,d:60},{x:10.005,y:0,z:0,w:39.99,d:60}]
+  const start={x:-10.04,y:0,z:-12}
+  const walker=freeWalk(world,{start})
+  assert.equal(walker.move(.08,0).blocked,true)
+  close(walker.read().x,start.x)
+  assert.equal(walker.move(-1,0).blocked,false)
+})

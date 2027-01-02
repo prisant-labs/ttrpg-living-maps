@@ -24,6 +24,10 @@ Use the [definition of done](docs/DEFINITION-OF-DONE.md) and [technical procedur
 
 Read the [shared model](docs/SETTLEMENT-ENGINE.md) and [visitor exercise](docs/SETTLEMENTS.md). Keep source-specific layouts at the adapter boundary. Preserve the input, preview on a copy and report omissions. Never silently upgrade an older town, campaign or library record. Test a port, a forked valley, a dry loop and an obstruction. Run `python scripts/settlement-smoke.py` in the same Playwright environment as the existing viewer check. Inspect plan, overhead, walk and room captures. Update [the settlement record](docs/acceptance/settlements.json) with behavioral changes.
 
+## Table presentation
+
+Use [the host interface](docs/PRESENTATION-ENGINE.md) for new interactive maps. Keep the shared bundle out of native scene code. Require all map IDs, player sheets, display and motion hooks, fail on a changed script, and exercise every adapter before releasing an edition. Use the offline browser test `python scripts/presentation-smoke.py` after building. Review imagery and player disclosure independently. Preserve previous copies.
+
 ## Checks
 
 Use Node.js 22. Run `npm ci` on a fresh checkout and `npm run check` before committing. The checks cover the repository and example data. Document any additional manual or visual verification with the change.

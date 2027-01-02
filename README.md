@@ -4,6 +4,10 @@ Living Maps is a tabletop mapmaking project. The goal is to turn a written brief
 
 **Early development.** [Three Crossings](docs/THREE-CROSSINGS.md) is the first playable editor built from this repository’s shared engine. It generates three kinds of settlement from a seed, renders the map and the walk, and lets you edit two landmarks in each town. Input from sketches or written briefs and installable plugins are future work.
 
+## Run a game
+
+Participating viewers can use the [two-screen DM guide](docs/PRESENTATION.md). [Engine integration and compatible edition updates](docs/PRESENTATION-ENGINE.md) describe opt-in behavior and the release checks.
+
 ## Get started
 
 **[What does Living Maps add to Three.js?](https://projects.prisantlabs.com/ttrpg-living-maps/settlements/three-comparison.html)** Compare matched views, reroute a walk and inspect the engine boundaries. The [self-contained comparison](docs/three-comparison.html) also works offline.

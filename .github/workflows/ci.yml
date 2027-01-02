@@ -35,3 +35,4 @@ jobs:
           "$py" -m playwright install --with-deps --only-shell chromium
           "$py" scripts/viewer-smoke.py
           "$py" scripts/settlement-smoke.py
+          "$py" scripts/presentation-smoke.py

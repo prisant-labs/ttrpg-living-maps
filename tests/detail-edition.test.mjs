@@ -15,7 +15,7 @@ test('a pinned preview keeps its survey and checks route and optional dressing',
   assert.deepEqual(world,copy)
 })
 
-test('the same camera and survey survive all six treatments including recovery from rain',()=>{
+test('the same camera and survey survive all treatments including recovery from rain',()=>{
   const study=preview(dry()),{world}=study,path=approach(world)
   const before=JSON.stringify(world)
   let pose

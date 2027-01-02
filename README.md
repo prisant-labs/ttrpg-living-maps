@@ -1,5 +1,7 @@
 # Living Maps
 
+**Engine 0.1.0 preview** · [Visual release notes](https://projects.prisantlabs.com/ttrpg-living-maps/releases/0.1.0/) · [Offline kit](https://github.com/prisant-labs/ttrpg-living-maps/releases/tag/engine-v0.1.0) · [Use three styles](docs/STREET-STUDIES.md) · [Compatibility and release procedure](docs/ENGINE-RELEASES.md)
+
 Living Maps is a tabletop mapmaking project. The goal is to turn a written brief or a drawing into an illustrated 2D map and a 3D scene you can explore. Move a bridge once and both views should follow.
 
 **Early development.** [Three Crossings](docs/THREE-CROSSINGS.md) is the first playable editor built from this repository’s shared engine. It generates three kinds of settlement from a seed, renders the map and the walk, and lets you edit two landmarks in each town. Input from sketches or written briefs and installable plugins are future work.

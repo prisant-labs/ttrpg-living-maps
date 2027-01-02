@@ -5,6 +5,8 @@ import {fromDistrict} from './district.mjs'
 // data and a runtime requirement. It never owns a party, a visit or a player copy.
 export const runtime='settlement-study/1.0.0'
 export const profiles=Object.freeze({
+  illustrated:{architecture:true,finish:'illustrated'},
+  painted:{architecture:true,finish:'miniature'},
   miniature:{}, surfaces:{materials:true}, buildings:{architecture:true},
   light:{environment:true}, full:{materials:true,architecture:true,environment:true},
   lite:{materials:true,architecture:true,environment:true,lite:true}

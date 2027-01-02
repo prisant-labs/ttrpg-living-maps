@@ -36,6 +36,10 @@ Use [the host interface](docs/PRESENTATION-ENGINE.md) for new interactive maps. 
 
 Read the [study guide](docs/STREET-STUDIES.md) and [batch assessment procedure](docs/STUDY-AUDIT.md). Keep site data out of engine modules. Handle eligibility per feature in the [settlement policies](scripts/eligibility/settlements.mjs). Check the same pose across treatments. A valid descriptor only verifies its presentation contract. Keep private sources and reports local, and offer conversion only on a separate copy. Preserve the original viewer and data. Run the offline study browser exercise in addition to previous checks. Document asset sources, rights, packing and fallbacks.
 
+## Engine release checkpoint
+
+Follow [the release procedure](docs/ENGINE-RELEASES.md). Keep engine tags, map revisions, saved-data schemas and presentation editions separate. For a new look, verify a matched camera before and after, movement and recovery, disclosure, narrow layouts and reduced renderers. Update user guidance, architecture, agent instructions, acceptance and the HTML release history. Keep a durable handoff with source and deployment revisions, reviewer concerns and outstanding checks. Check tag and publication authority independently for each release.
+
 ## Checks
 
 Use Node.js 22. Run `npm ci` on a fresh checkout and `npm run check` before committing. The checks cover the repository and example data. Document any additional manual or visual verification with the change.

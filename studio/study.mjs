@@ -93,7 +93,8 @@ function controls(){
   $('dusk').disabled=plan
   $('play').disabled=step.disabled=roaming||!path.length
   $('walk').disabled=$('roam').disabled=!path.length
-  profile.disabled=plan||roaming
+  profile.disabled=plan
+  for(const choice of profile.options)choice.disabled=roaming&&!profiles[choice.value].architecture
   sky.disabled=plan||!profiles[profile.value].environment
   if(sky.disabled&&!plan)sky.value='clear'
   $('motion').disabled=plan

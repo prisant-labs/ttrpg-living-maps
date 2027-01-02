@@ -12,4 +12,16 @@ export default [{
     validateMap(JSON.parse(text))
     return true
   }
+}, {
+  id: 'field-styles',
+  requires: 'A reviewed Field host, verified script inventory, matching player artwork and a new storage namespace.',
+  adoption: 'gm-review',
+  blocked: 'Check the entire installed edition. A map descriptor alone does not verify the renderer.',
+  rollback: 'Reopen the original unchanged host with its existing saves.',
+  test: 'tests/styles.test.mjs',
+  accepts(text) {
+    const {map,reviewedHost} = JSON.parse(text)
+    validateMap(map)
+    return reviewedHost === true
+  }
 }]

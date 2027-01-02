@@ -2,7 +2,15 @@
 
 ## [Unreleased]
 
-- Added [Street studies](docs/STREET-STUDIES.md) with six treatments, photographic textures, daylight and weather, planted streets, doors, free movement and one upper floor on qualifying layouts. Older editors retain their existing rendering path.
+## [Engine 0.1.0 preview](https://projects.prisantlabs.com/ttrpg-living-maps/releases/0.1.0/) · January 1, 2027
+
+[Download and source](https://github.com/prisant-labs/ttrpg-living-maps/releases/tag/engine-v0.1.0) · [Compatibility](docs/ENGINE-RELEASES.md)
+
+- Compare Illustrated, Miniature and Realistic at the same position. The [quest companion](https://projects.prisantlabs.com/ttrpg-living-maps/quest-styles/styles.html) offers an isolated copy with three explicitly reduced renderers. Player drawings retain their existing treatment.
+- The study reader stays at 1.0.0. The separate table presentation contract stays at 1.1.0. Older saves and publications remain in their original editions.
+- This first numbered preview gathers the earlier unnumbered work below. Visual comparisons identify the exact within-viewer baseline. No installable plug-in or npm distribution is included.
+
+- Added [Street studies](docs/STREET-STUDIES.md) with three styles and five comparisons, photographic textures, daylight and weather, planted streets, doors, free movement and one upper floor on qualifying layouts. Older editors retain their existing rendering path.
 - Added [batch assessment](docs/STUDY-AUDIT.md), a versioned study format, dependency checks, per-feature eligibility and separate preview copies. The presentation result and spatial assessment are separate.
 - Added automated offline checks of the study viewer alongside the earlier viewers. Device performance and first-time use still need observation.
 

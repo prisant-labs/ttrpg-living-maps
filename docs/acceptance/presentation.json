@@ -1,13 +1,14 @@
 {
   "name": "Shared table presentation and scene motion",
   "owner": "Living Maps engine maintainers",
-  "claim": "Opted-in scenes stage drawings and a separate opaque player window, animate accepted camera moves, and use a shared presentation clock.",
+  "claim": "Opted-in scenes stage drawings and a separate opaque player window, animate accepted camera moves, and use a shared presentation clock. A pinned host can offer three styles on a separate copy with isolated browser storage.",
   "counterexample": "Opening a window and painting or typing a private cue must leave the audience black. Reject missing adapters, incomplete features, stale drawings and incompatible copies.",
   "compatibility": "Only upgrade into a fresh sibling directory after checking the old contract. Original map and visit readers retain their own data.",
   "visual": "Inspect DM and player windows, narrow layout, plan, overhead, walk and motion-off states. Compare black, sent, edited and blacked-out frames.",
   "limit": "A reviewed static plate is required. No unattended automatic map migration, live map mirroring, general collision or physical screen acceptance.",
   "next": "Observe a first-time DM using a second monitor and test hardware-specific performance.",
   "covers": [
+    "engine/styles/",
     "engine/presentation/"
   ],
   "examples": [
@@ -15,6 +16,7 @@
     "Inn room"
   ],
   "tests": [
+    "tests/styles.test.mjs",
     "tests/display.test.mjs",
     "tests/motion.test.mjs",
     "tests/walk.test.mjs",

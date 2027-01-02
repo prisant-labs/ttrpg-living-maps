@@ -1,12 +1,24 @@
 # Street studies
 
-[Open the visitor study](https://projects.prisantlabs.com/ttrpg-living-maps/settlements/phandalin/) · [Compare six views](https://projects.prisantlabs.com/ttrpg-living-maps/settlements/phandalin/compare.html) · [Audit existing maps](STUDY-AUDIT.md) · [Edit a settlement](SETTLEMENTS.md)
+[Open the 0.1.0 visitor study](https://projects.prisantlabs.com/ttrpg-living-maps/releases/0.1.0/phandalin/) · [Compare six views](https://projects.prisantlabs.com/ttrpg-living-maps/settlements/phandalin/compare.html) · [Audit existing maps](STUDY-AUDIT.md) · [Edit a settlement](SETTLEMENTS.md)
+
+## Choose a style
+
+In the [offline kit](https://github.com/prisant-labs/ttrpg-living-maps/releases/tag/engine-v0.1.0), unzip the folder and open `index.html` in a WebGL 2 browser. Start at the default village or select another of four sample surveys. The [online visitor edition](https://projects.prisantlabs.com/ttrpg-living-maps/releases/0.1.0/phandalin/) adds a fifth, separately published fan study.
+
+- **Illustrated** draws contours, tinted paper and shaded hatching over the detailed buildings. Use it to read the roofline or doorway.
+- **Miniature** gives the same buildings painted colors and a narrow band of focus. Try it from above.
+- **Realistic** combines detailed geometry, scanned surfaces and environmental lighting. This is a stylized study. Try the door frame at dusk.
+
+The overhead drawing keeps one legible treatment. Switch between the three styles during Explore without restarting your walk. Diagnostic views without doors are unavailable while exploring. If WebGL is unavailable the plan stays usable.
+
+The [quest map companion](https://projects.prisantlabs.com/ttrpg-living-maps/quest-styles/styles.html) is a separate opt-in edition. Use the Style button in Aerial or Walk. The three marked exceptions change the rendered image only. Choose Field to return to the starting treatment. A new visit opens in Field unless a style link selects another view. Saves stay separate. Keep the previous kit to resume older visits. The GM presents the reviewed player sheet separately.
 
 ## A two-minute walk
 
 1. Follow the red line on **Plan**. In **Bird’s-eye**, drag to orbit the marked building. The triangle on the drawing and marker in the model use the same position.
-2. In **Walk**, move the slider to just outside a door. Leave it there. Switch the treatment at top left. First try Miniature, then Materials, Architecture and Atmosphere one at a time. The original settlement renderer provides the baseline on the same survey. The comparison does not reproduce an older campaign renderer.
-3. Choose **Realistic study** to combine the changes. Try **Dusk**, **Rain** and **Animate**. Try **Lightweight** to trade texture relief, geometry and drawing resolution for lower rendering cost. Neither mode is a photographic reconstruction.
+2. In **Walk**, move the slider to just outside a door. Leave it there. Switch the treatment at top left. First try Original model, then Materials, Architecture and Atmosphere one at a time. The original settlement renderer provides the baseline on the same survey. The comparison does not reproduce an older campaign renderer.
+3. Choose **Realistic** to combine the changes. Try **Dusk**, **Rain** and **Animate**. Try **Lightweight** to trade texture relief, geometry and drawing resolution for lower rendering cost. Neither mode is a photographic reconstruction.
 4. **Explore** puts you at the current point with collision checks. Move with WASD or the arrows on screen. Drag to look around. E opens a nearby door. Step clear before you close it. Use **Stairs** to jump to the foot of a supported staircase, walk forward, then look back and descend. These are model previews. A shortcut into a building never grants access in a game.
 5. Check your position from above and return to Explore. Choose Walk to resume the original guided route. A new destination resets exploration. Field notes shows special assumptions for this survey.
 

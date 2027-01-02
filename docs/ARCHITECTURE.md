@@ -1,5 +1,7 @@
 # One map, two views
 
+See the [style pipeline and release contract](ENGINE-RELEASES.md) for the separation between map data, engine version, rendering options and the player display.
+
 The first milestone is a reusable map of a settlement and its surroundings. A shared map document should preserve identity, location, scale and the creator's corrections across edits.
 
 ```text

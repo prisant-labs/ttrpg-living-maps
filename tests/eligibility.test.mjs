@@ -21,6 +21,7 @@ test('every registered capability recognizes an example and rejects a near miss'
   const study=preview(JSON.parse(port))
   study.props.push({kind:'well',x:0,y:0,z:0,angle:0})
   const examples = {
+    'settlement-styles':[port,{version:0},'preview-copy'],
     'surface-library':[port,{version:0},'preview-copy'],
     'study-edition':[JSON.stringify(study),{runtime:'unknown'},'preview-copy'],
     'weather-light':[port,{version:0},'gm-review'],
@@ -38,6 +39,8 @@ test('every registered capability recognizes an example and rejects a near miss'
     examples['table-presentation'] = [JSON.stringify({
       id: 'inn', version: edition, features, profile: 'inn', view: 'scene', sheets: [{ key: 'inn', title: 'Inn' }]
     }), { sheets: [] }, 'gm-review']
+    examples['field-styles']=[JSON.stringify({map:JSON.parse(examples['table-presentation'][0]),reviewedHost:true}),
+      {reviewedHost:false},'gm-review']
   }
   assert.deepEqual([...policies.keys()].sort(), Object.keys(examples).sort())
   for (const [id, [text, change, action]] of Object.entries(examples)) {

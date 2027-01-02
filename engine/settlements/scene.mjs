@@ -115,7 +115,7 @@ export function compose(world,kit={}){
     scene.fog.far=scene.fog.near+span*(walk?1.3:2.55)
     effects?.update(state,camera,uniform)
   }
-  return {scene,camera,aim,dispose(){effects?.dispose();release(scene)}}
+  return {scene,camera,aim,after:effects?.after,dispose(){effects?.dispose();release(scene)}}
 }
 
 export function createScene(canvas,world,kit={}){
@@ -146,6 +146,7 @@ export function createScene(canvas,world,kit={}){
       renderer.shadowMap.needsUpdate=light!==previousLight
       if(state.grade)finish.render(width<700)
       else renderer.render(view.scene,view.camera)
+      view.after?.(renderer)
       previousLight=light
       return {calls:renderer.info.render.calls,triangles:renderer.info.render.triangles}
     },

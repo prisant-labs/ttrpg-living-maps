@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {makeFinish} from '../styles/finish.mjs'
 import {checkStudy,profiles,fitsStudy} from './detail-edition.mjs'
 import {market} from './detail-market.mjs'
 import {detailCity} from './detail-city.mjs'
@@ -42,6 +43,7 @@ export function studyKit(study,profile){
     dress:g=>market(g,study,config),
     pixelRatio:config.lite?.82:1.5,
     install(scene,world){
+      const pass=config.finish?makeFinish(config.finish):null
       const doors=config.architecture?detailDoors(scene,world):null
       const lights=detailLight(scene,world,config)
       const rain=shower(scene,config.lite)
@@ -54,7 +56,8 @@ export function studyKit(study,profile){
           rain(weather==='rain'&&!sheltered,camera,time)
           if(water)water.offset.set(.03*time,.013*time)
         },
-        dispose:lights.dispose
+        after:pass?pass.frame:undefined,
+        dispose(){lights.dispose();pass?.dispose()}
       }
     }
   }

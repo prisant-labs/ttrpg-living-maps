@@ -29,6 +29,7 @@ function walkable({world,props},need='start'){
     (need==='door'||roomLayout(b,world.nodes).stair))
 }
 export default [
+  feature('settlement-styles','Check contours, focus, realistic textures and player legibility.','edition'),
   feature('surface-library','Check colour and material scale.','light'),
   feature('weather-light','Review visibility at dusk and in rain.','light',undefined,'gm-review'),
   feature('vernacular-buildings','Each doorway needs a site at least 2.6 m wide and deep.','city',undefined,'author-review'),

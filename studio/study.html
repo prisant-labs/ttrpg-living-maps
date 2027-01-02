@@ -13,7 +13,10 @@
 <main>
   <canvas id="space" aria-label="Dimensional settlement"></canvas><canvas id="drawing" hidden aria-label="Settlement plan"></canvas>
   <div class="tools">
-  <select id="profile" aria-label="Visual treatment"><option value="miniature">01 · Miniature</option><option value="surfaces">02 · Materials</option><option value="buildings">03 · Architecture</option><option value="light">04 · Atmosphere</option><option value="full" selected>05 · Realistic study</option><option value="lite">06 · Lightweight</option></select>
+  <select id="profile" aria-label="Visual treatment">
+    <optgroup label="Style"><option value="illustrated">Illustrated</option><option value="painted">Miniature</option><option value="full" selected>Realistic</option></optgroup>
+    <optgroup label="Compare"><option value="miniature">Original model</option><option value="surfaces">Materials</option><option value="buildings">Architecture</option><option value="light">Atmosphere</option><option value="lite">Lightweight</option></optgroup>
+  </select>
   <button id="dusk">Dusk</button>
   <select id="sky" aria-label="Weather"><option value="clear">Clear</option><option value="mist">Mist</option><option value="rain">Rain</option></select>
   <button id="motion">Animate</button>
@@ -30,9 +33,9 @@
 </footer>
 <dialog><form method="dialog"><button autofocus>Close</button></form><div class="label">LIVING MAPS &nbsp; / &nbsp; FIELD NOTES</div>
 <h1 id="name"></h1><p id="intro"></p>
-<h2>Find your bearings</h2><p><b>Plan</b> shows a surveyed route in red. Drag the map or orbit in <b>Bird’s-eye</b>. Use the wheel or + and − to zoom. In <b>Walk</b>, slide to the door, look back and compare all six treatments from the same spot.</p>
+<h2>Find your bearings</h2><p><b>Plan</b> shows a surveyed route in red. Drag the map or orbit in <b>Bird’s-eye</b>. Use the wheel or + and − to zoom. In <b>Walk</b>, slide to the door, look back and compare treatments from the same spot.</p>
 <p><b>Explore</b> uses detailed geometry. Move with WASD or the on-screen arrows. Drag to look around. Use E near a door. Where stairs fit, approach from the bottom and follow the treads. Choose Walk to return to your route.</p>
-<h2>Compare the light</h2><p>Miniature uses the original settlement renderer on this survey. Materials, Architecture and Atmosphere isolate the changes. Realistic study combines them. Lightweight reduces geometry, texture detail and resolution. Mist and rain require atmospheric lighting. Animate adds movement to weather and water.</p>
+<h2>Compare the light</h2><p>Illustrated inks the edges. Miniature adds painted color and shallow focus. Original model shows the survey before detail. Materials, Architecture and Atmosphere isolate the changes. Realistic combines them. Lightweight reduces geometry, texture detail and resolution. Mist and rain require atmospheric lighting. Animate adds movement to weather and water.</p>
 <p id="stats"></p><div id="links"></div>
 <h2>Keep the original</h2><p>Changes here affect this preview only. Import a settlement, earlier relative drawing or saved study. A footprint drawing has no guided walk. Download a separate study and keep the original viewer and file.</p>
 <button id="load">Open JSON</button> <input id="file" type="file" accept=".json" hidden><button id="save">Save study</button> <a href="notices.txt">Credits</a>

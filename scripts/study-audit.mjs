@@ -1,5 +1,6 @@
 // Report only the input order, evidence digests and trusted policy text.
 // No source HTML, file paths, sheet names, parser errors or map notes enter the report.
+import {reviewedHost} from './style-kit.mjs'
 import {createHash} from 'node:crypto'
 import {readFileSync, lstatSync, mkdirSync, realpathSync, writeFileSync} from 'node:fs'
 import {basename, dirname, isAbsolute, join, relative, resolve, sep} from 'node:path'
@@ -48,9 +49,13 @@ function campaign(root, policies, pin, source) {
   // A descriptor can only speak for presentation. Avoid passing unrelated
   // properties of an adapter descriptor to settlement readers.
   const table = new Map([['table-presentation',policies.get('table-presentation')]])
+  const styles=new Map([['field-styles',policies.get('field-styles')]])
+  let supported=false
+  try{supported=matched&&reviewedHost(root)}catch{ /* Unrecognized hosts keep their installed viewer. */ }
   const rows = current.map((entry,i)=>{
     const map = meta.maps.find(m=>m.id===entry.url.split('/').at(-2))
     const checks = assess(table,JSON.stringify(map))
+    checks.push(...assess(styles,JSON.stringify({map,reviewedHost:supported})))
     return {source,number:i+1,kind:'Presentation',sha256:entry.sha256,checks,
       status:matched && checks[0].eligible?'Review':'Hold',
       note:matched?'Check the player sheet and exercise both windows. Geography is assessed separately.':
@@ -72,7 +77,7 @@ function single(bytes, policies, source, copies) {
     row.note = 'Compare the same viewpoints and test restored state on a separate copy.'
     const data = JSON.parse(input)
     const is = id => row.checks.some(c=>c.id===id && c.eligible)
-    if (is('table-presentation')) {
+    if (is('table-presentation')||is('field-styles')) {
       row.status = 'Hold'
       row.note = 'This descriptor needs its complete edition for dependency and sheet checks.'
     } else if (data?.runtime === runtime || is('settlement-survey') || is('district-footprints')) {

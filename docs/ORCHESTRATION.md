@@ -2,6 +2,8 @@
 
 [What the labels mean](DEFINITION-OF-DONE.md) · [Agent checklist](../AGENTS.md) · [Example acceptance record](acceptance/quench-cut.json) · [CI](../.github/workflows/ci.yml)
 
+For a numbered build, use [the engine release procedure](ENGINE-RELEASES.md). The orchestration record must allow another session to resume without replaying the conversation.
+
 ## Ownership and cadence
 
 Use a stable, identified engine revision for new visual work. Consolidation follows one wave behind. A reviewer can prepare failure cases while implementation proceeds. One person or agent owns each shared interface until it is handed back. Run timed graphics comparisons separately on the same device. The coordinator owns the working register, integration and the final review of external results.

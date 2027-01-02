@@ -1,0 +1,317 @@
+three
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+@fontsource-variable/dm-sans
+Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts) DMSans-Italic[opsz,wght].ttf: Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+@fontsource-variable/eb-garamond
+Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12) EBGaramond-Italic[wght].ttf: Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+# Surface detail and daylight
+
+[Survey and camera model](SETTLEMENT-ENGINE.md) · [Reviewing an older map](ORCHESTRATION.md#automatic-eligibility) · [Implementation](../engine/settlements/detail-light.mjs) · [Repeatable checks](../tests/detail-light.test.mjs)
+
+## What to compare
+
+Keep the camera beside the same doorway. Switch on materials and look for grain on the beams, mortar courses in the foundation and changes in the paving as it catches the light. Switch on the environment and compare the shadow direction, window brightness and haze at midday and dusk. Check the roof silhouette against the plan. A visual change that affects what players can see needs GM review before play.
+
+Each effect is optional. Try an existing map on a copy. Return to the original viewer and retained save to undo the trial. This layer does not change survey positions, collision boundaries, doors, visits or player copies. The terrain outside the map is scenery.
+
+| Control | What changes | What stays fixed |
+| --- | --- | --- |
+| Materials | Photographic surface detail, shading normals, roughness and metal response | Existing colors, dimensions, roof placement and paths |
+| Environment | Warm directional sun, cool sky fill, window brightness, shadow softness, fog and wave highlights | The surveyed river and terrain heights |
+| Mist and rain | Mist lowers walking visibility. Rain reduces the direct sun, darkens the ground and roofs and tightens their reflected highlights. Return to Clear to restore dry surfaces. | The route graph and GM decisions about visibility |
+| Lightweight | Keeps the photographic brightness detail. Skips surface normal and roughness maps, wave texture and distant ridges. Uses a 1024-pixel shadow map with the environment. | Original map data and surface families |
+
+The eye-level scene can show two distant ridges beyond the survey. They disappear above the map. The horizon is illustrative. The water highlights come from a repeating ripple normal field. They do not mirror neighboring structures. The surfaces use measured images over the existing model. They do not recreate the relief as physical geometry or supply the geometry for a new building.
+
+## Integration
+
+Pass a validated settlement and a freshly assembled scene to `detailLight(scene, world, { materials, environment, lite })`. Call `update(dusk, camera, weather)` immediately after the camera and sky are aimed, before drawing. Weather accepts `clear` by default, `mist` or `rain`. When the time changes, refresh the renderer’s cached shadow. Build a new scene to change a profile. Call `dispose()` on the detail layer before releasing the scene so all shared texture handles are released once. The layer never edits the survey.
+
+Each named mesh batch receives texture coordinates in metres. The projector follows the face tangent on rotated facades and projects flat paving from above. Surface families share maps within a scene. The previous renderer combines several building parts in one stone batch, so the materials-only comparison treats that whole batch as masonry. The detailed architecture separates timber, plaster, masonry, metal and slate. The same vegetation image supplies grass and tree variation. No new plants or terrain measurements are inferred.
+
+The [offline data](../assets/detail-textures.mjs) contains six sets of brightness, tangent normal and roughness samples. It uses one intensity byte per diffuse sample to preserve the builder’s color choices, plus two bytes per half-resolution detail sample for normal X and Y and roughness. The loader reconstructs positive Z, normalizes brightness, generates mipmaps and shares handles. The lightweight mode avoids decoding the detail channels. The packed images still travel in the offline bundle.
+
+## Source images and reproduction
+
+All six textures are by **Rob Tuytel** on [Poly Haven](https://polyhaven.com/license). Their [CC0 dedication](https://creativecommons.org/publicdomain/zero/1.0/) permits reuse, adaptation and redistribution without required attribution. Keep the names and links below with the project for provenance.
+
+| Source | Brightness samples per side | Repeat in scene metres |
+| --- | ---: | ---: |
+| [Medieval Wall 02](https://polyhaven.com/a/medieval_wall_02) | 384 | 3.5 for masonry, 4.7 for cut banks |
+| [Rough Wood](https://polyhaven.com/a/rough_wood) | 256 | 1.16 |
+| [Cobblestone Floor 08](https://polyhaven.com/a/cobblestone_floor_08) | 384 | 2.35 |
+| [Aerial Grass Rock](https://polyhaven.com/a/aerial_grass_rock) | 384 | 8 for grass, 3 for trees |
+| [Roof Slates 02](https://polyhaven.com/a/roof_slates_02) | 384 | 3 |
+| [White Plaster Rough 01](https://polyhaven.com/a/white_plaster_rough_01) | 256 | 1.55 |
+
+For a fresh pack only, download the 1K JPEG diffuse, OpenGL normal and roughness files from each linked source. Keep their original names, such as `rough_wood_diff_1k.jpg`, `rough_wood_nor_gl_1k.jpg` and `rough_wood_rough_1k.jpg`. Place all 18 files together in `_output/surfaces`. Run `node scripts/detail-textures.mjs _output/surfaces` from the repository root with FFmpeg available. The checked-in data used FFmpeg 8.0. Regeneration overwrites the packed module. Normal builds and offline use require neither FFmpeg nor a network connection.
+
+## Verification
+
+Run `node --test tests/detail-light.test.mjs`. The tests cover all six materials, texture scale on a rotated wall, resource release, baseline isolation, map identity and camera stability on four different surveys. On a browser, compare daylight, dusk and the lightweight profile from the same location. Inspect a sloping sight line, a water crossing, the door from inside and the matching overhead view. Check devices separately before making performance claims.
+
+
+# The diamond porch
+
+An original Living Maps timber surround, rain hood, hinge trial and loose stone. The paired diamond inlays lead the eye up both posts to the pegged lintel. A shallow slate roof drains into a clipped iron channel. The base course stays clear of the walking line.
+
+## Origin and allowed use
+
+Created for the Living Maps project with Codex, entirely from the primitives, dimensions and materials in [build.py](build.py). All shapes and surface bakes in this folder are original. There are no library models, reference photographs, scans, borrowed textures or third-party source meshes. The project may include the models, generated textures and editable recipe in its web previews, offline kits, source tree and redistributed examples. There is no separate third-party art credit required. This asset record makes no change to repository licensing.
+
+## Build and inspect
+
+Use Blender 5.1.2 in background mode from the repository root. Run on a working copy as this rewrites the generated assets and [manifest](manifest.json). The editable scene goes to the ignored local workspace. The script has no Python dependencies outside Blender.
+
+```sh
+blender -b --factory-startup -t 4 --python-exit-code 1 --python assets/threshold/build.py
+node --test tests/threshold-art.test.mjs tests/threshold-modules.test.mjs
+```
+
+The exporter groups indexed triangles by slot, applies transforms and writes static GLB 2.0 with one identity node. The [admission gate](../../engine/settlements/modules.mjs) requires the exact trusted entry, hash, approved local filename, material slots and coordinates. Recompute and review the manifest with the assets after any change. Never trust a self-supplied manifest to establish provenance.
+
+## Installation
+
+- All dimensions are in metres. X runs across the entrance, Y up, Z toward the street. Place the frame and optional hood at the same ground centre with the same heading and no scaling. The sill top is flush. Use the two plan rectangles in each entry as symbol footprints in local centre X, centre Z, width and depth order.
+- The 200 cm assembly has 245 cm of clear height, matching the existing [detailed doorway](../../docs/DETAIL-CITY.md). Retain its authored sliding leaves, lights, route and collision. Avoid doubling the original surround or roof. The hood spans 2.97 m and projects 0.8975 m. Check the full bounds against adjacent bays and upper windows. If incompatible or missing, keep the procedural design.
+- The 90, 120 and 180 cm test frames are 220 cm high. Each has its own jamb spacing and slate pitch. The separate hinged leaf is for the 180 cm fixture only. Pivot a pair at opposite jambs, mirror the right leaf across local X and rotate outward through 90 degrees. Keep the full sweep clear. The prop does not define access or collision.
+- The freestanding stone is optional and belongs beside the route. No geometry assigns a door, stair, route or clearance to a map. Disable the kit to restore the prior procedural drawing and scene.
+
+## Bake
+
+High geometry uses metric planar UVs. The low surround has a dedicated atlas on UV0 with 36 padded islands and metric UVs on UV1. Only the 200 cm frame has baked maps. Use the two PNGs as linear data with vertical flipping disabled. The tangent normal uses +Y. Cavity is optional and should be disabled where live ambient occlusion already supplies the same contrast.
+
+Cycles CPU transfers the static surround alone with a 58 mm extruded cage, maximum ray 125 mm, 16 samples, four pixels of margin and 512 × 512 output. The cavity shader traces eight ambient samples within 81 mm, independent of sun and sky. Excluding lights, doors, the hood and moving props prevents stale cast shadows. Inspect grazing angles in the final renderer before selecting a default.
+
+| 200 cm surround | Triangles | ZIP bytes, deflate level 9 |
+| --- | ---: | ---: |
+| Modeled | 2,908 | 59,165 |
+| Low | 72 | 2,301 |
+| Low with both maps | 72 | 73,481 |
+
+Two RGBA8 maps add 2 MiB before mipmaps. Baked relief trades geometry for texture memory and a larger download here. Plain low geometry remains the smallest option. These figures describe isolated assets and exclude viewer code, eave, fonts and rendering cost.
+
+
+# Doorway lighting
+
+All five source files are [Poly Haven CC0 assets](https://polyhaven.com/license). [Overcast Soil Pure Sky](https://polyhaven.com/a/overcast_soil_puresky) by Sergej Majboroda and Jarod Guest supplies diffuse daylight. [Venice Sunset](https://polyhaven.com/a/venice_sunset) by Greg Zaal supplies low sun. [Rust Coarse 01](https://polyhaven.com/a/rust_coarse_01) by Dimitrios Savva and Rico Cilliers supplies colour, GL normals and roughness for 2.2 metre repeats. These are lighting and material samples only. The sky photograph is never drawn behind a map.
+
+Use the named 1K HDR and 1K JPG files in [sources.json](sources.json) with Python, OpenCV and NumPy. Run `python build.py path-to-inputs` in this directory. Output is RGBA half-float linear light at 128 × 64 or RGBA8 at 128 × 128. Only diffuse colour is sRGB. Keep original inputs and their hashes when comparing changes.
+
+
+# Calcite trial
+
+[Stone 5 by ShareTextures](https://www.sharetextures.com/models/nature/stone-5) is identified there as a [CC0](https://creativecommons.org/publicdomain/zero/1.0/) photogrammetry model. Photography by Ozgen Karagol Arslan, processing by M.Tolga Arslan. The project can redistribute, modify and use the geometry and derivative bake in web, offline, source and example packages. No site imagery, downloaded textures or external resources are included.
+
+Use [the original FBX](https://files.sharetextures.com/file/Share-Textures/3D_stone_5-O1H.fbx) as a local input at `the local scan input specified in the source recipe`. The script pins the exact input hash. From the repo root run Blender 5.1.2 with `-b --factory-startup --disable-autoexec -t 4 --python-exit-code 1 --python assets/threshold-scan/convert.py`. The procedure imports a single mesh, removes source materials and scene metadata, decimates, regrounds, unwraps, checks topology, transfers surface normals and exports only indexed triangles with the shared [exporter](../threshold/build.py). Read [the produced report](report.json) for hashes and fit.
+
+The reduced model uses 640 triangles from 10,000 and the same 0.463674 m width as [the authored prop](../threshold/README.md). The width is a comparison choice. No independent physical measurement of the original stone was available. The 95th percentile distance from source vertices to the reduced triangles is 5.31 mm. Maximum measured deviation is 12.30 mm. All edges remain manifold. No source color or illumination was retained. The optional linear 256 × 256 tangent normal uses UV0 with +Y, vertical flipping disabled, an extruded 16 mm cage, 32 mm ray limit, eight samples and a three-pixel margin.
+
+Treat this as a separate, optional rendering asset. Pass the [scan entry](entry.json) to the GLB gate and key cached geometry by digest. Keep the original stone beside it in its own directory and use it on any error. Keep both clear of movement and never derive collision or disclosure from them. This trial examines the downstream processing of licensed photogrammetry. Original photography, calibration and reconstruction require a separate field trial.

@@ -5,7 +5,7 @@ import {edition,proposeRoof,applyRoof,undoRoof} from '../../engine/settlements/e
 import {createMaskedPlayer} from '../../engine/presentation/masked-player.mjs'
 const el=id=>document.getElementById(id),worlds=WORLDS, view=el('walk'), sheet=el('sheet'), motion=matchMedia('(prefers-reduced-motion: reduce)')
 const player=createMaskedPlayer(el('audience')), black=()=>{player.blackout();status()}
-let crossing,copy,edits
+let crossing,copy,edits,snow
 let gen=0, w, width, door, phase, hold, inside, swing, progress, last, hour=18.8,weather='rain',z,trip,limit,hood,angle,paused=false
 let optics,renderer,scene,cam,leaf,weatherLine,lights,gate,building
 try{renderer=new T.WebGLRenderer({canvas:view,antialias:true});renderer.outputColorSpace=T.SRGBColorSpace}catch{}
@@ -19,7 +19,7 @@ function init(){
  el('distance').value='street'
  w={...worlds[el('world').selectedIndex]};width=2;inside=false;z=4.8;phase=0;hold='';swing=null
  copy=edition(w.world);edits=[];crossing=studyPassage(w.passage)
- el('storm').checked=false;el('front').value=50
+ el('contour').checked=false;snow=null;el('storm').checked=false;el('front').value=50
  guide=landingGuide(w.site,w.layout);pose=null;el('climb').value=0
  angle=w.site.angle*Math.PI/180
  hood={width:width+1.65,height:2.94,depth:1.62}
@@ -335,7 +335,7 @@ el('leaf').onclick=()=>{
 el('block').onclick=()=>{const interrupted=!!trip;stop();door=openingState({...door,blocked:!door.blocked});hold=interrupted?'Blocked mid-walk. Returned safely.':'';survey();refresh()}
 el('cancel').onclick=stop
 el('hour').onclick=()=>{stop();hour=hour>17?12:18.8;refresh()}
-el('sky').onclick=()=>{stop();weather=weather==='rain'?'clear':'rain';survey();refresh()}
+el('sky').onclick=()=>{stop();snow=null;weather=weather==='rain'?'clear':'rain';survey();refresh()}
 el('world').onchange=()=>{el('avoid').checked=el('flood').checked=false;init()}
 el('send').onclick=()=>{player.send(packet(true));status()}
 el('still').onclick=()=>{player.send(packet(false));status()}
@@ -436,14 +436,27 @@ function updateCopy(undo){
  const next=undo?undoRoof(copy,result):applyRoof(copy,result)
  if(undo)edits.pop()
  else edits.push(result)
- copy=next
+ copy=next;snow=null
  w.world=copy.world
  w.site=copy.world.sites.find(s=>s.id===w.site.id)
  survey(true);refresh()
 }
 el('roof').onchange=()=>updateCopy(false)
 el('undoRoof').onclick=()=>updateCopy(true)
-el('storm').onchange=()=>{survey(true);refresh()}
+el('storm').onchange=()=>{snow=null;survey(true);refresh()}
+el('contour').onchange=()=>{survey(true);refresh()}
+for(const id of ['boot','cut','erase'])el(id).onclick=()=>{
+ const {tracks,route}=region
+ if(!tracks||(!route.ok&&id!=='erase'))return
+ try{
+  const next=id==='erase'?tracks.undo():tracks[id](route.path)
+  snow=next.record
+ }catch{
+  text('tracks','No more tracks here. Undo a pass or try a different route.')
+  return
+ }
+ survey(true);refresh()
+}
 el('front').oninput=()=>{el('clock').textContent=(.3*el('front').value).toFixed(1)+' s'}
 el('front').onchange=()=>{survey(true);refresh()}
 function survey(preserve=false){
@@ -455,9 +468,18 @@ function survey(preserve=false){
  el('flood').disabled=!wet
  el('avoid').disabled=!wet
  const next=valley(w.world,w.target,el('atlasPlan'),{season:el('season').value,rain:weather==='rain',
+  engraved:checked('contour'),snow,
   front:wet&&checked('storm')?Number(el('front').value)/100:undefined,
   closed:door.canCross?[]:[w.entry],tide:wet&&checked('flood')?4:0,avoid:wet&&checked('avoid')?['low']:[]})
  region?.dispose();region=next
+ el('snowTools').hidden=!next.tracks
+ if(next.tracks){
+  snow=next.tracks.record
+  el('boot').disabled=el('cut').disabled=!next.route.ok
+  el('erase').disabled=!next.tracks.count
+  text('tracks',next.tracks.count+' passes · '+next.tracks.marks.length+' marks on exposed snow. Survey changes clear tracks.')
+ }
+ text('levels',checked('contour')?(next.levels?'Dark lines every 5 m':'No contour at this interval'):'')
  el('clock').textContent=next.front?next.front.seconds.toFixed(1)+' s':'Off'
  el('mile').disabled=!region.route.ok
  if(!preserve||!region.route.ok)el('mile').value=0
@@ -496,7 +518,7 @@ function renderStudio(){
 }
 for(const id of ['country','aerial','entrance'])el(id).onclick=()=>switchMode(id)
 for(const id of ['kit','stone','cavity'])el(id).onchange=fit
-for(const id of ['avoid','season','flood'])el(id).onchange=()=>{survey();refresh()}
+for(const id of ['avoid','season','flood'])el(id).onchange=()=>{if(id!=='avoid')snow=null;survey();refresh()}
 el('atlas').onclick=()=>{
  stop();black()
  try{openFloorAtlas(w.world,{target:w.target,closed:region.route.closed,avoid:!el('avoid').disabled&&checked('avoid')?['low']:[],hold:!region.route.ok})}

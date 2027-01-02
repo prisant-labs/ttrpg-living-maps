@@ -69,7 +69,7 @@ function floorSheet(atlas,floor) {
   const items=floor.inferred?floor.furniture.map(item=>item.kind).join(', '):''
   const note=floor.inferred?'Study interiors are illustrative. Symbols do not specify opening widths, clearance or permission to enter.':
     (level?'':'Thin red gaps show measured openings. Only diamonds join the survey graph. ')+
-    `${floor.furniture.length} solid footprints. Walking clearance and access require review.`
+    `${floor.furniture.length} solid footprint${floor.furniture.length===1?'':'s'}. Walking clearance and access require review.`
   return `<h1>${level?'Upper floor':'Ground floor'} · ${label(site)}</h1>
     <p>${floor.inferred?'Inferred study':'Measured layout'} · Elevation ${m(floor.y)} · Footprint ${m(site.w)} × ${m(site.d)}</p>
     <section><div class="details">${entry}</div>${atlasMap(atlas,floor)}</section>

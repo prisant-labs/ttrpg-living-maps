@@ -16,6 +16,9 @@ input{accent-color:#edbb72}#mile{width:min(320px,80vw)}#mileText{font-variant-nu
 <div id="terrain"  hidden><div class=bar>
 <label>Season <select id=season><option value=summer>Summer</option><option value=autumn>Autumn</option><option value=winter>Winter</option><option value=spring>Spring thaw</option></select></label>
 <label><input type=checkbox id=flood> High water</label><label><input type=checkbox id=avoid> Try high bridge</label></div>
+<div class=bar><label><input type=checkbox id=contour> Contours · 1 m</label><span id=levels></span></div>
+<div id=snowTools hidden><div class=bar><button id=boot>Leave tracks</button><button id=cut>Cut path</button><button id=erase>Undo tracks</button></div>
+<output id=tracks aria-live=polite></output></div>
 <div class=bar id=stormTools><label><input type=checkbox id=storm> Moving rain</label>
 <label>Front <input type=range id=front min=0 max=100 value=50 style="width:min(230px,58vw)"></label><output id=clock></output></div>
 <div class=bar><label>Roof on this copy <select id=roof><option value=clay>Clay</option><option value=slate>Slate</option><option value=verdigris>Verdigris</option></select></label>

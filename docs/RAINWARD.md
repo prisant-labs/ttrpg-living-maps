@@ -2,7 +2,11 @@
 
 For a smaller download, [Rainward Lite](../_output/rainward/lite.html) keeps the same navigation and printable sheets with a procedural doorway and direct light. Only the full version offers the optional rendering controls.
 
-**Three more things to try**
+**Explore the survey**
+
+- In **Valley plan**, turn on **Contours**. Look for one metre of elevation change between lines. Switch to **Relief model** to see where the lines cross the slopes.
+- Choose **Winter**. In Ashbell choose the high bridge. **Leave tracks** stamps the verified trip and **Cut path** clears a wider strip. Try **Undo tracks** twice. Tracks last for the current survey. Changing town, roof, season, weather mode or water level clears them. Marks are enlarged for visibility and never open a route.
+- For two sample port upgrades run `node examples/port-rehearsal.mjs` and inspect the differences. Use a printed command to apply one change on a temporary copy, reopen it and check rollback. No file is written.
 
 - In **Valley plan**, raise the water, then choose **Moving rain** in Ashbell. The band crosses the valley along the wind direction. The sky is clear at both ends of the 30-second preview. Try 15 seconds in **Relief model**. Moving the slider changes rain, shade and gutter flow without changing the route or game clock.
 - Change the selected building’s roof to clay or slate. Switch between plan and relief, then choose **Undo roof**. The edit belongs to this temporary copy. Changing towns or resetting the view discards the edits.

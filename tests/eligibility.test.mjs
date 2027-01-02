@@ -6,6 +6,7 @@ import { readRecords } from '../scripts/acceptance.mjs'
 import { preview } from '../engine/settlements/detail-edition.mjs'
 import { assess, policiesFor } from '../scripts/eligibility.mjs'
 import {angledHall} from '../examples/angled-hall.mjs'
+import {shallowHall} from '../examples/shallow-hall.mjs'
 import {porchFixture} from '../engine/settlements/porch/fit.mjs'
 import {digest} from '../engine/settlements/guided-recovery.mjs'
 import {route} from '../engine/settlements/model.mjs'
@@ -25,6 +26,7 @@ test('every registered capability recognizes an example and rejects a near miss'
   const study=preview(JSON.parse(port))
   study.props.push({kind:'well',x:0,y:0,z:0,angle:0})
   const examples = {
+    'rainward-measured-floors':[JSON.stringify(shallowHall()),{measured:null},'author-review'],
     'settlement-styles':[port,{version:0},'preview-copy'],
     'surface-library':[port,{version:0},'preview-copy'],
     'study-edition':[JSON.stringify(study),{runtime:'unknown'},'preview-copy'],
@@ -48,6 +50,7 @@ test('every registered capability recognizes an example and rejects a near miss'
   const b={...a,site:'pier',id:'end',edition:'pier-v1',targetEdition:'gate-v1',to:'gate',target:'hall'}
   examples['reciprocal-passage']=[JSON.stringify([a,b]),{},'gm-review']
   const edition=source('examples/trindle-chalk.json'),survey=JSON.parse(edition)
+  for(const name of ['tracks','contours'])examples['rainward-'+name]=[edition,{version:0},'preview-copy']
   const target=survey.targets[0]
   const visit=JSON.stringify({format:'guided-visit/1',party:'red',edition:digest(edition),target,
     metres:0,closed:[],path:route(survey,target).map(n=>n.id),known:[survey.start],blackout:true})
@@ -89,6 +92,21 @@ test('an otherwise clear survey without a reachable destination cannot offer tra
     assert.equal(report.find(r=>r.id==='surface-library').eligible,true)
     for(const key of ['free-walk','working-doors','upper-room'])
       assert.equal(report.find(r=>r.id===key).eligible,false)
+  }
+})
+
+test('a printable inferred footprint cannot authorize a missing or inconsistent measured room',()=>{
+  const {world,measured}=shallowHall()
+  const key='rainward-measured-floors'
+  const evaluate=input=>assess(new Map([[key,policies.get(key)]]),JSON.stringify(input))[0]
+  assert.equal(evaluate({world,measured}).next,'author-review')
+  assert.equal(evaluate(world).next,'keep-original')
+  for(const patch of [{site:'missing'},{w:1},{openings:[]},{stair:{...measured.stair,steps:1}},
+   {furniture:[{...measured.furniture[0],x:500}]}]){
+    const answer=evaluate({world,measured:{...measured,...patch}})
+    assert.equal(answer.next,'keep-original')
+    assert.match(answer.reason,/door alignment/)
+    assert.match(answer.rollback,/original atlas/)
   }
 })
 

@@ -6,8 +6,10 @@ import {viewport} from '../../engine/settlements/chart.mjs'
 import {forge} from '../../engine/settlements/scene-mesh.mjs'
 import {landscape,footprint} from '../../engine/settlements/scene-ground.mjs'
 import {weatherFront} from '../../engine/settlements/weather-front.mjs'
+import {contours} from '../../engine/settlements/contours.mjs'
+import {snowTracks} from '../../engine/settlements/snow-tracks.mjs'
 
-export function valley(world,target,canvas,{season,tide,rain,avoid,closed,front:progress}){
+export function valley(world,target,canvas,{season,tide,rain,avoid,closed,front:progress,engraved=false,snow=null}){
  const moving=progress!==undefined&&world.water.length>0
  const land=createLandscape(world,{enabled:true,season,rain:progress===undefined?rain:false,tide,seed:17,melt:season==='spring'?.72:0,
   ...(moving?{wind:{x:.84,z:.52}}:{})})
@@ -20,6 +22,23 @@ export function valley(world,target,canvas,{season,tide,rain,avoid,closed,front:
  c.fillStyle='#16373c';c.fillRect(0,0,W,H)
  const {X,Z,scale}=viewport(world.bounds,W,H,1,{x:0,z:0})
  drawLandscape(c,display,{X,Z,scale})
+ const strokes=engraved?contours(world,land):[]
+ const tracks=season==='winter'?snowTracks(world,land,snow):null
+ const ink=[]
+ for(const major of [false,true]){
+  const points=[]
+  c.beginPath()
+  for(const line of strokes){
+   if(line.major!==major)continue
+   const {a,b}=line
+   c.moveTo(X(a.x),Z(a.z));c.lineTo(X(b.x),Z(b.z))
+   points.push(a.x,a.y+.04,a.z,b.x,b.y+.04,b.z)
+  }
+  if(points.length){
+   c.lineWidth=major?1.65:1;c.strokeStyle=major?'#594428ba':'#45372561';c.stroke()
+   ink.push({points,major})
+  }
+ }
  if(front){
   c.save()
   c.fillStyle='#102d47'
@@ -62,6 +81,12 @@ export function valley(world,target,canvas,{season,tide,rain,avoid,closed,front:
   c.fillStyle='#ffffff40';c.fillRect(-w/2,-d/2,w,d/2);c.restore()
  }
  line(path,'#583920',6);line(path,'#ffe06d',3)
+ // Track marks are enlarged for legibility at valley scale. They convey no access.
+ for(const mark of tracks?.marks??[]){
+  const cut=mark.kind==='cut'
+  c.fillStyle=cut?'#e0ffff':'#273f4e'
+  c.beginPath();c.arc(X(mark.x),Z(mark.z),cut?2.4:1.46,0,Math.PI*2);c.fill()
+ }
  for(const id of [world.start,target]){
   const n=nodes.get(id),x=X(n.x),z=Z(n.z)
   c.fillStyle='#102e35';c.beginPath();c.arc(x,z,8,0,Math.PI*2);c.fill()
@@ -122,6 +147,23 @@ export function valley(world,target,canvas,{season,tide,rain,avoid,closed,front:
  g.finish()
  // A moving shower must not reframe the terrain.
  const extents=new T.Box3().setFromObject(group)
+ for(const {points,major} of ink){
+  const geo=new T.BufferGeometry()
+  geo.setAttribute('position',new T.Float32BufferAttribute(points,3))
+  group.add(new T.LineSegments(geo,new T.LineBasicMaterial({
+   color:0x412d1c,transparent:true,opacity:major?.82:.45,depthWrite:false
+  })))
+ }
+ if(tracks?.marks.length){
+  const geo=new T.BufferGeometry(),points=[],colors=[]
+  for(const {x,y,z,kind} of tracks.marks){
+   points.push(x,y+.75,z)
+   colors.push(...new T.Color(kind==='cut'?0xdfffff:0x18314a).toArray())
+  }
+  geo.setAttribute('position',new T.Float32BufferAttribute(points,3))
+  geo.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+  group.add(new T.Points(geo,new T.PointsMaterial({vertexColors:true,size:4,sizeAttenuation:false})))
+ }
  if(front){
   for(const mesh of group.children){
    if(!['grass','water','ice'].includes(mesh.name))continue
@@ -159,7 +201,7 @@ export function valley(world,target,canvas,{season,tide,rain,avoid,closed,front:
  const {cx,cz,y,span}=box
  camera.position.set(cx+span*.48,y+span*1.2,cz+span*1.6)
  camera.lookAt(cx,y,cz);camera.near=.1;camera.far=span*6
- return {land,front,route,follow,draw(renderer,aspect){
+ return {land,front,route,tracks,levels:strokes.length,follow,draw(renderer,aspect){
   camera.updateMatrixWorld()
   const b=extents.clone().applyMatrix4(camera.matrixWorldInverse)
   const h=1.05*Math.max(-b.min.y,b.max.y,-b.min.x/aspect,b.max.x/aspect)

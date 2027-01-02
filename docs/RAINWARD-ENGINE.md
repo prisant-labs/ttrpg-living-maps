@@ -22,6 +22,12 @@ The measured pair must use one unit. Retain the generic reader for proposals, un
 
 ## Recovery and editing
 
+Run `node scripts/check-map.mjs FILE` on a detached copy before opting in. The measured floor check takes a JSON object with `world` and `measured` as returned by [shallowHall](../examples/shallow-hall.mjs). It sends the named room through the atlas reader, including opening offsets, flight and furnishings. Author review is required. Discard a failed sheet and open the original atlas without the measured option. An inferred sheet alone carries no measured approval.
+
+The [contour reader](../engine/settlements/contours.mjs) uses the original terrain triangles. [Winter strokes](../engine/settlements/snow-tracks.mjs) hold the complete survey privately. Replay up to 16 strokes totalling 4,096 metres on the matching winter survey. The viewer stamps verified trips only. Terrain and overlays never change door permissions. Discard the overlay by changing season.
+
+The [copy rehearsal](../examples/port-rehearsal.mjs) accepts two built-in examples. Inspect the preview before applying either command. The adapter reopens a detached copy, checks the bridge and restores the original. Approval binds to the example and revision. It cannot authenticate a person.
+
 For a detached clearance exercise pass `apertures` to standingWalk or inspectRoute. Each entry specifies site, door id, width, height and units set to m. These measurements affect the sill, jambs, lintel, closed leaf and support together. They cannot infer wall offsets or move the rendered frame. Only supply them for a separately verified matching wall. The workshop uses its existing 2 m fixture. Road widths remain independent.
 
 [Detached edits](../engine/settlements/edition-changes.mjs) bind a receipt to the complete input and revision. Use edition, proposeRoof, applyRoof and undoRoof. The separate port adapter requires the existing first-revision reader, a deliberate migration preview and an unchanged copy for rollback. Retain exact original files. A receipt is a consistency check, contains private data and cannot authenticate a user.

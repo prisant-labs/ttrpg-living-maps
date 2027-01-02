@@ -50,6 +50,23 @@ def tour(b,url,short=False):
         assert p.inner_text('#mileText')==endpoint
         p.locator('#front').press('Home')
         assert p.evaluate(image)==west
+        p.uncheck('#storm')
+        p.select_option('#season','winter')
+        winter=p.evaluate(image)
+        p.check('#contour')
+        engraved=p.evaluate(image)
+        assert engraved!=winter
+        p.click('#boot')
+        boots=p.evaluate(image)
+        assert '1 pass' in p.inner_text('#tracks') and boots!=engraved
+        p.click('#cut')
+        assert p.evaluate(image)!=boots
+        p.click('#erase')
+        assert p.evaluate(image)==boots
+        p.click('#erase')
+        assert p.is_disabled('#erase') and p.evaluate(image)==engraved
+        p.uncheck('#contour')
+        assert p.evaluate(image)==winter
         p.select_option('#world',index=1)
         assert not p.is_visible('#storm')
         assert p.is_disabled('#flood') and 'Dry survey' in p.inner_text('#journey')

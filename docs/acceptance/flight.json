@@ -1,0 +1,23 @@
+{
+  "name": "Articulated outdoor flight",
+  "owner": "Living Maps engine maintainers",
+  "claim": "An opted-in outdoor volume displays a flock with banked turns, articulated wingbeats and glides driven by scene time.",
+  "counterexample": "A cave or a roof with only 21 feet of clearance must be rejected. Two unshaped triangles cannot pass the geometry regression.",
+  "compatibility": "Use a disposable copy with a verified flight/1 descriptor. Existing viewers, visits, maps and disclosures keep their existing data.",
+  "visual": "Compare plan, aerial and eye level. Inspect beak, tail, banking, glide, pause, reduced motion and night on desktop and narrow screens.",
+  "limit": "The reader trusts the host roof bound. No terrain avoidance, species simulation or player permission.",
+  "next": "Check author supplied volumes at additional scales and measure entry-level devices.",
+  "covers": [
+    "engine/animation/flight.mjs"
+  ],
+  "examples": [
+    "Village green with sixteen birds",
+    "Small harbor with seven birds"
+  ],
+  "tests": [
+    "tests/flight.test.mjs"
+  ],
+  "user": "docs/FLIGHT.md",
+  "technical": "docs/FLIGHT.md",
+  "agent": "docs/FLIGHT.md"
+}

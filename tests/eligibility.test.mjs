@@ -27,6 +27,8 @@ test('every registered capability recognizes an example and rejects a near miss'
   const study=preview(JSON.parse(port))
   study.props.push({kind:'well',x:0,y:0,z:0,angle:0})
   const examples = {
+    'articulated-flight': [JSON.stringify({version:'flight/1', units:'ft', space:'outdoor', clock:'scene',
+      count:8, x:90, z:-80, altitude:72, highestRoof:40, radius:68}), {highestRoof:51}, 'preview-copy'],
     'rainward-port-copy':[JSON.stringify(legacyPorts()[0]),{formatVersion:2},'convert-copy'],
     'rainward-roof':[JSON.stringify({world:angledHall(),site:'guild',after:'clay'}),{site:'missing'},'author-review'],
     'rainward-front':[JSON.stringify(angledHall()),{version:0},'preview-copy'],

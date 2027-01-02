@@ -10,6 +10,18 @@ Keep shared instructions here. Claude Code imports this file through `CLAUDE.md`
 - Give 2D and 3D equal attention. When changing a view, inspect the artwork as well as running the tests.
 - Use original, redistributable examples. Keep private research, campaign material and working files under `_local/`. Put generated editions under `_output/`.
 
+## Sister app: Five Foot Step
+
+Living Maps has a sister app, [Five Foot Step](https://github.com/prisant-labs/ttrpg-five-foot-step). Five Foot Step makes and measures a place. Living Maps stages it for the party and remembers what the party has learned. Neither app needs the other to run.
+
+What not to break:
+
+1. **Each app works alone.** Do not add a dependency on the sister app to the build, the tests or the running app.
+2. **Change only this repository.** From here, read the sister repository and do not change it. Propose a change to it to the owner.
+3. **No copying.** Copy no code or art between the two repositories without the owner's yes. Their licences differ.
+4. **One shared agreement.** A link or file that joins the two apps is the one thing both must agree on. Change its format in both repositories in the same round, or not at all.
+5. **One browser storage.** Both websites are on the same web address, so they share one browser storage. Do not write or clear a key or database that belongs to the sister app. Five Foot Step uses keys that start with `gridwalk.` and the database `gridwalk-kept-maps`.
+
 ## Permanent orchestration
 
 Use the [definition of done](docs/DEFINITION-OF-DONE.md) and [technical procedure](docs/ORCHESTRATION.md) at intake, review and closeout. Claude Code imports these instructions. Preserve the existing private working register in the coordinator checkout. Never create a competing register in a worker copy.

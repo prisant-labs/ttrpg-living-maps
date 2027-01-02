@@ -30,6 +30,8 @@ Read the [shared model](docs/SETTLEMENT-ENGINE.md) and [visitor exercise](docs/S
 
 ## Table presentation
 
+For [Field 1.2.0](docs/FIELD-1.2.md), validate the extracted west-door viewer against its byte manifest. Keep previous game storage and public paths intact.
+
 Use [the host interface](docs/PRESENTATION-ENGINE.md) for new interactive maps. Keep the shared bundle out of native scene code. Require all map IDs, player sheets, display and motion hooks, fail on a changed script, and exercise every adapter before releasing an edition. Use the offline browser test `python scripts/presentation-smoke.py` after building. Review imagery and player disclosure independently. Preserve previous copies.
 
 ## Street studies

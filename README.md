@@ -1,5 +1,7 @@
 # Living Maps
 
+[Phandelver Field 1.2.0](docs/FIELD-1.2.md) · Walk through the west door and send a living map to the table.
+
 **Doorway workshop** · [Walk the turned guild hall](docs/DOORWAY.md) · [Print the final room and test a flood](docs/DOORWAY.md#a-five-minute-walk) · [Recover a copy](docs/RECOVERY.md). Build locally with Node 22. Older editions keep their own maps and visits.
 
 **Engine 0.5.0 preview** · [Visual release notes](https://projects.prisantlabs.com/ttrpg-living-maps/releases/0.5.0/) · [Offline kit](https://github.com/prisant-labs/ttrpg-living-maps/releases/tag/engine-v0.5.0) · [Use three styles](docs/STREET-STUDIES.md) · [Compatibility and release procedure](docs/ENGINE-RELEASES.md)

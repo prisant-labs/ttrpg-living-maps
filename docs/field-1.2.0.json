@@ -1,0 +1,32 @@
+{
+  "edition": "1.2.0",
+  "storage": "phandelver:west-door:1.2:",
+  "files": {
+    "bridge.js": "bd12c8968510c0020ed0b2b133ad4ba9f84de556da1e8481eb3b12b87052a9e2",
+    "dm-sans.woff2": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543",
+    "doorway-light.md": "070fc08c6f0a0c42b2872559e698de0126aca94c5058fd8fc468291aae1fd836",
+    "eb-garamond.woff2": "88603384163d301aebd5bd769832a8bfe3c9004ec24178417b9817f0ad32c63b",
+    "field.css": "eac80f076a4c54d8aec9226cbce3013e623fa83da2a307dfdf484ae687ceb93d",
+    "field.js": "b354efff358bdced6cb6d4ed1ee243723b49778fa8fdadfc3c9e9a891b4f17d6",
+    "index.html": "9da0bb099c5b17cb5a5f3691be3f2356567ceabbd33bfb12ac8c9a511f4823c8",
+    "layout.css": "d62a7a59c943ee7ea6378f77fb0a2105f7dd9e64f7eaef0ccd0b54d304d4f378",
+    "licenses.txt": "8f33480e5247b134e8e559d2567ede7ae07404124171c7c7bc2da336e5b05803",
+    "light.js": "0d51887d8ec90bb8343d52a8a82f083839336efd61e9ca377e0dd2cc3034fa26",
+    "opening.js": "01dd147ab7b81c352a80876f14048e7277ba65bfab411d96891c5b837c4d090e",
+    "phase.js": "53ee30185bd3a5d86131d90bb67faf81a7cd68dede251e6cc5a23833e347ffff",
+    "plates/phandalin-walk.jpg": "500e5e89deec0cbe0c38b0caf67685ccf0404d2d2ede6935de555f741cf1a8ed",
+    "plates/stonehill-walk.jpg": "98bacb14e1679a8edc6789ec0ed50f68dc0606c98da52f2ca38eaf7f34f3cdc7",
+    "player.js": "b99db8cc6d96a3fd0afcd41569753a77bda0d4a43ab2c922a04298c921601419",
+    "presentation.js": "17a4e40228762cf3926f841da6c17cd1fa8d3b559a497d917ccf3f81ce850516",
+    "sites/phandalin/index.html": "b130caba5aca6e81704b11785b42c2a2d62a84375aa2a67638bfa27e8ff77aae",
+    "sites/phandalin/player-art.js": "30f565fa48235bbdb9f1895526cab90369d46e5786dc768040afd86c5e8df010",
+    "sites/phandalin/portals.json": "847899cdc2bf597d680f3605f4f7076276b05eaafb8e2b360f7d0ebc82efa542",
+    "sites/stonehill/index.html": "8430b232c9fef1e05a6da1aed4d4b0527abcc8e636a10c323ca2109bc3ccab76",
+    "sites/stonehill/player-art.js": "2273e55eacecb9c144cf7377b5efc692db8934083ae5ce9ba0dfba15d362ee4f",
+    "sites/stonehill/portals.json": "c38151d15e8c787e01f7e66ab947c2c17ce23e9cd64b4695d25f79d845ab4844",
+    "start.js": "cb8fc83ba46f87b70b550ae67d3044c6f281159c5e0cb68a3d428aaa8ee1e290",
+    "state.js": "b5a2681df9754a705d96fd70dc06add607b52234590a8e7ea56b947a59347a8d",
+    "viewer.js": "850380aa4ff0600ce598da556fef1f4a7f3eee19de397a22f5ce1334cfaead86",
+    "visual.js": "a26822566acde80bc35e8ed8c260b9ec56ef2d9c6c49661720a23f4d6519db6d"
+  }
+}
